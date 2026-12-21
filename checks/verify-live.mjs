@@ -57,7 +57,12 @@ function attachCollectors(page, baseOrigin) {
       return;
     }
     if (origin === baseOrigin) {
-      failedRequests.push(`${req.method()} ${req.url()} ${req.failure()?.errorText ?? ""}`.slice(0, 300));
+      // A beacon or fetch cancelled by the page's own close or navigation is
+      // teardown noise, not a broken request; real failures still count.
+      const errorText = req.failure()?.errorText ?? "";
+      if (!/Load request cancelled|ERR_ABORTED/.test(errorText)) {
+        failedRequests.push(`${req.method()} ${req.url()} ${errorText}`.slice(0, 300));
+      }
     }
   });
   page.on("response", (res) => {
@@ -131,7 +136,9 @@ async function toolFlowDesktop(page) {
     ariaDisabled === "true" && notReadyLabel.length > 0,
     `aria-disabled=${ariaDisabled}, label "${notReadyLabel}"`,
   );
-  await primary.click();
+  // aria-disabled="true" is the not-ready state: Playwright treats it as not
+  // enabled and would wait forever, but a visitor's pointer press still works.
+  await primary.click({ force: true });
   const focused = await page.evaluate(() => document.activeElement?.id ?? "");
   record("empty press points at input", focused === "draft", `focus after press: #${focused}`);
 
@@ -328,8 +335,11 @@ async function sweep(page, width) {
       sw: document.documentElement.scrollWidth,
       iw: window.innerWidth,
     }));
-    overflow.push({ page: route, viewport: width, scrollWidth: m.sw, innerWidth: m.iw, ok: m.sw <= m.iw });
-    if (m.sw > m.iw) failed = true;
+    // An entry in this list is a finding: push only pages that really overflow.
+    if (m.sw > m.iw) {
+      failed = true;
+      overflow.push({ page: route, viewport: width, scrollWidth: m.sw, innerWidth: m.iw });
+    }
   }
 }
 
