@@ -44,6 +44,8 @@ button.ss-secondary:disabled{opacity:.45;cursor:not-allowed;}
 .ss-count{margin:6px 0 0;font-size:14px;color:var(--text-faint);}
 .ss-alert{margin:14px 0 0;padding:12px 16px;background:var(--flag-soft);border-radius:var(--radius-small);color:var(--flag);font-size:15.5px;}
 .ss-alert a{color:var(--flag);font-weight:600;}
+/* The too-short stop completes as a quiet note panel, not the error tone. */
+.ss-result-short{margin:14px 0 0;padding:12px 16px;background:var(--surface-alt);border-radius:var(--radius-small);font-size:15.5px;color:var(--text-soft);}
 .ss-progress{margin:16px 0 0;}
 .ss-progress-line{margin:0 0 8px;font-size:15px;color:var(--text-soft);}
 .ss-progressbar{block-size:10px;border-radius:999px;background:var(--surface-alt);overflow:hidden;}
@@ -72,6 +74,16 @@ button.ss-secondary:disabled{opacity:.45;cursor:not-allowed;}
 .ss-signals{margin:16px 0 0;font-size:15.5px;color:var(--text-soft);}
 .ss-fineprint{margin:14px 0 0;font-size:14px;color:var(--text-faint);}
 .ss-fineprint a{color:var(--accent);}
+/* Links inside running text keep an underline: colour alone is not 3:1 against
+   the surrounding ink (WCAG 1.4.1 link-in-text-block). */
+p a{text-decoration:underline;}
+/* The action row: the primary grows beside the quiet clear button, with a
+   visible gap — stacked controls never touch at their rounded edges. */
+.ss-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-block-start:16px;}
+.ss-actions>.ss-action{flex:1 1 240px;}
+.ss-actions>.ss-action>.ss-primary{inline-size:100%;}
+/* A comparison table scrolls inside its own box instead of squeezing cells. */
+.ss-scroll>table{min-inline-size:560px;}
 /* The whole loop keeps to one screen: at the result the paste well folds down. */
 [data-capability='ai-text-check'][data-state='result'] .ss-textarea{min-block-size:110px;max-block-size:110px;resize:none;}
 
@@ -81,13 +93,36 @@ button.ss-secondary:disabled{opacity:.45;cursor:not-allowed;}
 .ss-step strong{display:block;margin:0 0 6px;}
 .ss-figure{margin:18px 0 0;}
 .ss-figure img{inline-size:100%;block-size:auto;border-radius:var(--radius);}
-.ss-figure figcaption{font-size:14px;color:var(--text-faint);margin-top:8px;}
+.ss-figure figcaption{font-size:14px;color:var(--text-soft);margin-top:8px;}
 
 /* Chrome: footer groups with room between their links. */
 .ss-footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
 .ss-footer-col li{margin:0;}
 .ss-footer-title{font-size:15px;margin:0 0 10px;}
 
-@media (max-width:720px){.ss-steps{grid-template-columns:1fr;}}
+/* Inner pages: the page head (display heading on the first screen), the
+   pricing cards, the contact form card. One container edge, one type scale. */
+.ss-page-head{padding:16px 0 0;}
+.ss-page-shell{inline-size:min(var(--ss-feature,72rem),100% - 2*var(--ss-gutter,1.5rem));margin-inline:auto;}
+.ss-page-head h1{font-size:clamp(34px,4.4vw,50px);margin:0 0 12px;}
+.ss-page-lede{font-size:18.5px;color:var(--text-soft);max-inline-size:62ch;margin:0 0 8px;}
+.ss-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 0;}
+.ss-plan{background:var(--surface);border-radius:var(--radius);padding:20px 22px;}
+.ss-plan h3{font-size:19px;margin:0 0 10px;}
+.ss-plan-price{font-weight:700;font-size:16.5px;margin:0 0 10px;}
+.ss-plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--text-soft);}
+.ss-plan li{margin:0;}
+.ss-form-wrap{padding-bottom:8px;}
+.ss-form-card{max-inline-size:660px;margin-inline:auto;padding:24px 26px;}
+.ss-form-card label{display:block;font-size:15px;font-weight:600;color:var(--text-soft);margin:16px 0 6px;}
+.ss-form-card label:first-of-type{margin-top:0;}
+.ss-form-card input,.ss-form-card select{inline-size:100%;}
+.ss-form-card textarea{inline-size:100%;}
+.ss-form-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;}
+.ss-form-status{margin:12px 0 0;font-size:15px;color:var(--text-soft);min-block-size:1.3em;}
+.ss-form-status[data-kind='sent']{color:var(--secondary);font-weight:600;}
+.ss-form-status[data-kind='error']{color:var(--flag);font-weight:600;}
+@media (max-width:980px){.ss-plans{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:720px){.ss-steps{grid-template-columns:1fr;}.ss-plans{grid-template-columns:1fr;}}
 @media (prefers-reduced-motion:reduce){.ss-result{animation:none;}.ss-progressbar i{transition:none;}}
 `;

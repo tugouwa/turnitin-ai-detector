@@ -7,7 +7,7 @@ import { Cards, Closing, Faq, HeroTool, Points, Section } from "@/components/Lay
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { AiTextCheckTool } from "./AiTextCheckTool";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
-import { renderInline, renderRichText } from "@/lib/rich-text";
+import { renderInline } from "@/lib/rich-text";
 import type { PageContent, PageSection } from "@/lib/content";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { ReactNode } from "react";
@@ -21,7 +21,7 @@ function sectionNode(section: PageSection, t: UiStrings): ReactNode {
         title={section.title}
         line={renderInline(section.body, "closing-line")}
         action={
-          <a className="ss-primary" href="#tool">
+          <a className="ss-primary" href="#check">
             {t.primaryReady}
           </a>
         }
@@ -35,7 +35,7 @@ function sectionNode(section: PageSection, t: UiStrings): ReactNode {
       key={section.id}
       id={isTool ? "how-to-check" : section.id}
       title={section.title}
-      lead={section.body ? renderRichText(section.body, `sec-${section.id}`) : undefined}
+      lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}
     >
       {isTool && section.steps ? (
         <div className="ss-steps">
@@ -64,7 +64,7 @@ function sectionNode(section: PageSection, t: UiStrings): ReactNode {
           {items.map((item, index) => (
             <div className="ss-card" key={item.title ?? index}>
               {item.title ? <h3>{item.title}</h3> : null}
-              {item.text ? <p>{renderInline(item.text, `card-${section.id}-${index}`)}</p> : null}
+              {item.body ? <p>{renderInline(item.body, `card-${section.id}-${index}`)}</p> : null}
             </div>
           ))}
         </Cards>

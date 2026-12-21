@@ -103,6 +103,9 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
       requestAnimationFrame(() => {
         resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
       });
+    } else if (checked.kind === "too-short") {
+      setOutcome(checked);
+      setPhase("result");
     } else {
       setOutcome(checked);
       setPhase("error");
@@ -120,7 +123,9 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
     setCopied(false);
     setCopyFailed(false);
     // The free limits answer before the wait: over-limit and the day's cap are
-    // the tool's honest stops, and each names the limit it hit.
+    // the tool's honest stops, and each names the limit it hit. A paste under
+    // one paragraph is the third honest stop; the plan's contract lists it as
+    // a completed scan case, so it answers as a result note, not an error.
     const chars = value.length;
     if (chars > FREE_CHAR_LIMIT) {
       setOutcome({ kind: "over-limit", chars });
@@ -130,6 +135,12 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
     if (scansUsedToday() >= FREE_SCANS_PER_DAY) {
       setOutcome({ kind: "daily-limit", used: scansUsedToday() });
       setPhase("error");
+      return;
+    }
+    const scanned = checkText(value, scansUsedToday());
+    if (scanned.kind === "too-short") {
+      setOutcome(scanned);
+      setPhase("result");
       return;
     }
     const reduced =
@@ -193,7 +204,7 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
   })();
 
   return (
-    <div data-capability="ai-text-check" data-operation="scan" data-state={phase}>
+    <div data-capability="ai-text-check" data-operation="tool-spec" data-state={phase}>
       <ToolFrame
         id="tool"
         label={t.toolLabel}
@@ -244,6 +255,11 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
             >
               <i style={{ inlineSize: `${progress}%` }} />
             </div>
+          </div>
+        ) : null}
+        {phase === "result" && outcome?.kind === "too-short" ? (
+          <div className="ss-result ss-result-short" role="status" data-tool-output>
+            <p>{t.tooShort}</p>
           </div>
         ) : null}
         {result ? (

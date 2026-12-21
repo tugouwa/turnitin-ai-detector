@@ -20,7 +20,7 @@ export function SiteHeader({ path = "/" }: { path?: string }) {
       {label}
     </a>
   );
-  const runCheckHref = here === "/" ? "#tool" : "/#tool";
+  const runCheckHref = here === "/" ? "#check" : "/#check";
   return (
     <>
       <a className="ss-skip" href="#main">

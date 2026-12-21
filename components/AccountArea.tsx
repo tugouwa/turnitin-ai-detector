@@ -33,6 +33,7 @@ export type Account =
 const HINT_COOKIE = "shipsite_session_hint";
 
 let current: Account = { status: "loading" };
+const SERVER_ACCOUNT: Account = { status: "loading" };
 let pending: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 const publish = (next: Account) => { current = next; listeners.forEach((listener) => listener()); };
@@ -98,7 +99,7 @@ export function useAccount(): Account {
   const account = useSyncExternalStore(
     (listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; },
     () => current,
-    () => ({ status: "loading" }) as Account,
+    () => SERVER_ACCOUNT,
   );
   useEffect(() => {
     if (current.status === "loading") void refreshAccount();
