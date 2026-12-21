@@ -210,12 +210,27 @@
       "copyContractRef": "copy:14d47643c88b9bdf3792d608eadbdbe08429c137284313c8f45bdf8eaf4f0603",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "How Does AI Detection Work? Signals & Scoring Explained",
+      "description": "How AI detection works in plain steps: the signals detectors read, why results differ between tools, and what this checker looks at when it flags a paragraph.",
+      "index": true,
+      "navLabel": "How detection works",
+      "lastModified": "2026-12-21",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
     {
       "label": "AI Detector",
       "href": "/"
+    },
+    {
+      "label": "How detection works",
+      "href": "/methodology/"
     },
     {
       "label": "Pricing",
@@ -791,13 +806,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -987,5 +995,12 @@
       ]
     }
   ],
-  "footerNote": "AI Detector is an independent site, not affiliated with or endorsed by Turnitin. Every score is an estimate, not a verdict — never submit a misconduct finding based on it alone."
+  "footerNote": "AI Detector is an independent site, not affiliated with or endorsed by Turnitin. Every score is an estimate, not a verdict — never submit a misconduct finding based on it alone.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

@@ -108,7 +108,12 @@ export default function PricingPage({ route, content, config }: Props) {
           <Closing
             id="end"
             title={cta.label}
-            line={undefined}
+            line={
+              <span>
+                Wondering what the score actually reads? See{" "}
+                <a href={resolveHref("/methodology/", config.routes)}>how AI detection works</a>.
+              </span>
+            }
             action={
               <a className="ss-primary" href={resolveHref(cta.href, config.routes)}>
                 {cta.label}

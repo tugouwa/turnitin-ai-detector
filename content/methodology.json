@@ -1,0 +1,81 @@
+{
+  "title": "How Does AI Detection Work? Signals & Scoring Explained",
+  "description": "How AI detection works in plain steps: the signals detectors read, why results differ between tools, and what this checker looks at when it flags a paragraph.",
+  "h1": "How AI Detection Works — and How This Checker Scores Your Text",
+  "heroText": "Detectors do not search a database of known essays. They judge the writing itself: how predictable the words are, how evenly the sentences move, and which phrases read like a machine wrote them. Here is what that means in practice, what this checker reads, and how far any result — including ours — should be trusted.",
+  "ctas": [
+    {
+      "label": "Run the free check",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "signals",
+      "title": "The four signals, in order",
+      "body": "Every mainstream detector, including [how our AI detection works](/) in practice, reads the same small family of signals. None of them involve matching your text against a stored archive of past submissions — the judgement is made from the writing itself, one sentence at a time.",
+      "items": [
+        {
+          "title": "Step 1 — Token patterns",
+          "body": "The text is split into small pieces (tokens — roughly, words and word fragments). The checker looks at which tokens tend to follow which, because AI models generate text by always reaching for the most likely next token. Writing that follows those statistical grooves too neatly stands out."
+        },
+        {
+          "title": "Step 2 — Burstiness",
+          "body": "Human writers breathe. They write a long sentence, then a short one. Then a fragment. Burstiness measures that uneven rhythm. Text where every sentence has near-identical length and structure is a classic AI signal, because models drift toward an even cadence unless pushed otherwise."
+        },
+        {
+          "title": "Step 3 — Perplexity",
+          "body": "Perplexity asks: how surprised would a language model be by each next word? Human writing routinely surprises — an odd word choice, an unexpected turn. AI writing is built to be probable, so it scores low on surprise. Low perplexity across a passage raises the AI likelihood."
+        },
+        {
+          "title": "Step 4 — Per-paragraph flags",
+          "body": "Rather than stopping at one headline number, a good check works at sentence level and then groups the findings per paragraph, so you can see which specific passage triggered the score — and why."
+        }
+      ]
+    },
+    {
+      "id": "institutional",
+      "title": "How Turnitin-style detection works, and why tools disagree",
+      "body": "Turnitin's AI detection works from public, citable sources: it scores text sentence by sentence, then aggregates those sentence-level scores into an overall AI-writing percentage. Unlike a free web checker, it is sold to institutions — schools and universities — not to individual students, which is exactly why students search for an independent way to self-check before submitting.\n\nIf you run the same text through several detectors, you will often get different percentages. That is expected, not a malfunction. Different tools use different underlying models, were trained on different data, and set their thresholds differently — one tool may call 40% 'likely AI' while another calls it inconclusive. A percentage is a tool's opinion expressed as a number, not a measurement like a temperature reading.\n\nOne honest caveat before anything else: this site is an independent checker. It is not affiliated with Turnitin, and no independent tool can tell you what Turnitin will report. What it can do is show you where your writing carries the signals institutional detectors look for, before it matters."
+    },
+    {
+      "id": "this-checker",
+      "title": "What this checker actually reads",
+      "body": "The free check runs entirely in your browser — your text is never uploaded, and no sign-up is needed. When you paste a draft, the checker computes the same kind of signals described above and reports them in three layers:\n\n1. **An overall AI-likelihood percentage**, placed in one of three bands — low, mid-range, or high — so the number comes with context instead of standing alone.\n2. **A per-paragraph breakdown**, computed at sentence level and grouped by paragraph, so a high score in one section does not smear across the whole document.\n3. **A one-line reason on every flag.** Each flagged paragraph carries a plain-English explanation — stock AI phrases found, an evenly-paced sentence rhythm, or a similar signal — so you know what to look at, not just that something was found.\n\nThe free check runs on the home page; if you need longer drafts, more scans or reports you can keep, the plans are laid out on [/pricing/](/pricing/)."
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, start to finish",
+      "body": "The following is a clearly labelled illustrative example, written to show how the flags work — it is not a measured benchmark run, and the checker's real output will vary with your actual text.\n\n**Input (illustrative AI-sounding paragraph):**\n\n> \"In today's fast-paced world, it is important to note that technology plays a crucial role in shaping our daily lives. Furthermore, it is essential to consider the impact of these advancements on society. Moreover, we must strive to navigate this ever-changing landscape with care and diligence.\"\n\n**How the checker reads it:** every sentence is roughly the same length and follows the same connective pattern (furthermore… moreover…), the rhythm is almost perfectly even, and the passage leans on stock AI phrases — \"plays a crucial role,\" \"it is important to note.\" **Output:** this paragraph is flagged, with a one-line reason along the lines of: *stock AI phrases found and evenly-paced sentence rhythm.*\n\n**A human-sounding variant of the same idea:**\n\n> \"Technology shapes how we get through the day — most of us notice it least when it works. The harder question is what happens when it doesn't. My own flatmate lost a week of coursework to a sync error in October, and no amount of careful language about 'navigating the landscape' helped her then.\"\n\nSame topic, but the sentence lengths vary, the wording is specific and concrete, and the stock phrases are gone. Nothing in this variant trips the classic signals, so it reads as low AI likelihood. That contrast — even rhythm and stock phrasing versus varied rhythm and concrete detail — is the core of what every detector, including this one, is reacting to."
+    },
+    {
+      "id": "estimates",
+      "title": "What these results are — and are not",
+      "body": "Every result on this site is an estimate, and the site says so wherever a score appears — that framing is deliberate, not a disclaimer bolted on at the end. A percentage expresses how strongly the text carries the signals above; it is not a verdict about who wrote it.\n\nWe hold ourselves to publishing measured validation figures: a false positive rate on human-written text, measured against a fixed benchmark set, re-tested whenever the checker's algorithm changes. That figure is only published once it has actually been measured on the current version of the checker. If no measured figure appears here, the honest position is that none has been published yet — and anyone who quotes you a confident accuracy percentage without saying how it was measured is doing the same thing this page warns against: turning an estimate into a claim.\n\nIn the meantime, use the result the way it is built to be used: as a pre-submission read of where your draft carries AI signals, paragraph by paragraph, with a reason attached to each flag."
+    },
+    {
+      "id": "limitations",
+      "title": "Limitations worth knowing before you submit",
+      "body": "Detectors can be wrong, in both directions, and it helps to know why before a result matters. Formal, well-structured human writing — the kind academic style guides actively encourage — can score high, because discipline-specific uniform prose is exactly the even rhythm and predictable phrasing the signals reward. Conversely, AI text that has been heavily edited or rewritten in a personal voice can score low, because the editing destroys the statistical patterns the checker reads. Neither direction says anything about what actually happened at the keyboard.\n\nThis is the deepest limitation, and it applies to every tool on the market, including institutional ones: no detector proves authorship. A score is evidence about the writing, not testimony about the writer. That is why the honest way to use academic-integrity checks is to read the flags, not worship the headline number. If a paragraph is flagged with a one-line reason, look at that paragraph and judge whether the reason fits — a flag on a methods section full of standard phrasing means something different from a flag on a reflective paragraph that reads like a template. Treat the estimate as a prompt to reread your own work, and if you do adjust it, adjust it because the writing genuinely improves — not to chase a lower number."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can AI detectors be wrong?",
+      "answer": "Yes. False positives are a known limitation of every detector: entirely human-written text can be flagged, especially when it is formal, uniform, and uses standard academic phrasing. That is why this site reports per-paragraph flags with a one-line reason instead of asking you to trust a single number."
+    },
+    {
+      "question": "Why do different tools give me different percentages?",
+      "answer": "Because they are different tools. Each detector uses a different underlying model, was trained on different data, and sets its own threshold for what counts as a flag. The same paragraph can score low on one checker and mid-range or high on another, and both are acting consistently with their own method."
+    },
+    {
+      "question": "What actually lowers an AI score?",
+      "answer": "The things the signals measure: varied sentence rhythm (long and short sentences mixed, not a steady cadence), original phrasing instead of stock AI phrases, and concrete, specific detail that a language model could not have predicted. Writing that surprises reads as human because that is precisely what the perplexity signal rewards."
+    },
+    {
+      "question": "How should I read this site's estimate?",
+      "answer": "Read the overall percentage together with its band — low, mid-range, or high — then go to the per-paragraph flags and their one-line reasons. The useful question is not \"is the number right?\" but \"does the reason given for each flag fit what I actually wrote?\" If a flag's reason matches a real weak spot in the draft, that paragraph deserves another look before you submit."
+    }
+  ]
+}
