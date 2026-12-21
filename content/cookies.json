@@ -1,0 +1,59 @@
+{
+  "title": "Cookies Policy — AI Detector",
+  "description": "What AI Detector stores in your browser, what it never stores, and how paid accounts keep their scan history.",
+  "h1": "Cookies Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-free-tool-stores",
+      "title": "What the free tool stores",
+      "body": "The free checker runs entirely in your browser. The text you paste never leaves your device: no upload, no server copy, no cookie that records it.",
+      "items": [
+        {
+          "title": "Local only",
+          "body": "Your pasted text and your results live in the page you have open. Close the tab and they are gone."
+        }
+      ]
+    },
+    {
+      "id": "cookies-we-use",
+      "title": "Cookies this site uses",
+      "body": "We keep the list short on purpose.",
+      "items": [
+        {
+          "title": "Essential cookies",
+          "body": "A session cookie keeps the site working and remembers choices like your preferred billing view. These cannot be switched off without breaking the site."
+        },
+        {
+          "title": "Paid account sessions",
+          "body": "If you sign in to a paid plan, a login cookie keeps you signed in. It is removed when you sign out."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-use",
+      "title": "What we do not use",
+      "body": "No advertising cookies, no cross-site trackers, no social media pixels. We do not build a profile of you from your checks. For account data beyond cookies, see our [privacy policy](/privacy/).",
+      "items": [
+        {
+          "title": "Scan history",
+          "body": "Paid plans keep a scan history for you to review; how long it is kept depends on the plan and is stated on the pricing page. Free use keeps no history at all."
+        },
+        {
+          "title": "Changes",
+          "body": "If this policy changes, the new version applies from the day it is published. Questions go through the form on our [contact page](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detector"
+    }
+  }
+}

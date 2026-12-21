@@ -1,0 +1,64 @@
+{
+  "title": "Refund Policy — AI Detector",
+  "description": "How to cancel a plan on AI Detector, when to expect a refund, and what happens to a one-time pass.",
+  "h1": "Refunds and Cancellation",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancel-anytime",
+      "title": "Cancel anytime",
+      "body": "Monthly and yearly plans renew until you cancel. Cancel from your account settings at any time, and you keep access until the end of the period you paid for.",
+      "items": [
+        {
+          "title": "What cancellation stops",
+          "body": "Cancelling stops the next charge. It does not end your current access early, and it does not delete your scan history."
+        },
+        {
+          "title": "Intro prices",
+          "body": "A first-month intro price applies to your first billing period only. After it ends, the plan renews at its regular price, which is shown beside the intro price on [the pricing page](/pricing/) before you buy."
+        }
+      ]
+    },
+    {
+      "id": "refund-requests",
+      "title": "Refund requests",
+      "body": "If a charge was made in error, or the tool did not work for you, write within 14 days of the charge through the form on our contact page. Include the email you paid with, the plan, and the date and amount of the charge.",
+      "items": [
+        {
+          "title": "What we refund",
+          "body": "We refund accidental or duplicate charges in full, and a first purchase you could not use, after checking that the tool did not deliver what the plan promised."
+        },
+        {
+          "title": "What we do not refund",
+          "body": "Plans used well beyond their included scans are not refunded, and neither are results you simply disagree with. Remember that every score is an estimate, not a verdict."
+        }
+      ]
+    },
+    {
+      "id": "one-time-pass",
+      "title": "Deadline Pass",
+      "body": "The Deadline Pass is a one-time purchase that lasts 14 days from the day you buy it, with a fixed number of scans. It does not renew and needs no cancellation.",
+      "items": [
+        {
+          "title": "Refunds on the pass",
+          "body": "If the pass did not work at all for you, write within 14 days of purchase with the same details as any other refund request."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "Refund and billing questions go through [the contact form](/contact/), not through comments or third parties. We answer every message personally."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detector"
+    }
+  }
+}

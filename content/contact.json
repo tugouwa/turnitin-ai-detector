@@ -1,0 +1,57 @@
+{
+  "title": "Contact — AI Detector",
+  "description": "Write to the owner of AI Detector about a result that looks wrong, a billing or refund question, a privacy request, or a missing feature.",
+  "h1": "Contact",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "write-through-the-form",
+      "title": "Write through the form",
+      "body": "This site has one contact channel: the message form on this page. It goes straight to the owner, who reads every message and usually replies within a few days.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "Tell us what you were checking and what you expected, so we can act on the message without follow-up questions."
+        }
+      ]
+    },
+    {
+      "id": "what-to-write-about",
+      "title": "What visitors write about",
+      "body": "Most messages fall into four kinds. Pick the one closest to yours and include what it asks for.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "If the ai detection score or a flagged paragraph does not match your own judgment, include the exact text you pasted and what you expected. Text you paste stays in your browser, so only the excerpt you copy into the message reaches us."
+        },
+        {
+          "title": "Billing and refunds",
+          "body": "For a charge, a renewal you did not expect, or a refund request, include the email address you paid with, the plan, and the date of the charge. Refund rules are on our [refund policy page](/refund/)."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "If you have a paid account and want your scan history or account deleted, say so and use the same email you signed up with. We delete it and confirm."
+        },
+        {
+          "title": "Missing features",
+          "body": "Tell us what you tried to do and what got in the way. Feature requests shape what gets built next."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We cannot advise on an academic misconduct case, guarantee any score, or write appeals for you. A result from this tool is an estimate, and your school's own process is the only one that decides your case. We also cannot help with third-party tools, including Turnitin itself."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detector"
+    }
+  }
+}

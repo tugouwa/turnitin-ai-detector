@@ -1,0 +1,40 @@
+{
+  "title": "Privacy Policy",
+  "description": "What AI Detector collects, what it never collects, and how to reach us about your data.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data",
+      "title": "What the tool handles",
+      "body": "Text you check runs in your own browser and is cleared when you leave the page. It is never uploaded to this site's servers, so there is no copy stored, shared, or sold."
+    },
+    {
+      "id": "accounts",
+      "title": "Account email",
+      "body": "If you create an account, the site keeps the email you sign in with. It is used for sign-in, purchases, and the receipts and notices that go with them, and it is kept while the account is open. Ask for it to be deleted and it is deleted."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments run through a hosted payment provider. Card details go to that provider, never to this site; this site keeps only the purchase record it needs for your plan."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking",
+      "body": "This site runs no advertising or tracking cookies. The only cookies present are the ones sign-in and checkout need, and clearing the site's cookies in your browser withdraws that consent entirely."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and how to reach us",
+      "body": "You can ask what data is held about you, ask for it deleted, or report a privacy concern through the [contact form](/contact/). Say which email your account or purchase used so the request can be acted on."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "description": "What AI Detector collects, what it never collects, and how to reach us about your data."
+  }
+}

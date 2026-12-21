@@ -1,0 +1,16 @@
+{
+  "name": "AI Detector",
+  "short_name": "AI Detector",
+  "description": "Check how much of your text reads as AI-written. Free, independent, no sign-up: it runs in your browser and your text never leaves your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f1f3f6",
+  "theme_color": "#f1f3f6",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

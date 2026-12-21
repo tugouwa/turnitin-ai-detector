@@ -1,0 +1,110 @@
+// The home page: the tool is the first screen — one compact headline, the
+// paste-and-check loop, and nothing else above it. The sections below it
+// render content/home.json's sections in the array's order, so the owner can
+// reorder them from the Studio without a code change.
+
+import { Cards, Closing, Faq, HeroTool, Points, Section } from "@/components/Layout";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { AiTextCheckTool } from "./AiTextCheckTool";
+import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { renderInline, renderRichText } from "@/lib/rich-text";
+import type { PageContent, PageSection } from "@/lib/content";
+import type { Route, SiteConfig } from "@/lib/site-config";
+import type { ReactNode } from "react";
+
+function sectionNode(section: PageSection, t: UiStrings): ReactNode {
+  if (section.id === "closing") {
+    return (
+      <Closing
+        key={section.id}
+        id={section.id}
+        title={section.title}
+        line={renderInline(section.body, "closing-line")}
+        action={
+          <a className="ss-primary" href="#tool">
+            {t.primaryReady}
+          </a>
+        }
+      />
+    );
+  }
+  const items = section.items ?? [];
+  const isTool = section.id === "tool";
+  return (
+    <Section
+      key={section.id}
+      id={isTool ? "how-to-check" : section.id}
+      title={section.title}
+      lead={section.body ? renderRichText(section.body, `sec-${section.id}`) : undefined}
+    >
+      {isTool && section.steps ? (
+        <div className="ss-steps">
+          {section.steps.map((step) => (
+            <div className="ss-step" key={step.title}>
+              <h3>{step.title}</h3>
+              <p>{renderInline(step.body, `step-${step.title}`)}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {section.id === "what-this-is" ? (
+        <figure className="ss-figure">
+          <img
+            src="/images/student-reviewing-draft.png"
+            alt={t.figureAlt}
+            width={1200}
+            height={675}
+            loading="lazy"
+          />
+          <figcaption>{t.figureCaption}</figcaption>
+        </figure>
+      ) : null}
+      {items.length >= 3 ? (
+        <Cards>
+          {items.map((item, index) => (
+            <div className="ss-card" key={item.title ?? index}>
+              {item.title ? <h3>{item.title}</h3> : null}
+              {item.text ? <p>{renderInline(item.text, `card-${section.id}-${index}`)}</p> : null}
+            </div>
+          ))}
+        </Cards>
+      ) : items.length > 0 ? (
+        <Points items={items} />
+      ) : null}
+    </Section>
+  );
+}
+
+export default function HomePage({
+  content,
+  config,
+  route,
+}: {
+  content: PageContent;
+  config: SiteConfig;
+  route: Route;
+}) {
+  const t = uiStringsFor(config.language);
+  const sections = content.sections ?? [];
+  const closing = sections.find((section) => section.id === "closing");
+  const rest = sections.filter((section) => section.id !== "closing");
+  const faq = content.faq ?? [];
+  return (
+    <>
+      <SiteHeader path={route.path} />
+      <main id="main">
+        <HeroTool id="check" title={content.h1} intro={content.heroText}>
+          <AiTextCheckTool strings={t} language={config.language || "en"} />
+        </HeroTool>
+        {rest.map((section) => sectionNode(section, t))}
+        {faq.length ? (
+          <Section id="faq" title={t.faqHeading}>
+            <Faq items={faq.map((item) => ({ ...item, key: item.question }))} />
+          </Section>
+        ) : null}
+        {closing ? sectionNode(closing, t) : null}
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

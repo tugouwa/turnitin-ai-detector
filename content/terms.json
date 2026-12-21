@@ -1,0 +1,82 @@
+{
+  "title": "Terms of Service — AI Detector",
+  "description": "The terms of service for AI Detector: acceptable use, ownership of submitted text, what an ai detection result means, and the limits of our liability.",
+  "h1": "Terms of Service",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "who-we-are",
+      "title": "About these terms",
+      "body": "AI Detector is an independent site run by its owner, built for students and applicants who want an honest estimate before they submit. By using this site you agree to the terms on this page.",
+      "items": [
+        {
+          "title": "Who we are",
+          "body": "One person runs this site. There is no company behind it, no editorial team, and no affiliation with Turnitin or any other detection vendor named on these pages."
+        },
+        {
+          "title": "What the tool is",
+          "body": "A free checker you paste text into. It estimates how much of the text reads as AI-generated, flags paragraphs, and explains the score. It is not Turnitin and does not produce a Turnitin report."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool for your own drafts and decisions. Do not use it to attack, harass or misrepresent anyone.",
+      "items": [
+        {
+          "title": "What you must own",
+          "body": "Only paste text you wrote, have the rights to, or are allowed to check. Submitting someone else's private or unpublished work without permission is a breach of these terms."
+        },
+        {
+          "title": "What you must not do",
+          "body": "Do not scrape the site, overload it with automated requests, or present a result from this tool as an official academic-integrity finding. We may suspend access for abuse."
+        }
+      ]
+    },
+    {
+      "id": "results-are-estimates",
+      "title": "Results are estimates, not verdicts",
+      "body": "The tool reports an ai detection estimate, not proof of misconduct. Every number on the result page should be read as a signal, not a judgment.",
+      "items": [
+        {
+          "title": "How the estimate works",
+          "body": "The tool looks at statistical patterns in AI writing detection, such as how predictable each sentence is, how much burstiness the writing shows, and paragraph level signals, then compares them with patterns typical of human written text."
+        },
+        {
+          "title": "What a score does not prove",
+          "body": "A high score does not prove a text was machine-written, and a low one does not prove it was human written. AI detection tools, including Turnitin's, produce false positives; nobody should face a misconduct charge based on a score alone."
+        },
+        {
+          "title": "No guarantee",
+          "body": "We do not guarantee the accuracy of any result and we are not liable for decisions you make from it."
+        }
+      ]
+    },
+    {
+      "id": "liability",
+      "title": "Liability and changes",
+      "body": "The tool is provided as is, without warranties. To the extent the law allows, the site owner is not liable for losses that follow from a result you relied on.",
+      "items": [
+        {
+          "title": "Changes to these terms",
+          "body": "We may update this page as the tool changes. The version published here is the one that applies to your use."
+        },
+        {
+          "title": "Questions",
+          "body": "If anything here is unclear, [write to us through the form on our contact page](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detector"
+    }
+  }
+}

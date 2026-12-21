@@ -1,0 +1,241 @@
+{
+  "title": "Pricing — Free AI Detector and Paid Plans",
+  "description": "Free AI detector with paid plans from $1 for your first month: longer scans, PDF reports and scan history. No sign-up needed for the free check.",
+  "h1": "AI Detector pricing",
+  "heroText": "The check stays free in your browser with no sign-up. Plans exist for longer drafts, more scans, and results you can keep — students, applicants, and anyone handing in work under a deadline.",
+  "ctas": [
+    {
+      "label": "Start the free check",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Every paid plan runs the same check as the free one; what changes is how much text you can check and what you can keep.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. The full check on the first screen: overall score, per-paragraph flags, score guide. No sign-up, text never uploaded. 5 scans a day, up to 3,000 characters each."
+        },
+        {
+          "title": "Pro",
+          "body": "$1 for your first month (first-time customers only), then $9.99/month. Scans up to 30,000 characters, 100 scans a month, PDF report export, scan history kept 12 months."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$7.50/month, billed $89.99 yearly — save 25% against the monthly plan. Same limits as Pro monthly: 30,000 characters per scan, 100 scans a month, PDF export, 12 months of history."
+        },
+        {
+          "title": "Scholar",
+          "body": "$19.99/month. Scans up to 60,000 characters, 300 scans a month, batch up to 10 files, shareable report links, and scan history kept 36 months."
+        },
+        {
+          "title": "Scholar yearly",
+          "body": "$15.83/month, billed $189.99 yearly — save 21% against the monthly plan. Same limits as Scholar monthly: 60,000 characters, 300 scans, 10-file batches, 36 months of history."
+        },
+        {
+          "title": "Deadline Pass",
+          "body": "$6.99 once, lasts 14 days. 30 scans, up to 30,000 characters each, PDF export included, and history kept 30 days. No subscription, nothing to cancel."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "",
+      "table": {
+        "caption": "Plan limits at a glance",
+        "columns": [
+          "Free",
+          "Pro",
+          "Pro yearly",
+          "Scholar",
+          "Scholar yearly",
+          "Deadline Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$1 first month, then $9.99/mo",
+              "$89.99/yr",
+              "$19.99/mo",
+              "$189.99/yr"
+            ],
+            "status": "working",
+            "recordKey": "plan-price-row",
+            "observedAt": "2026-12-29"
+          },
+          {
+            "cells": [
+              "Max characters per scan",
+              "3,000",
+              "30,000",
+              "30,000",
+              "60,000",
+              "60,000"
+            ],
+            "status": "working",
+            "recordKey": "plan-chars-row",
+            "observedAt": "2026-12-29"
+          },
+          {
+            "cells": [
+              "Scans",
+              "5/day",
+              "100/month",
+              "100/month",
+              "300/month",
+              "300/month"
+            ],
+            "status": "working",
+            "recordKey": "plan-scans-row",
+            "observedAt": "2026-12-29"
+          },
+          {
+            "cells": [
+              "PDF report export",
+              "No",
+              "Yes",
+              "Yes",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "plan-pdf-row",
+            "observedAt": "2026-12-29"
+          },
+          {
+            "cells": [
+              "Batch files",
+              "No",
+              "No",
+              "No",
+              "10",
+              "10"
+            ],
+            "status": "working",
+            "recordKey": "plan-batch-row",
+            "observedAt": "2026-12-29"
+          },
+          {
+            "cells": [
+              "Shareable report links",
+              "No",
+              "No",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "plan-links-row",
+            "observedAt": "2026-12-29"
+          },
+          {
+            "cells": [
+              "Scan history kept",
+              "Not kept",
+              "12 months",
+              "12 months",
+              "36 months",
+              "36 months"
+            ],
+            "status": "working",
+            "recordKey": "plan-history-row",
+            "observedAt": "2026-12-29"
+          }
+        ],
+        "lastCheckedAt": "2026-12-29"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Payments",
+      "body": "Checkout runs on a secure hosted payment page. Card, PayPal, Apple Pay and Google Pay are accepted, and the checkout states any tax before you pay."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling, and refunds, answered in plain words."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel a subscription?",
+      "answer": "Yes, anytime. Cancelling stops the next charge, and your plan stays active until the end of the period you already paid for. Credits and history attached to that plan remain until it ends."
+    },
+    {
+      "question": "What happens after the $1 first month?",
+      "answer": "Pro continues at $9.99 a month, billed on the same date each month. The intro price is for first-time customers only, and the regular price is shown beside it before you pay so there is no surprise at renewal."
+    },
+    {
+      "question": "How does yearly billing work?",
+      "answer": "A yearly plan is charged once for the whole year ($89.99 for Pro yearly, $189.99 for Scholar yearly) and renews annually until you cancel. It works out cheaper per month than the monthly price of the same plan."
+    },
+    {
+      "question": "What happens when a Deadline Pass runs out?",
+      "answer": "After 14 days the pass ends on its own. Nothing renews and nothing is charged again. If you still need scans, buy another pass or start a monthly plan."
+    },
+    {
+      "question": "How do I get a refund or ask about a charge?",
+      "answer": "Write through the [contact form](/contact/) with the email you paid from and what the charge was for. A wrong-looking charge is fixed, and questions about a plan you cancelled are answered there too."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "AI Detector paid plans",
+    "description": "Paid plans for AI Detector: longer scans, PDF report export, batch files and scan history, with a free browser-based check for everyone.",
+    "offers": {
+      "@type": "AggregateOffer",
+      "lowPrice": "0",
+      "highPrice": "189.99",
+      "priceCurrency": "USD",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "1.00",
+          "priceCurrency": "USD",
+          "description": "First month, then $9.99/month"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro yearly",
+          "price": "89.99",
+          "priceCurrency": "USD",
+          "description": "$89.99 billed yearly"
+        },
+        {
+          "@type": "Offer",
+          "name": "Scholar",
+          "price": "19.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Scholar yearly",
+          "price": "189.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Deadline Pass",
+          "price": "6.99",
+          "priceCurrency": "USD",
+          "description": "One-time, 14 days"
+        }
+      ]
+    }
+  }
+}

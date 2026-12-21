@@ -1,0 +1,114 @@
+{
+  "title": "AI Detector — Free Turnitin AI Checker Alternative",
+  "description": "A free Turnitin AI detector alternative: paste your essay, get an AI-likelihood score with per-paragraph flags in your browser. No sign-up, no upload.",
+  "h1": "Turnitin AI detector alternative",
+  "heroText": "Paste your essay below and get an overall AI-likelihood score, a flag on every paragraph that reads like AI generated text, and a one-line reason for each flag. The check runs entirely in your browser: no sign-up, and your text is never uploaded. An independent alternative to the Turnitin AI detector your school runs, free to try — 5 scans a day, up to 3,000 characters per scan.",
+  "ctas": [
+    {
+      "label": "Check my text now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See paid plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "How to check your text",
+      "body": "One scan returns one overall percentage, a flag on every suspect paragraph, and a plain-language guide to reading the score. Nothing to install and nothing to create.",
+      "steps": [
+        {
+          "title": "Paste your draft",
+          "body": "Copy your essay or assignment text into the box. The check runs on the device you are using, so the text stays with you."
+        },
+        {
+          "title": "Run the check",
+          "body": "The scan takes seconds. You get an overall AI-likelihood percentage and a flag on every paragraph worth a second look."
+        },
+        {
+          "title": "Review the flags",
+          "body": "Each flag comes with a one-line reason in plain words. Revise the passages that read like AI generated text before you hand the work in."
+        }
+      ]
+    },
+    {
+      "id": "what-this-is",
+      "title": "What this site is",
+      "body": "This is an independent site run by its owner, built for students and applicants who want an honest estimate before they submit. It is not affiliated with, endorsed by, or connected to Turnitin or any school; the name on the site describes the job it does, nothing more. Most free detectors put an account wall in front of the score — GPTZero's free tier asks you to sign in before it shows results ([gptzero.me](https://gptzero.me/), read 21 Dec 2026) — while this one shows the score on the first screen. Checking a draft before submission is part of ordinary academic integrity: you look at what a detector would notice, then revise in your own voice. What you read here stays between you and your browser; the details are in the [privacy policy](/privacy/), and the rules for using the site are in the [Terms of Service](/terms/)."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the check reads your text",
+      "body": "Detectors do not search a database of essays. They judge the writing itself, and this tool gives you the same kind of readout: an overall percentage plus per-paragraph flags you can act on.",
+      "items": [
+        {
+          "title": "Paragraph-level flags",
+          "body": "The score is broken down paragraph by paragraph, with the underlying readout computed at sentence level, so you see which passages drive the number instead of guessing from one percentage."
+        }
+      ]
+    },
+    {
+      "id": "score-meaning",
+      "title": "Score interpretation",
+      "body": "The percentage is a guide to where your text sits, and the paragraph flags matter more than the headline number. Treat the result as a pre-submission warning light, not a grade. Read it this way:",
+      "items": [
+        {
+          "title": "Low score",
+          "body": "Most paragraphs read as human writing. Nothing in the flags stands out, so the draft is ready to submit as far as this check can tell."
+        },
+        {
+          "title": "Mid-range score",
+          "body": "Some passages pattern like AI generated text — often boilerplate openings, conclusions, or heavily polished paragraphs. Open the flags and rewrite those spots in your own words."
+        },
+        {
+          "title": "High score",
+          "body": "A large share of the text reads machine-written. That happens with unedited AI drafts, but also with very formal, uniform writing. Work through each flag and vary your sentences."
+        }
+      ]
+    },
+    {
+      "id": "when-you-need-more",
+      "title": "When you need more",
+      "body": "Longer theses and repeated checks need more headroom, and paid detectors are the norm: Copyleaks charges individual users $13.99–$16.99 a month ([copyleaks.com](https://www.copyleaks.com/pricing), read 29 Dec 2026). The plans here keep the same free check and add longer scans, PDF reports, and scan history — the [pricing page](/pricing/) lists every cap in plain numbers."
+    },
+    {
+      "id": "closing",
+      "title": "Run a free check",
+      "body": "Your draft is one paste away from an honest answer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why did a paragraph I wrote myself get flagged?",
+      "answer": "AI detection accuracy varies with writing style, and all detectors estimate, so false positives happen. Formal, well-structured academic prose is the most common victim: it is uniform and predictable, which is exactly what detectors look for. Treat a flag as a prompt to add your own voice, not as proof the tool thinks you cheated."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI Detector",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web browser",
+    "description": "Free browser-based AI text detector with an overall AI-likelihood score, per-paragraph flags, and a plain-language score guide. No sign-up, no text upload.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "5 scans a day, up to 3,000 characters per scan, no sign-up"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro",
+        "price": "1.00",
+        "priceCurrency": "USD",
+        "description": "First month for $1, then $9.99/month"
+      }
+    ]
+  }
+}
