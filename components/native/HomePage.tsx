@@ -22,7 +22,7 @@ function sectionNode(section: PageSection, t: UiStrings): ReactNode {
         line={renderInline(section.body, "closing-line")}
         action={
           <a className="ss-primary" href="#check">
-            {t.primaryReady}
+            {t.pasteLabel}
           </a>
         }
       />

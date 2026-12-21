@@ -231,6 +231,25 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
             {formatMessage(t.charCount, { count: formatNumber(text.trim().length, language) })}
           </p>
         </div>
+        <div className="ss-actions capability-actions">
+          <PrimaryAction
+            aria-disabled={!ready || working}
+            aria-busy={working || undefined}
+            data-jtbd-action="run-check"
+            onClick={run}
+          >
+            {working ? t.primaryWorking : ready ? t.primaryReady : t.primaryNotReady}
+          </PrimaryAction>
+          <button
+            type="button"
+            className="ss-secondary"
+            data-tool-action="clear"
+            onClick={clear}
+            disabled={working || undefined}
+          >
+            {t.clear}
+          </button>
+        </div>
         {phase === "error" && outcome ? (
           <p className="ss-alert" role="alert">
             {errorText}
@@ -317,25 +336,6 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
             <p className="ss-estimate">{t.estimateNote}</p>
           </div>
         ) : null}
-        <div className="ss-actions capability-actions">
-          <PrimaryAction
-            aria-disabled={!ready || working}
-            aria-busy={working || undefined}
-            data-jtbd-action="run-check"
-            onClick={run}
-          >
-            {working ? t.primaryWorking : ready ? t.primaryReady : t.primaryNotReady}
-          </PrimaryAction>
-          <button
-            type="button"
-            className="ss-secondary"
-            data-tool-action="clear"
-            onClick={clear}
-            disabled={working || undefined}
-          >
-            {t.clear}
-          </button>
-        </div>
         <p className="ss-fineprint">
           {t.privacyLine} {t.limitsLine} {t.paidPlansLead}
           <a href="/pricing/">{t.paidPlansLink}</a>.

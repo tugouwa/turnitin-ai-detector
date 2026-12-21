@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro yearly",
-          "body": "$7.50/month, billed $89.99 yearly — save 25% against the monthly plan. Same limits as Pro monthly: 30,000 characters per scan, 100 scans a month, PDF export, 12 months of history."
+          "body": "$7.50/month, billed $89.99 yearly — save 25% against the monthly plan. Same limits as Pro monthly: 100 scans a month, PDF export, 12 months of history."
         },
         {
           "title": "Scholar",
@@ -38,7 +38,7 @@
         },
         {
           "title": "Deadline Pass",
-          "body": "$6.99 once, lasts 14 days. 30 scans, up to 30,000 characters each, PDF export included, and history kept 30 days. No subscription, nothing to cancel."
+          "body": "$6.99 once, lasts 14 days. 30 scans at Pro's per-scan length, PDF export included, and history kept 30 days. No subscription, nothing to cancel."
         }
       ]
     },
@@ -170,7 +170,7 @@
     },
     {
       "question": "What happens after the $1 first month?",
-      "answer": "Pro continues at $9.99 a month, billed on the same date each month. The intro price is for first-time customers only, and the regular price is shown beside it before you pay so there is no surprise at renewal."
+      "answer": "Pro continues at the regular monthly price, billed on the same date each month. The intro price is for first-time customers only, and that regular price is shown beside it before you pay so there is no surprise at renewal."
     },
     {
       "question": "How does yearly billing work?",
