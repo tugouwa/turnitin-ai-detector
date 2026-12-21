@@ -82,7 +82,7 @@ export default function PricingPage({ route, content, config }: Props) {
   const cta = content.ctas[0];
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="ss-page-head">
           <div className="ss-page-shell">
@@ -117,7 +117,7 @@ export default function PricingPage({ route, content, config }: Props) {
           />
         ) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

@@ -8,27 +8,27 @@
     {
       "id": "data",
       "title": "What the tool handles",
-      "body": "Text you check runs in your own browser and is cleared when you leave the page. It is never uploaded to this site's servers, so there is no copy stored, shared, or sold."
+      "body": "Text you check runs in your own browser: the score, the band and the per-paragraph flags are all computed on your device, and the text is cleared when you leave or reload the page. It is never uploaded to this site's servers, so there is no copy stored, shared, or sold — there is nothing stored at all."
     },
     {
       "id": "accounts",
       "title": "Account email",
-      "body": "If you create an account, the site keeps the email you sign in with. It is used for sign-in, purchases, and the receipts and notices that go with them, and it is kept while the account is open. Ask for it to be deleted and it is deleted."
+      "body": "The free check needs no account and no email address: nothing ties the text you check to you. If you write through the [contact form](/contact/), the email you give there is kept so a reply can reach you, and you can ask to have it deleted. Should a paid plan one day add accounts, the same rule applies: only the email you sign in with is kept, used for sign-in and receipts."
     },
     {
       "id": "payments",
       "title": "Payments",
-      "body": "Payments run through a hosted payment provider. Card details go to that provider, never to this site; this site keeps only the purchase record it needs for your plan."
+      "body": "Plans are listed on the [pricing page](/pricing/). If you buy one, payment runs through the payment provider's own hosted checkout: card details go to the provider, never to this site, and this site keeps only the purchase record it needs to grant your plan and honour a refund."
     },
     {
       "id": "no-tracking",
       "title": "No tracking",
-      "body": "This site runs no advertising or tracking cookies. The only cookies present are the ones sign-in and checkout need, and clearing the site's cookies in your browser withdraws that consent entirely."
+      "body": "The site runs no advertising or tracking cookies, and no third-party analytics scripts. The only thing kept on your device is the daily scan counter in your browser's local storage, which makes the free 5-scans-a-day limit survive a refresh on this device; clearing the site's data in your browser resets that counter and removes the only trace of a visit."
     },
     {
       "id": "rights",
       "title": "Your rights and how to reach us",
-      "body": "You can ask what data is held about you, ask for it deleted, or report a privacy concern through the [contact form](/contact/). Say which email your account or purchase used so the request can be acted on."
+      "body": "You can ask what is held about you, ask for it to be deleted, or report a privacy concern through the [contact form](/contact/). For a form message, name the email you wrote from so the request can be matched — there is nothing else to look up, because the checker keeps nothing."
     }
   ],
   "schema": {

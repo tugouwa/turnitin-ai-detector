@@ -19,19 +19,19 @@
     {
       "id": "tool",
       "title": "How to check your text",
-      "body": "One scan returns one overall percentage, a flag on every suspect paragraph, and a plain-language guide to reading the score. Nothing to install and nothing to create.",
+      "body": "One scan returns one overall percentage with its band, a flag on every suspect paragraph with a plain-language reason, and a readout of what moved the score. Nothing to install and nothing to create.",
       "steps": [
         {
           "title": "Paste your draft",
-          "body": "Copy your essay or assignment text into the box. The check runs on the device you are using, so the text stays with you."
+          "body": "Copy your essay or assignment text into the box. The counter under it shows how much of the free 3,000 characters per scan you are using, and the whole check runs on the device you are using, so the text stays with you."
         },
         {
           "title": "Run the check",
-          "body": "The scan takes seconds. You get an overall AI-likelihood percentage and a flag on every paragraph worth a second look."
+          "body": "Press Check my text now. The scan takes about a second and returns an overall AI-likelihood percentage with its band — low, mid-range or high — above a flag on every paragraph worth a second look."
         },
         {
           "title": "Review the flags",
-          "body": "Each flag comes with a one-line reason in plain words. Revise the passages that read like AI generated text before you hand the work in."
+          "body": "Each flag carries a one-line reason: the stock AI phrases it found, the even sentence rhythm it read, or the human signals that kept the score down. A copy-summary control bundles the flags into one clipboard note to keep beside your draft while you revise, and then you check again."
         }
       ]
     },
@@ -47,7 +47,7 @@
       "items": [
         {
           "title": "Paragraph-level flags",
-          "body": "The score is broken down paragraph by paragraph, with the underlying readout computed at sentence level, so you see which passages drive the number instead of guessing from one percentage."
+          "body": "The score is broken down paragraph by paragraph, with the underlying readout computed at sentence level, so you see which passages drive the number instead of guessing from one percentage. The signals it weighs are the ones detectors read in AI prose: stock phrases found verbatim (\"It is important to note\", \"plays a crucial role\"), sentence-length uniformity, formal connector and punctuation patterns, and the human signals — contractions, first person, concrete specifics — that pull the score back down."
         }
       ]
     },
@@ -58,7 +58,7 @@
       "items": [
         {
           "title": "Low score",
-          "body": "Most paragraphs read as human writing. Nothing in the flags stands out, so the draft is ready to submit as far as this check can tell."
+          "body": "Most paragraphs read as human writing. Nothing in the flags stands out, so the draft is ready to submit as far as this check can tell — an estimate to read your draft by, not a verdict."
         },
         {
           "title": "Mid-range score",

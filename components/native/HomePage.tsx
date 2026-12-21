@@ -91,7 +91,7 @@ export default function HomePage({
   const faq = content.faq ?? [];
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <HeroTool id="check" title={content.h1} intro={content.heroText}>
           <AiTextCheckTool strings={t} language={config.language || "en"} />
@@ -104,7 +104,7 @@ export default function HomePage({
         ) : null}
         {closing ? sectionNode(closing, t) : null}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

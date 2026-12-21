@@ -19,7 +19,7 @@ export default function ContactPage({ route, content, config }: Props) {
   const topics = topicSection?.items ?? [];
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="ss-page-head">
           <div className="ss-page-shell">
@@ -43,7 +43,7 @@ export default function ContactPage({ route, content, config }: Props) {
           </Section>
         ))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

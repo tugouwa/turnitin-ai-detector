@@ -26,10 +26,10 @@ function sectionNode(section: PageSection) {
   );
 }
 
-export function LegalPage({ route, content }: Props) {
+export function LegalPage({ route, content, config }: Props) {
   return (
     <>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="ss-page-head">
           <div className="ss-page-shell">
@@ -41,7 +41,7 @@ export function LegalPage({ route, content }: Props) {
         </div>
         {(content.sections ?? []).map((section) => sectionNode(section))}
       </main>
-      <SiteFooter />
+      <SiteFooter config={config} />
     </>
   );
 }

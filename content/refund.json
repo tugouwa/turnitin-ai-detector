@@ -8,7 +8,7 @@
     {
       "id": "cancel-anytime",
       "title": "Cancel anytime",
-      "body": "Monthly and yearly plans renew until you cancel. Cancel from your account settings at any time, and you keep access until the end of the period you paid for.",
+      "body": "Monthly and yearly plans renew until you cancel. There is no account to log into: you cancel by writing to us through [the contact form](/contact/), and you keep access until the end of the period you paid for.",
       "items": [
         {
           "title": "What cancellation stops",
@@ -18,7 +18,8 @@
           "title": "Intro prices",
           "body": "A first-month intro price applies to your first billing period only. After it ends, the plan renews at its regular price, which is shown beside the intro price on [the pricing page](/pricing/) before you buy."
         }
-      ]
+      ],
+      "steps": []
     },
     {
       "id": "refund-requests",
@@ -33,23 +34,27 @@
           "title": "What we do not refund",
           "body": "Plans used well beyond their included scans are not refunded, and neither are results you simply disagree with. Remember that every score is an estimate, not a verdict."
         }
-      ]
+      ],
+      "steps": []
     },
     {
       "id": "one-time-pass",
       "title": "Deadline Pass",
-      "body": "The Deadline Pass is a one-time purchase that lasts 14 days from the day you buy it, with a fixed number of scans. It does not renew and needs no cancellation.",
+      "body": "The Deadline Pass is a one-time purchase that lasts 14 days from the day you buy it: 30 scans of up to 30,000 characters each. It does not renew and needs no cancellation.",
       "items": [
         {
           "title": "Refunds on the pass",
           "body": "If the pass did not work at all for you, write within 14 days of purchase with the same details as any other refund request."
         }
-      ]
+      ],
+      "steps": []
     },
     {
       "id": "questions",
       "title": "Questions",
-      "body": "Refund and billing questions go through [the contact form](/contact/), not through comments or third parties. We answer every message personally."
+      "body": "Refund and billing questions go through [the contact form](/contact/), not through comments or third parties. We answer every message personally.",
+      "items": [],
+      "steps": []
     }
   ],
   "schema": {

@@ -1,57 +1,69 @@
-// The site's chrome: the skip link, the header (brand, nav, account) and the
-// footer (the config's link groups and the small print). Both pieces read the
-// frozen config and the page's language; every word they write themselves
-// comes from lib/ui-strings.ts.
+"use client";
 
-import { siteConfig, normalizeRoutePath } from "@/lib/site-config";
+// The site's chrome: the skip link, the header (brand, the config's nav with
+// one main action at the far right) and the footer (the config's link groups
+// and the small print). Each page passes its own config and path, so the
+// chrome is the site's, not a module's; words it writes itself come from
+// lib/ui-strings.ts by key.
+
+import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "@/components/Layout";
-import { AccountArea } from "@/components/AccountArea";
+import { normalizeRoutePath, type SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-export function SiteHeader({ path = "/" }: { path?: string }) {
-  const t = uiStringsFor(siteConfig.language);
-  const here = normalizeRoutePath(path);
-  const navLink = (href: string, label: string, key: string) => (
+function navLink(href: string, label: string, here: string, key: string) {
+  const anchor = href.startsWith("#");
+  return (
     <a
       key={key}
       href={href}
-      aria-current={href.startsWith("#") ? undefined : normalizeRoutePath(href) === here ? "page" : undefined}
+      aria-current={anchor ? undefined : normalizeRoutePath(href) === here ? "page" : undefined}
     >
       {label}
     </a>
   );
-  const runCheckHref = here === "/" ? "#check" : "/#check";
+}
+
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const t = uiStringsFor(config.language);
+  const here = normalizeRoutePath(currentPath ?? pathname ?? "/");
   return (
     <>
       <a className="ss-skip" href="#main">
         {t.skipToContent}
       </a>
       <Header
+        menuLabel={t.menu}
         brand={
           <Brand
             href="/"
             name={t.brandName}
-            logo={<img src={siteConfig.brandLogo ?? "/favicon.svg"} alt="" width={30} height={30} />}
+            logo={
+              config.brandLogo ? (
+                <img className="brand-logo" src={config.brandLogo} alt="" width={30} height={30} />
+              ) : undefined
+            }
           />
         }
         links={[
-          ...siteConfig.nav.map((item, index) => navLink(item.href, item.label, `nav-${index}`)),
-          navLink("/contact/", t.navContact, "nav-contact"),
-          navLink(runCheckHref, t.navRunCheck, "nav-run-check"),
+          ...config.nav.map((item, index) => navLink(item.href, item.label, here, `nav-${index}`)),
+          navLink("/contact/", t.navContact, here, "nav-contact"),
         ]}
-        actions={<AccountArea pricingHref="/pricing/" />}
-        menuLabel={t.menu}
+        actions={
+          <a className="ss-primary ss-header-cta" href={here === "/" ? "#check" : "/#check"}>
+            {t.navRunCheck}
+          </a>
+        }
       />
     </>
   );
 }
 
-export function SiteFooter() {
-  const t = uiStringsFor(siteConfig.language);
-  void t;
+export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
-    <Footer smallprint={<p>{siteConfig.footerNote}</p>}>
-      {(siteConfig.footerGroups ?? []).map((group) => (
+    <Footer smallprint={<p>{config.footerNote}</p>}>
+      {(config.footerGroups ?? []).map((group) => (
         <div key={group.title} className="ss-footer-col">
           <h3 className="ss-footer-title">{group.title}</h3>
           <ul>

@@ -92,6 +92,13 @@ p a{text-decoration:underline;}
 .ss-figure img{inline-size:100%;block-size:auto;border-radius:var(--radius);}
 .ss-figure figcaption{font-size:14px;color:var(--text-soft);margin-top:8px;}
 
+/* The skip link waits off-screen; focused, it lands inside the page's gutter,
+   never at the window's edge. */
+.ss-skip{position:fixed;inset-block-start:10px;inset-inline-start:var(--ss-gutter);z-index:80;transform:translateY(calc(-100% - 24px));background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;padding:10px 16px;border-radius:var(--radius-small);text-decoration:none;}
+.ss-skip:focus-visible{transform:none;}
+.ss-header-cta{white-space:nowrap;}
+@media (max-width:359px){.ss-header-cta{display:none;}}
+
 /* Chrome: footer groups with room between their links. */
 .ss-footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
 .ss-footer-col li{margin:0;}
@@ -100,7 +107,7 @@ p a{text-decoration:underline;}
 /* Inner pages: the page head (display heading on the first screen), the
    pricing cards, the contact form card. One container edge, one type scale. */
 .ss-page-head{padding:16px 0 0;}
-.ss-page-shell{inline-size:min(var(--ss-feature,72rem),100% - 2*var(--ss-gutter,1.5rem));margin-inline:auto;}
+.ss-page-shell{inline-size:100%;}
 .ss-page-head h1{font-size:clamp(34px,4.4vw,50px);margin:0 0 12px;}
 .ss-page-lede{font-size:18.5px;color:var(--text-soft);max-inline-size:62ch;margin:0 0 8px;}
 .ss-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 0;}

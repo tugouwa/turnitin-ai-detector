@@ -31,7 +31,7 @@
         },
         {
           "title": "What you must not do",
-          "body": "Do not scrape the site, overload it with automated requests, or present a result from this tool as an official academic-integrity finding. We may suspend access for abuse."
+          "body": "Do not scrape the site, overload it with automated requests, or present a result from this tool as an official academic-integrity finding. The free check is 5 scans a day on one device, up to 3,000 characters each; automating around that count counts as overloading. We may suspend access for abuse."
         }
       ]
     },
@@ -42,7 +42,7 @@
       "items": [
         {
           "title": "How the estimate works",
-          "body": "The tool looks at statistical patterns in AI writing detection, such as how predictable each sentence is, how much burstiness the writing shows, and paragraph level signals, then compares them with patterns typical of human written text."
+          "body": "The tool weighs the patterns AI prose tends to leave: stock phrases found verbatim, sentence-length uniformity, formal connector and punctuation patterns, and the human signals — contractions, first person, concrete specifics — that pull the score back down. The readout is computed paragraph by paragraph, and the flags show which passages carried the score."
         },
         {
           "title": "What a score does not prove",
