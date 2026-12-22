@@ -12,7 +12,7 @@
       "items": [
         {
           "title": "Local only",
-          "body": "Your pasted text and your results live in the page you have open. Close the tab and they are gone. One thing persists: the daily scan counter, kept in your browser's local storage so the free 5-scans-a-day limit survives a refresh on this device. Clearing the site's data in your browser removes it — and resets the count."
+          "body": "Your pasted text and your results live in the page you have open. Close the tab and they are gone."
         }
       ]
     },
@@ -23,11 +23,11 @@
       "items": [
         {
           "title": "Essential cookies",
-          "body": "The checker itself sets none: there is no sign-in and no server session, so nothing needs to remember you between visits. If a cookie is ever needed for the site to work, it will be listed here before it is set."
+          "body": "A session cookie keeps the site working and remembers choices like your preferred billing view. These cannot be switched off without breaking the site."
         },
         {
           "title": "Paid account sessions",
-          "body": "There are no accounts today, so no login cookie is set. If a paid plan one day adds sign-in, a login cookie would keep you signed in and be removed when you sign out."
+          "body": "If you sign in to a paid plan, a login cookie keeps you signed in. It is removed when you sign out."
         }
       ]
     },
@@ -38,7 +38,7 @@
       "items": [
         {
           "title": "Scan history",
-          "body": "The free check keeps no history at all. Paid plans, once you can buy them, keep a scan history for you to review; how long it is kept depends on the plan and is stated on the pricing page."
+          "body": "Paid plans keep a scan history for you to review; how long it is kept depends on the plan and is stated on the pricing page. Free use keeps no history at all."
         },
         {
           "title": "Changes",
@@ -55,5 +55,9 @@
       "@type": "Organization",
       "name": "AI Detector"
     }
-  }
+  },
+  "path": "/cookies/",
+  "index": false,
+  "primary_keyword": "AI Detector cookies policy",
+  "faq": []
 }

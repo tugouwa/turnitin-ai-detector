@@ -131,5 +131,22 @@ p a{text-decoration:underline;}
 .ss-form-status[data-kind='error']{color:var(--flag);font-weight:600;}
 @media (max-width:980px){.ss-plans{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:720px){.ss-steps{grid-template-columns:1fr;}.ss-plans{grid-template-columns:1fr;}}
+/* Narrow screens: comparison tables keep their columns wide enough to read —
+   a label column never drops below its longest word pair, so plan names
+   ("Pro yearly") and term labels wrap at word boundaries, not to 3-4 lines. */
+.ss-scroll th,.ss-scroll td{min-inline-size:110px;}
+.ss-scroll thead th:first-child,.ss-scroll tbody th{min-inline-size:132px;}
+@media (max-width:480px){
+  .ss-scroll>table{min-inline-size:0;}
+  .ss-scroll th,.ss-scroll td{min-inline-size:104px;font-size:15px;padding:8px 10px;}
+  .ss-scroll thead th:first-child,.ss-scroll tbody th{min-inline-size:128px;}
+  /* The action row stacks; every control spans the card, so the pair shares
+     one width instead of one 324px button beside one 78px button. */
+  .ss-actions{flex-direction:column;align-items:stretch;}
+  .ss-actions>.ss-action,.ss-actions>.ss-secondary{flex:1 1 auto;}
+  .ss-actions>.ss-action>.ss-primary,.ss-actions>.ss-secondary{inline-size:100%;}
+}
+/* The last-updated marker the site's pages commit to. */
+.ss-updated{margin:4px 0 0;font-size:14px;color:var(--text-faint);}
 @media (prefers-reduced-motion:reduce){.ss-result{animation:none;}.ss-progressbar i{transition:none;}}
 `;

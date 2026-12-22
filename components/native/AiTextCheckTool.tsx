@@ -6,8 +6,19 @@
 // The free tier's limits (3,000 characters a scan, 5 scans a day) are named
 // where they are hit; the plans page is where their meaning is explained.
 // No checkout lives here — sales are paused, so no buy control exists.
-
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { automated, mayReport, track } from "@/lib/shipsite-events";
+
+/** Fires one funnel event at the moment it happens, when measurement is allowed
+ *  (no Do Not Track / Global Privacy Control, not an automated browser). The
+ *  session id rides along from the kit's own tracker. buy_click, checkout_open,
+ *  purchase and first_paid_use have no client moment while sales are paused:
+ *  there is no buy control, and purchase stays reserved for the payment
+ *  webhook (backend/api.mjs) so revenue is never counted from a client. */
+function report(name: string, props: Record<string, unknown> = {}): void {
+  if (!mayReport() || automated()) return;
+  track(name, props);
+}
 import { PrimaryAction, ToolFrame } from "@/components/Layout";
 import { formatMessage, formatNumber, type UiStrings } from "@/lib/ui-strings";
 import {
@@ -97,6 +108,11 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
   const finishScan = useCallback(() => {
     const checked = checkText(text, scansUsedToday());
     if (checked.kind === "result") {
+      report("result_shown", {
+        ai_percent: checked.result.overall,
+        band: checked.result.band,
+        flagged: checked.result.flagged,
+      });
       recordScan();
       setOutcome(checked);
       setPhase("result");
@@ -128,15 +144,19 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
     // a completed scan case, so it answers as a result note, not an error.
     const chars = value.length;
     if (chars > FREE_CHAR_LIMIT) {
+      // The honest stop that names the plans page: this is the paywall moment.
+      report("paywall_seen", { reason: "over-limit", chars });
       setOutcome({ kind: "over-limit", chars });
       setPhase("error");
       return;
     }
     if (scansUsedToday() >= FREE_SCANS_PER_DAY) {
+      report("paywall_seen", { reason: "daily-limit", used: scansUsedToday() });
       setOutcome({ kind: "daily-limit", used: scansUsedToday() });
       setPhase("error");
       return;
     }
+    report("tool_start", { chars });
     const scanned = checkText(value, scansUsedToday());
     if (scanned.kind === "too-short") {
       setOutcome(scanned);
@@ -176,6 +196,7 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
       await navigator.clipboard.writeText(summary);
       setCopyFailed(false);
       setCopied(true);
+      report("export", { format: "summary-clipboard" });
       timers.current.push(window.setTimeout(() => setCopied(false), 2500));
     } catch {
       setCopied(false);

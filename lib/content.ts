@@ -75,6 +75,8 @@ export type PageContent = {
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
   schema?: Record<string, unknown>;
+  /** ISO date the page was last reviewed — rendered as a visible marker. */
+  lastUpdated?: string;
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];

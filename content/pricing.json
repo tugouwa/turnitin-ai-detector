@@ -1,6 +1,6 @@
 {
   "title": "Pricing — Free AI Detector and Paid Plans",
-  "description": "Free AI detector with paid plans from $1 for your first month: longer scans, PDF reports and scan history. No sign-up needed for the free check.",
+  "description": "Free AI detector that runs in your browser, no upload. Paid plans with longer scans, PDF reports and scan history are coming soon.",
   "h1": "AI Detector pricing",
   "heroText": "The check stays free in your browser with no sign-up. Plans exist for longer drafts, more scans, and results you can keep — students, applicants, and anyone handing in work under a deadline.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Every paid plan runs the same check as the free one; what changes is how much text you can check and what you can keep. Wondering what the score actually reads? See [how AI detection works](/methodology/).",
+      "body": "Every paid plan runs the same check as the free one; what changes is how much text you can check and what you can keep.",
       "items": [
         {
           "title": "Free",
@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro",
-          "body": "$1 for your first month (first-time customers only), then $9.99/month. Scans up to 30,000 characters, 100 scans a month, PDF report export, scan history kept 12 months."
+          "body": "$1 for your first month (first-time customers only), then $9.99/month. Scans up to 30,000 characters, 100 scans a month, PDF report export and scan history."
         },
         {
           "title": "Pro yearly",
-          "body": "$7.50/month, billed $89.99 yearly — save 25% against the monthly plan. Same limits as Pro monthly: 100 scans a month, PDF export, 12 months of history."
+          "body": "$7.50/month, billed $89.99 yearly — save 25% against the monthly plan. Same limits as Pro monthly: 100 scans a month, PDF export and scan history."
         },
         {
           "title": "Scholar",
@@ -103,7 +103,8 @@
               "$1 first month, then $9.99/mo",
               "$89.99/yr",
               "$19.99/mo",
-              "$189.99/yr"
+              "$189.99/yr",
+              "$6.99 once"
             ],
             "status": "working",
             "recordKey": "plan-price-row",
@@ -116,7 +117,8 @@
               "30,000",
               "30,000",
               "60,000",
-              "60,000"
+              "60,000",
+              "30,000"
             ],
             "status": "working",
             "recordKey": "plan-chars-row",
@@ -129,7 +131,8 @@
               "100/month",
               "100/month",
               "300/month",
-              "300/month"
+              "300/month",
+              "30 total"
             ],
             "status": "working",
             "recordKey": "plan-scans-row",
@@ -139,6 +142,7 @@
             "cells": [
               "PDF report export",
               "No",
+              "Yes",
               "Yes",
               "Yes",
               "Yes",
@@ -155,7 +159,8 @@
               "No",
               "No",
               "10",
-              "10"
+              "10",
+              "No"
             ],
             "status": "working",
             "recordKey": "plan-batch-row",
@@ -168,7 +173,8 @@
               "No",
               "No",
               "Yes",
-              "Yes"
+              "Yes",
+              "No"
             ],
             "status": "working",
             "recordKey": "plan-links-row",
@@ -181,7 +187,8 @@
               "12 months",
               "12 months",
               "36 months",
-              "36 months"
+              "36 months",
+              "30 days"
             ],
             "status": "working",
             "recordKey": "plan-history-row",

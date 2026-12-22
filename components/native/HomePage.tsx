@@ -12,6 +12,21 @@ import type { PageContent, PageSection } from "@/lib/content";
 import type { Route, SiteConfig } from "@/lib/site-config";
 import type { ReactNode } from "react";
 
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
 function sectionNode(section: PageSection, t: UiStrings): ReactNode {
   if (section.id === "closing") {
     return (
@@ -89,6 +104,12 @@ export default function HomePage({
   const closing = sections.find((section) => section.id === "closing");
   const rest = sections.filter((section) => section.id !== "closing");
   const faq = content.faq ?? [];
+  const updated = content.lastUpdated
+    ? new Date(`${content.lastUpdated}T00:00:00Z`)
+    : null;
+  const updatedLabel = updated
+    ? `${updated.getUTCDate()} ${MONTHS[updated.getUTCMonth()]} ${updated.getUTCFullYear()}`
+    : "";
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
@@ -96,6 +117,14 @@ export default function HomePage({
         <HeroTool id="check" title={content.h1} intro={content.heroText}>
           <AiTextCheckTool strings={t} language={config.language || "en"} />
         </HeroTool>
+        {updated ? (
+          <div className="ss-page-shell">
+            <p className="ss-updated">
+              Last updated{" "}
+              <time dateTime={content.lastUpdated}>{updatedLabel}</time>
+            </p>
+          </div>
+        ) : null}
         {rest.map((section) => sectionNode(section, t))}
         {faq.length ? (
           <Section id="faq" title={t.faqHeading}>
