@@ -10,22 +10,8 @@ import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { renderInline } from "@/lib/rich-text";
 import type { PageContent, PageSection } from "@/lib/content";
 import type { Route, SiteConfig } from "@/lib/site-config";
+import { formatDateLabel } from "@/lib/date-format";
 import type { ReactNode } from "react";
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 function sectionNode(section: PageSection, t: UiStrings): ReactNode {
   if (section.id === "closing") {
@@ -105,10 +91,7 @@ export default function HomePage({
   const rest = sections.filter((section) => section.id !== "closing");
   const faq = content.faq ?? [];
   const updated = content.lastUpdated
-    ? new Date(`${content.lastUpdated}T00:00:00Z`)
-    : null;
-  const updatedLabel = updated
-    ? `${updated.getUTCDate()} ${MONTHS[updated.getUTCMonth()]} ${updated.getUTCFullYear()}`
+    ? formatDateLabel(content.lastUpdated)
     : "";
   return (
     <>
@@ -121,7 +104,7 @@ export default function HomePage({
           <div className="ss-page-shell">
             <p className="ss-updated">
               Last updated{" "}
-              <time dateTime={content.lastUpdated}>{updatedLabel}</time>
+              <time dateTime={content.lastUpdated}>{updated}</time>
             </p>
           </div>
         ) : null}

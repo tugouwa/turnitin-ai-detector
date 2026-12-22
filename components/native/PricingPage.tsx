@@ -7,6 +7,7 @@ import { Section, Faq, Closing, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderInline } from "@/lib/rich-text";
 import { resolveHref } from "@/lib/content";
+import { formatDateLabel } from "@/lib/date-format";
 import type { PageContent, PageSection, Route, SiteConfig } from "@/lib/content";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
@@ -113,6 +114,14 @@ export default function PricingPage({ route, content, config }: Props) {
             {content.heroText ? <p className="ss-page-lede">{renderInline(content.heroText, "hero")}</p> : null}
           </div>
         </div>
+        {content.lastUpdated ? (
+          <div className="ss-page-shell">
+            <p className="ss-updated">
+              Last updated{" "}
+              <time dateTime={content.lastUpdated}>{formatDateLabel(content.lastUpdated)}</time>
+            </p>
+          </div>
+        ) : null}
         {(content.sections ?? []).map((section) => {
           if (section.table) return tableNode(section);
           if (section.id === "plans" && section.items?.length) return plansNode(section);

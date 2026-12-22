@@ -10,7 +10,7 @@ import type { UiStrings } from "@/lib/ui-strings";
 type Topic = { title: string };
 type Status = { kind: "sending" | "sent" | "error"; text: string; field?: "topic" | "email" | "message" };
 
-export function ContactForm({ t, topics }: { t: UiStrings; topics: Topic[] }) {
+export function ContactForm({ t, topics, path }: { t: UiStrings; topics: Topic[]; path: string }) {
   const [status, setStatus] = useState<Status | null>(null);
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState("");
@@ -37,8 +37,10 @@ export function ContactForm({ t, topics }: { t: UiStrings; topics: Topic[] }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          path,
           email: email.trim(),
-          message: `About: ${topic}\n\n${message.trim()}`,
+          message: message.trim(),
+          topic,
         }),
       });
       if (!response.ok) throw new Error(String(response.status));

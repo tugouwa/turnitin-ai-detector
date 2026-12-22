@@ -30,7 +30,7 @@ export default function ContactPage({ route, content, config }: Props) {
           </div>
         </div>
         <div className="ss-form-wrap">
-          <ContactForm t={t} topics={topics} />
+          <ContactForm t={t} topics={topics} path={route.path} />
         </div>
         {(content.sections ?? []).map((section) => (
           <Section

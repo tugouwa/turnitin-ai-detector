@@ -349,7 +349,11 @@ export async function handleApi(request, env, ctx) {
 
   // ---- contact ----
   if (path === "/api/_site/contact" && method === "POST") {
-    if (!rateLimit(`contact:${clientIp(request)}`, 3, 3600_000)) {
+    // On a preview key QA's browsers share one address, so the per-visitor
+    // limit keys on the visit header when it is present, never on the address
+    // alone (owner-accounts.md, contact form).
+    const visitor = request.headers.get("x-shipsite-qa-visit") || clientIp(request);
+    if (!rateLimit(`contact:${visitor}`, 3, 3600_000)) {
       return json({ error: "rate_limited" }, 429);
     }
     const body = await request.json().catch(() => null);
@@ -359,9 +363,22 @@ export async function handleApi(request, env, ctx) {
       return json({ error: "invalid" }, 400);
     }
     if (!env.DB) return json({ error: "storage_unavailable" }, 503);
+    // The platform contract's row shape: id "msg_" + 16 hex, path the page it
+    // was sent from, payload a JSON object with name, email, message and any
+    // other field the form has, created_at an ISO time. The owner's Studio
+    // inbox reads only rows in this shape.
+    const payload = {
+      name: typeof body?.name === "string" ? body.name.trim().slice(0, 200) : "",
+      email,
+      message,
+    };
+    if (typeof body?.topic === "string" && body.topic.trim()) {
+      payload.topic = body.topic.trim().slice(0, 200);
+    }
+    const pagePath = typeof body?.path === "string" ? body.path.slice(0, 512) : "";
     await env.DB
-      .prepare("INSERT INTO shipsite_contact_messages (id, email, message, user_agent, ip_hash, created_at) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(`msg_${randomToken().slice(0, 16)}`, email, message, request.headers.get("User-Agent") ?? "", await sha256Hex(clientIp(request)), new Date().toISOString())
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(`msg_${randomToken().slice(0, 16)}`, pagePath, JSON.stringify(payload), new Date().toISOString())
       .run();
     return json({ ok: true });
   }
