@@ -43,6 +43,45 @@
       ]
     },
     {
+      "id": "in-practice",
+      "title": "A paid plan in practice",
+      "body": "This is an example of the workflow, not a user quote: a worked run described step by step, using the same check this site runs free in your browser. Nothing in it is invented — you can reproduce every step yourself.",
+      "items": [
+        {
+          "title": "The chapter",
+          "body": "A student has one thesis chapter of about 12,000 characters to hand in and wants to see how it reads before submitting it."
+        },
+        {
+          "title": "The same checker",
+          "body": "The whole chapter is pasted into [the same check](/) this site runs in the browser: one engine, one scoring method, no separate pro tool and no upload."
+        },
+        {
+          "title": "Free: four scans",
+          "body": "The free tier allows 3,000 characters per scan, so a 12,000-character chapter takes four scans — four runs, each returning its own result to read side by side."
+        },
+        {
+          "title": "Pro: one scan",
+          "body": "On Pro the per-scan ceiling rises from 3,000 to 30,000 characters, so the same chapter finishes in one scan instead of four."
+        },
+        {
+          "title": "The result",
+          "body": "The result is the same overall score the free check gives, plus per-paragraph flags across the whole chapter, so each flagged passage is read in the context of the full text rather than a 3,000-character slice of it."
+        },
+        {
+          "title": "Kept and reusable",
+          "body": "That result exports as a PDF report and stays in scan history for 12 months, so it can be attached to an email or re-read later without running the check again."
+        },
+        {
+          "title": "Reproduce it yourself",
+          "body": "Nothing here needs a paid plan to be tested: run the [free check](/) on a long text of your own and compare what it reports with what the plan table above promises."
+        },
+        {
+          "title": "If a plan worked well",
+          "body": "After a paid check has done its job for you, the site welcomes honest feedback through the [contact form](/contact/)."
+        }
+      ]
+    },
+    {
       "id": "comparison",
       "title": "What separates the plans",
       "body": "",
@@ -182,7 +221,7 @@
     },
     {
       "question": "How do I get a refund or ask about a charge?",
-      "answer": "Write through the [contact form](/contact/) with the email you paid from and what the charge was for. A wrong-looking charge is fixed, and questions about a plan you cancelled are answered there too."
+      "answer": "Write through the [contact form](/contact/) with the email you paid from and what the charge was for. A wrong-looking charge is fixed, and questions about a plan you cancelled are answered there too. The full refund policy, including the 14-day window and how a refund is issued, is on the [refund policy](/refund/) page."
     }
   ],
   "schema": {

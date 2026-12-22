@@ -8,6 +8,7 @@
 
 import { usePathname } from "next/navigation";
 import { Brand, Footer, Header } from "@/components/Layout";
+import { VisitTracker } from "@/components/site/VisitTracker";
 import { normalizeRoutePath, type SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
@@ -30,6 +31,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const here = normalizeRoutePath(currentPath ?? pathname ?? "/");
   return (
     <>
+      {/* The site's own visit step: one "visit" event per page load, outside the kit's page_view. */}
+      <VisitTracker />
       <a className="ss-skip" href="#main">
         {t.skipToContent}
       </a>

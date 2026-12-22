@@ -3,7 +3,7 @@
 // table, the payment trust note, billing questions, and the hand back to the
 // free check. Paid checkout is paused for this site, so the page sells
 // nothing: no buy control exists, and the one action is the free check.
-import { Section, Faq, Closing } from "@/components/Layout";
+import { Section, Faq, Closing, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderInline } from "@/lib/rich-text";
 import { resolveHref } from "@/lib/content";
@@ -41,6 +41,29 @@ function plansNode(section: PageSection) {
   return (
     <Section key={section.id} id={section.id} title={section.title} lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}>
       <div className="ss-plans">{(section.items ?? []).map((item) => planCard(item))}</div>
+    </Section>
+  );
+}
+
+// An item section other than "plans" is a walk-through, not a price list: its
+// items are numbered steps, set with the kit's points list in one column so the
+// order of the example stays readable (data-columns="1" is the default column).
+function stepsNode(section: PageSection) {
+  const items = section.items ?? [];
+  return (
+    <Section key={section.id} id={section.id} title={section.title} lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}>
+      <div className="ss-set">
+        <ol className="ss-points" data-columns="1">
+          {items.map((item, index) => (
+            <li key={item.title}>
+              <div className="ss-point">
+                <strong className="ss-point-title">{item.title}.</strong>{" "}
+                <span>{inline(item.body)}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </Section>
   );
 }
@@ -92,7 +115,8 @@ export default function PricingPage({ route, content, config }: Props) {
         </div>
         {(content.sections ?? []).map((section) => {
           if (section.table) return tableNode(section);
-          if (section.items?.length) return plansNode(section);
+          if (section.id === "plans" && section.items?.length) return plansNode(section);
+          if (section.items?.length) return stepsNode(section);
           if (section.id === "faq") {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}>

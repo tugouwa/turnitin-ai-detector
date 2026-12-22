@@ -996,6 +996,7 @@
     }
   ],
   "footerNote": "AI Detector is an independent site, not affiliated with or endorsed by Turnitin. Every score is an estimate, not a verdict — never submit a misconduct finding based on it alone.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1003,7 +1004,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-Y8EF6BW71R"
   },
