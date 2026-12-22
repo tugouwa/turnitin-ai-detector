@@ -36,6 +36,92 @@
       ]
     },
     {
+      "id": "what-is-turnitin-ai-detector",
+      "title": "What is Turnitin's AI detector?",
+      "body": "What is Turnitin's AI detector in practice? An add-on to Turnitin Feedback Studio that institutions license and switch on: it gives the instructor grading your paper an AI writing percentage inside the Similarity Report, next to the similarity score ([turnitin.com](https://www.turnitin.com/products/feedback-studio/), read 22 Dec 2026). It reads the document you submitted, not a database of past essays — it estimates patterns in the writing itself, the same class of signals this site's checker weighs. The \"Turnitin AI checker\" people talk about is that instructor tool, not a public page a student can run a draft through before submission — which is exactly the gap this checker fills."
+    },
+    {
+      "id": "schools-vs-self-check",
+      "title": "What schools see vs. what you can check yourself",
+      "body": "The same text sits in front of two different readers, and they see different things:",
+      "items": [
+        {
+          "title": "What your school sees",
+          "body": "If your institution licenses the Originality add-on and enables it, the instructor sees an overall AI writing percentage for the submission inside the Similarity Report ([turnitin.com](https://www.turnitin.com/products/feedback-studio/), read 22 Dec 2026), alongside the similarity score they have always seen."
+        },
+        {
+          "title": "What students see",
+          "body": "Nothing, by default. The AI writing indicator is an instructor-side tool: unless the instructor shares the score, the first a student hears of it is after the work is already submitted — too late to revise."
+        },
+        {
+          "title": "What you can check here",
+          "body": "The draft itself, before submission: paste it above and get an overall percentage plus a flag on every paragraph worth rewriting, computed in your browser, with no account and no upload."
+        }
+      ]
+    },
+    {
+      "id": "score-reporting",
+      "title": "How scores are reported and how to read the bands",
+      "body": "Every detector reports an estimate, so the report format matters as much as the number. Turnitin's and this checker's readouts line up like this:",
+      "items": [
+        {
+          "title": "One headline percentage",
+          "body": "The document-level read is one percentage for the whole submission, and it needs enough text to mean anything — Turnitin requires at least 300 words of continuous prose ([turnitin.com](https://www.turnitin.com/solutions/topics/ai-writing/), read 22 Dec 2026), and this checker asks for real paragraphs for the same reason."
+        },
+        {
+          "title": "Where to look underneath",
+          "body": "The document number is the one a decision reads; the finer marks below it — Turnitin's sentence highlights, this checker's paragraph flags — show where in the text the signals live, so you know which passages to open."
+        },
+        {
+          "title": "Reading the band, not the digit",
+          "body": "A percentage is a band, not a verdict: low means the writing reads as your own as far as the check can tell; mid-range means mixed signals worth reading; high means large parts pattern like machine text. Treat every band as a prompt to open the flags, never as proof of anything."
+        }
+      ]
+    },
+    {
+      "id": "accuracy-false-positives",
+      "title": "Accuracy and false positives: what the public reports say",
+      "body": "Turnitin AI detection accuracy is a live research question, and the honest answer is that the public record is more nuanced than any single number a marketing page can quote:",
+      "items": [
+        {
+          "title": "The vendor's own claim",
+          "body": "Turnitin cites a peer-reviewed study (published in De Gruyter's Open Information Science) in which its checker achieved very high document-level accuracy ([turnitin.com](https://www.turnitin.com/solutions/topics/ai-writing/), read 22 Dec 2026). A vendor's citation of favourable research is a starting point, not proof."
+        },
+        {
+          "title": "False positives are the risk that matters",
+          "body": "Accuracy is not symmetrical: a false negative costs a vendor nothing, while a false positive lands on a student. Turnitin's own research on English-language-learner papers measured false-positive rates of about 1.4% for ELL writing versus 1.3% for native-English writing — close, and clearly not zero ([turnitin.com](https://www.turnitin.com/solutions/topics/ai-writing/), read 22 Dec 2026)."
+        },
+        {
+          "title": "What accuracy means for you",
+          "body": "No detector — this one included — is evidence of misconduct, and none should be treated as one. Every percentage says where a detector saw machine-like patterns; the actionable part is the flags, which tell you what to rewrite."
+        }
+      ]
+    },
+    {
+      "id": "three-signals",
+      "title": "Flagged as AI? Three signals you can check yourself",
+      "body": "If a flag lands on a paragraph you wrote yourself, look for one of these three signals — they are the same ones this checker weighs, and they are the same ones external detectors read:",
+      "items": [
+        {
+          "title": "Stock phrases, verbatim",
+          "body": "\"It is important to note\", \"plays a crucial role\", \"in today's fast-paced world\" — any sentence that could open an essay on any topic gets read as machine boilerplate. Rewrite it with something only your topic and your voice could say."
+        },
+        {
+          "title": "Uniform sentence rhythm",
+          "body": "AI prose paces itself: sentences of similar length, a formal connector (\"moreover\", \"furthermore\", \"additionally\") at every turn. Break the rhythm — vary the lengths, and let a short sentence land."
+        },
+        {
+          "title": "Missing human signals",
+          "body": "Contractions, first person, concrete specifics — a date, a number from your own sources, an example only your research could produce — are what pull a score down. Formal, over-polished prose patterns like AI even when a human wrote every word."
+        }
+      ]
+    },
+    {
+      "id": "self-check-cta",
+      "title": "Run your own check before you submit (back to the tool above)",
+      "body": "Ten seconds here can save an awkward conversation later: paste the draft into [the checker at the top of this page](#check), read every flag, and rewrite anything that patterns like AI in your own words. Then run the check again on the revised text — it runs in your browser, so the draft never leaves your device."
+    },
+    {
       "id": "what-this-is",
       "title": "What this site is",
       "body": "This is an independent site run by its owner, built for students and applicants who want an honest estimate before they submit. It is not affiliated with, endorsed by, or connected to Turnitin or any school; the name on the site describes the job it does, nothing more. Most free detectors put an account wall in front of the score — GPTZero's free tier asks you to sign in before it shows results ([gptzero.me](https://gptzero.me/), read 21 Dec 2026) — while this one shows the score on the first screen. Checking a draft before submission is part of ordinary academic integrity: you look at what a detector would notice, then revise in your own voice. What you read here stays between you and your browser; the details are in the [privacy policy](/privacy/), and the rules for using the site are in the [Terms of Service](/terms/)."
@@ -78,7 +164,7 @@
     {
       "id": "closing",
       "title": "Run a free check",
-      "body": "Your draft is one paste away from an honest answer."
+      "body": "Your draft is one paste away from an honest answer. This page was last updated on 22 December 2026."
     }
   ],
   "faq": [
