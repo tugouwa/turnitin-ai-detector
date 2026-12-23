@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { Cards, Closing, Faq, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { resolveHref } from "@/lib/content";
+import { formatDateLabel } from "@/lib/date-format";
 import type { PageContent, PageSection, Route, SiteConfig } from "@/lib/content";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
@@ -126,6 +127,11 @@ export default function MethodologyPage({ route, content, config }: Props) {
           <div className="ss-page-shell">
             <h1>{content.h1}</h1>
             {content.heroText ? <p className="ss-page-lede">{inline(content.heroText, "hero")}</p> : null}
+            {content.lastUpdated ? (
+              <p className="ss-updated">
+                Last updated <time dateTime={content.lastUpdated}>{formatDateLabel(content.lastUpdated)}</time>
+              </p>
+            ) : null}
           </div>
         </div>
         {(content.sections ?? []).map((section) => sectionNode(section))}

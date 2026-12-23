@@ -341,6 +341,7 @@ export function AiTextCheckTool({ strings: t, language }: { strings: UiStrings; 
                 type="button"
                 className="ss-secondary ss-copy"
                 data-tool-action="copy-summary"
+                data-shipsite-export="summary-clipboard"
                 onClick={() => void copySummary()}
               >
                 {copied ? t.copied : t.copySummary}

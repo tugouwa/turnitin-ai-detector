@@ -21,7 +21,9 @@ function sectionNode(section: PageSection) {
     : undefined;
   return (
     <Section key={section.id} id={section.id} title={section.title} lead={body}>
-      {section.items?.length ? <Points items={section.items} /> : null}
+      {section.items?.length ? (
+        <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+      ) : null}
     </Section>
   );
 }

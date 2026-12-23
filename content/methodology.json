@@ -2,6 +2,7 @@
   "title": "How Does AI Detection Work? Signals & Scoring Explained",
   "description": "How AI detection works in plain steps: the signals detectors read, why results differ between tools, and what this checker looks at when it flags a paragraph.",
   "h1": "How AI Detection Works — and How This Checker Scores Your Text",
+  "lastUpdated": "2026-12-22",
   "heroText": "Detectors do not search a database of known essays. They judge the writing itself: how predictable the words are, how evenly the sentences move, and which phrases read like a machine wrote them. Here is what that means in practice, what this checker reads, and how far any result — including ours — should be trusted.",
   "ctas": [
     {

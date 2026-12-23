@@ -139,7 +139,7 @@ p a{text-decoration:underline;}
 @media (max-width:480px){
   .ss-scroll>table{min-inline-size:0;}
   .ss-scroll th,.ss-scroll td{min-inline-size:104px;font-size:15px;padding:8px 10px;}
-  .ss-scroll thead th:first-child,.ss-scroll tbody th{min-inline-size:128px;}
+  .ss-scroll thead th,.ss-scroll thead th:first-child,.ss-scroll tbody th{min-inline-size:132px;}
   /* The action row stacks; every control spans the card, so the pair shares
      one width instead of one 324px button beside one 78px button. */
   .ss-actions{flex-direction:column;align-items:stretch;}

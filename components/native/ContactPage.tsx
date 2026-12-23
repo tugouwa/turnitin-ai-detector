@@ -39,7 +39,9 @@ export default function ContactPage({ route, content, config }: Props) {
             title={section.title}
             lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}
           >
-            {section.items?.length ? <Points items={section.items} /> : null}
+            {section.items?.length ? (
+              <Points items={section.items.map((item) => ({ title: item.title, text: item.body }))} />
+            ) : null}
           </Section>
         ))}
       </main>
