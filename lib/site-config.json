@@ -219,7 +219,7 @@
       "description": "How AI detection works in plain steps: the signals detectors read, why results differ between tools, and what this checker looks at when it flags a paragraph.",
       "index": true,
       "navLabel": "How detection works",
-      "lastModified": "2026-12-21",
+      "lastModified": "2026-12-23",
       "canonical": "/methodology/"
     }
   ],

@@ -5,8 +5,8 @@
   "heroText": "Detectors do not search a database of known essays. They judge the writing itself: how predictable the words are, how evenly the sentences move, and which phrases read like a machine wrote them. Here is what that means in practice, what this checker reads, and how far any result — including ours — should be trusted.",
   "ctas": [
     {
-      "label": "Run the free check",
       "href": "/",
+      "label": "Take your draft to the free check",
       "primary": true
     }
   ],
