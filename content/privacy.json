@@ -1,40 +1,49 @@
 {
-  "title": "Privacy Policy",
-  "description": "What AI Detector collects, what it never collects, and how to reach us about your data.",
-  "h1": "Privacy Policy",
-  "heroText": "",
-  "ctas": [],
+  "title": "Privacy – Your Text Never Leaves Your Browser | AI Detector",
+  "description": "The privacy policy for AI Detector: pasted text is analyzed in your browser and never uploaded, there is no sign-up, and this page explains the only data the site stores.",
+  "h1": "Privacy – your text never leaves your browser",
+  "heroText": "AI Detector checks pasted text entirely in your browser. The text you paste is never uploaded, never stored on a server, and never read by anyone. There is no sign-up and no account, so there is no profile of you to keep.",
+  "ctas": [
+    {
+      "label": "Back to the detector",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "data",
-      "title": "What the tool handles",
-      "body": "Text you check runs in your own browser: the score, the band and the per-paragraph flags are all computed on your device, and the text is cleared when you leave or reload the page. It is never uploaded to this site's servers, so there is no copy stored, shared, or sold — there is nothing stored at all."
+      "id": "what-happens-to-your-text",
+      "title": "What happens to your text",
+      "body": "When you paste a draft and run a check, the analysis runs on your own device. Nothing about the draft — the words, the paragraph structure, or the result — is transmitted or saved. Closing the tab erases it completely."
     },
     {
-      "id": "accounts",
-      "title": "Account email",
-      "body": "The free check needs no account and no email address: nothing ties the text you check to you. If you write through the [contact form](/contact/), the email you give there is kept so a reply can reach you, and you can ask to have it deleted. Should a paid plan one day add accounts, the same rule applies: only the email you sign in with is kept, used for sign-in and receipts."
+      "id": "what-the-site-stores",
+      "title": "What the site does store",
+      "body": "Two kinds of records exist, and neither contains your writing. The contact form saves the message you send so the owner can reply to it. The site also records anonymous usage events (a page visit, a check started) with no name, address, or text attached, to know which pages are used."
     },
     {
-      "id": "payments",
-      "title": "Payments",
-      "body": "Plans are listed on the [pricing page](/pricing/). If you buy one, payment runs through the payment provider's own hosted checkout: card details go to the provider, never to this site, and this site keeps only the purchase record it needs to grant your plan and honour a refund."
+      "id": "removal-requests",
+      "title": "Asking for removal",
+      "body": "If you want a contact-form message deleted, send a note through the contact page saying which message to remove, and it will be removed. Because checks leave no server record, there is nothing else to delete."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to give my email or name to run a check?",
+      "answer": "No. The detector runs without any sign-up. You paste text, get the result, and nothing is asked of you. An email is only involved if you choose to write through the contact form."
     },
     {
-      "id": "no-tracking",
-      "title": "No tracking",
-      "body": "The site runs no advertising or tracking cookies, and no third-party analytics scripts. The only thing kept on your device is the daily scan counter in your browser's local storage, which makes the free 5-scans-a-day limit survive a refresh on this device; clearing the site's data in your browser resets that counter and removes the only trace of a visit."
-    },
-    {
-      "id": "rights",
-      "title": "Your rights and how to reach us",
-      "body": "You can ask what is held about you, ask for it to be deleted, or report a privacy concern through the [contact form](/contact/). For a form message, name the email you wrote from so the request can be matched — there is nothing else to look up, because the checker keeps nothing."
+      "question": "Is my draft compared against a database of student papers?",
+      "answer": "No. The check looks only at the statistical patterns of the text you pasted, on your own device. Nothing is uploaded, so nothing can be compared or retained by anyone."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "description": "What AI Detector collects, what it never collects, and how to reach us about your data."
+    "@type": "Article",
+    "name": "Privacy – your text never leaves your browser",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Detector"
+    }
   }
 }

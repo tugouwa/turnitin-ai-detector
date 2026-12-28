@@ -1,86 +1,54 @@
 {
-  "title": "Terms of Service — AI Detector",
-  "description": "The terms of service for AI Detector: acceptable use, ownership of submitted text, what an ai detection result means, and the limits of our liability.",
+  "title": "Terms of Service – AI Detector",
+  "description": "The terms of service for AI Detector: the site is independent and not affiliated with Turnitin, results are estimates, and use of the tool is subject to these terms.",
   "h1": "Terms of Service",
-  "heroText": "",
-  "ctas": [],
+  "heroText": "These terms govern your use of AI Detector, a free in-browser writing-analysis tool. By using the site you accept them. The site is an independent project run by its owner and is not affiliated with, endorsed by, or connected to Turnitin, Turnitin LLC, or iParadigms.",
+  "ctas": [
+    {
+      "label": "Read the method in plain words",
+      "href": "/methodology/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "who-we-are",
-      "title": "About these terms",
-      "body": "AI Detector is an independent site run by its owner, built for students and applicants who want an honest estimate before they submit. By using this site you agree to the terms on this page.",
-      "items": [
-        {
-          "title": "Who we are",
-          "body": "One person runs this site. There is no company behind it, no editorial team, and no affiliation with Turnitin or any other detection vendor named on these pages."
-        },
-        {
-          "title": "What the tool is",
-          "body": "A free checker you paste text into. It estimates how much of the text reads as AI-generated, flags paragraphs, and explains the score. It is not Turnitin and does not produce a Turnitin report."
-        }
-      ]
+      "id": "what-the-service-is",
+      "title": "What the service is",
+      "body": "AI Detector estimates how likely pasted text was written by AI. The result is a statistical estimate, not a verdict, a grade, or proof of misconduct. It is offered for your own review of your drafts and carries no guarantee about how any other system, including any institution's, will classify the same text."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the tool for your own drafts and decisions. Do not use it to attack, harass or misrepresent anyone.",
-      "items": [
-        {
-          "title": "What you must own",
-          "body": "Only paste text you wrote, have the rights to, or are allowed to check. Submitting someone else's private or unpublished work without permission is a breach of these terms."
-        },
-        {
-          "title": "What you must not do",
-          "body": "Do not scrape the site, overload it with automated requests, or present a result from this tool as an official academic-integrity finding. We may suspend access for abuse."
-        }
-      ]
+      "body": "Use the tool on text you have the right to analyze. Do not use it to harass anyone, to make accusations about another person's work, or to build an automated service that drives traffic through this site. Academic decisions belong to your institution, not to this tool."
     },
     {
-      "id": "results-are-estimates",
-      "title": "Results are estimates, not verdicts",
-      "body": "The tool reports an ai detection estimate, not proof of misconduct. Every number on the result page should be read as a signal, not a judgment.",
-      "items": [
-        {
-          "title": "How the estimate works",
-          "body": "The tool looks at statistical patterns in AI writing detection, such as how predictable each sentence is, how much burstiness the writing shows, and paragraph level signals, then compares them with patterns typical of human written text."
-        },
-        {
-          "title": "What a score does not prove",
-          "body": "A high score does not prove a text was machine-written, and a low one does not prove it was human written. AI detection tools, including Turnitin's, produce false positives; nobody should face a misconduct charge based on a score alone."
-        },
-        {
-          "title": "No guarantee",
-          "body": "We do not guarantee the accuracy of any result and we are not liable for decisions you make from it."
-        }
-      ]
+      "id": "intellectual-property",
+      "title": "Ownership and your text",
+      "body": "You keep all rights to anything you paste. The site claims no license over your drafts. The site's own name, design, and written pages belong to its owner. Names such as Turnitin appear only to describe the context students search for, which is accurate nominative use, not a claim of affiliation."
     },
     {
       "id": "liability",
-      "title": "Liability and changes",
-      "body": "The tool is provided as is, without warranties. To the extent the law allows, the site owner is not liable for losses that follow from a result you relied on.",
-      "items": [
-        {
-          "title": "Changes to these terms",
-          "body": "We may update this page as the tool changes. The version published here is the one that applies to your use."
-        },
-        {
-          "title": "Questions",
-          "body": "If anything here is unclear, [write to us through the form on our contact page](/contact/)."
-        }
-      ]
+      "title": "Disclaimers and liability",
+      "body": "The service is provided as is, without warranty. To the extent the law allows, the owner is not liable for decisions made based on a score this site produced. If any term here is unenforceable where you live, the rest still applies."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use the result in an academic misconduct case?",
+      "answer": "No. This tool gives you a private estimate to review your own draft with. It is not an institutional report, and it makes no claim about what another detector will show."
+    },
+    {
+      "question": "Are you affiliated with Turnitin?",
+      "answer": "No. AI Detector is an independent site run by its owner. Turnitin is named only because students checking drafts before submission search for that context."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": "Article",
     "name": "Terms of Service",
     "publisher": {
       "@type": "Organization",
       "name": "AI Detector"
     }
-  },
-  "path": "/terms/",
-  "index": false,
-  "primary_keyword": "turnitin ai detector terms of service",
-  "faq": []
+  }
 }

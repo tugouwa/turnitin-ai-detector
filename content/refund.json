@@ -1,68 +1,49 @@
 {
-  "title": "Refund Policy — AI Detector",
-  "description": "How to cancel a plan on AI Detector, when to expect a refund, and what happens to a one-time pass.",
-  "h1": "Refunds and Cancellation",
-  "heroText": "",
-  "ctas": [],
+  "title": "Refund and Cancellation Policy | AI Detector",
+  "description": "How to cancel a paid plan on AI Detector and how refund requests are handled: cancel any time, keep access to the end of the paid period, and write through the contact form.",
+  "h1": "Refund and cancellation policy",
+  "heroText": "Paid plans are billed through Stripe. You can cancel at any time, and cancellation stops the next charge while your access runs to the end of the period you already paid for.",
+  "ctas": [
+    {
+      "label": "Manage your plan on the pricing page",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "cancel-anytime",
-      "title": "Cancel anytime",
-      "body": "Monthly and yearly plans renew until you cancel. Cancel from your account settings at any time, and you keep access until the end of the period you paid for.",
-      "items": [
-        {
-          "title": "What cancellation stops",
-          "body": "Cancelling stops the next charge. It does not end your current access early, and it does not delete your scan history."
-        },
-        {
-          "title": "Intro prices",
-          "body": "A first-month intro price applies to your first billing period only. After it ends, the plan renews at its regular price, which is shown beside the intro price on [the pricing page](/pricing/) before you buy."
-        }
-      ]
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel from your plan's page or by writing through the contact page with the email on your subscription. The cancellation takes effect at once; you keep full access until the end of the period you paid for, and nothing is charged after that."
     },
     {
-      "id": "refund-requests",
+      "id": "refunds",
       "title": "Refund requests",
-      "body": "If a charge was made in error, or the tool did not work for you, write within 14 days of the charge through the form on our contact page. Include the email you paid with, the plan, and the date and amount of the charge.",
-      "items": [
-        {
-          "title": "What we refund",
-          "body": "We refund accidental or duplicate charges in full, and a first purchase you could not use, after checking that the tool did not deliver what the plan promised."
-        },
-        {
-          "title": "What we do not refund",
-          "body": "Plans used well beyond their included scans are not refunded, and neither are results you simply disagree with. Remember that every score is an estimate, not a verdict."
-        }
-      ]
+      "body": "If a charge went out in error, or the paid features do not work for you, write through the contact page within 14 days of the charge and say which charge it was. The owner reviews each request personally and refunds charges that did not deliver what the plan sold. Subscriptions are month to month or year to year: a period already underway is normally not refunded simply because you stopped needing it, which is why cancellation is always available."
     },
     {
-      "id": "one-time-pass",
-      "title": "Deadline Pass",
-      "body": "The Deadline Pass is a one-time purchase that lasts 14 days from the day you buy it, with a fixed number of scans. It does not renew and needs no cancellation.",
-      "items": [
-        {
-          "title": "Refunds on the pass",
-          "body": "If the pass did not work at all for you, write within 14 days of purchase with the same details as any other refund request."
-        }
-      ]
+      "id": "intro-price-note",
+      "title": "About the first-month price",
+      "body": "New customers pay $1.99 for their first month, then $7.99/mo. The regular price resumes automatically on the second bill; no action is needed to end the offer, and cancelling before the second charge means you never pay it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens to my saved scan history when I cancel?",
+      "answer": "Saved history is a paid feature: it stops being available once your paid period ends, and your text is never retained anywhere else. The pricing page lists how long each plan keeps it."
     },
     {
-      "id": "questions",
-      "title": "Questions",
-      "body": "Refund and billing questions go through [the contact form](/contact/), not through comments or third parties. We answer every message personally."
+      "question": "Who processes the payments?",
+      "answer": "Stripe handles all card payments. The site never sees or stores your card number; refunds are issued through Stripe back to the card you paid with."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
+    "@type": "Article",
+    "name": "Refund and cancellation policy",
     "publisher": {
       "@type": "Organization",
       "name": "AI Detector"
     }
-  },
-  "path": "/refund/",
-  "index": false,
-  "primary_keyword": "AI Detector refund policy",
-  "faq": []
+  }
 }

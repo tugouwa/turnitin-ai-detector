@@ -1,12 +1,10 @@
 {
   "available": [
-    "/images/entities/plan-price-row.svg",
-    "/images/entities/plan-chars-row.svg",
-    "/images/entities/plan-scans-row.svg",
-    "/images/entities/plan-pdf-row.svg",
-    "/images/entities/plan-batch-row.svg",
-    "/images/entities/plan-links-row.svg",
-    "/images/entities/plan-history-row.svg"
+    "/images/entities/price.svg",
+    "/images/entities/max-characters-per-scan.svg",
+    "/images/entities/saved-scan-history.svg",
+    "/images/entities/exports.svg",
+    "/images/entities/projects.svg"
   ],
   "missing": []
 }

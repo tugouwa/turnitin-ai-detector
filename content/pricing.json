@@ -1,288 +1,174 @@
 {
-  "title": "AI Detector Pricing — Free vs Paid Plans",
-  "description": "AI detector pricing: the check stays free in your browser with no upload. See how the free plan compares with paid plans for longer scans, PDF reports and scan history.",
-  "lastUpdated": "2026-12-22",
-  "h1": "AI Detector pricing",
-  "heroText": "The check stays free in your browser with no sign-up. Plans exist for longer drafts, more scans, and results you can keep — students, applicants, and anyone handing in work under a deadline.",
+  "title": "AI Detector Pricing – Free Checks, Paid Depth, History and Export",
+  "description": "Free checks with no word budget, Plus for 30,000-character drafts with history and exports, Pro for 100,000 characters and projects. First month $1.99.",
+  "h1": "Pricing – free checks, paid depth, history and export",
+  "heroText": "The check you run on the home page is the full check and stays free: no sign-up, no word budget, nothing uploaded. The plans below are for the work around it, for writers who check every draft all term and want their scans kept, exported and handled at full length.",
   "ctas": [
     {
-      "label": "Start the free check",
+      "label": "Start free on the home page",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Upgrade to Plus",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Every paid plan runs the same check as the free one; what changes is how much text you can check and what you can keep.",
+      "title": "The plans",
+      "body": "Every plan runs the same detection method; what you buy is length, history and exports.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The full check on the first screen: overall score, per-paragraph flags, score guide. No sign-up, text never uploaded. 5 scans a day, up to 3,000 characters each."
+          "body": "$0. The full check: overall score, paragraph analysis, sentence highlighting and reasons. Up to 10,000 characters per scan, no account needed."
+        },
+        {
+          "title": "Plus",
+          "body": "$1.99 for your first month, then $7.99/mo, for students checking every assignment. Scan history kept 12 months, drafts to 30,000 characters, exports with no stated cap. Or $59.99 a year, billed yearly."
         },
         {
           "title": "Pro",
-          "body": "$1 for your first month (first-time customers only), then $9.99/month. Scans up to 30,000 characters, 100 scans a month, PDF report export and scan history."
-        },
-        {
-          "title": "Pro yearly",
-          "body": "$7.50/month, billed $89.99 yearly — save 25% against the monthly plan. Same limits as Pro monthly: 100 scans a month, PDF export and scan history."
-        },
-        {
-          "title": "Scholar",
-          "body": "$19.99/month. Scans up to 60,000 characters, 300 scans a month, batch up to 10 files, shareable report links, and scan history kept 36 months."
-        },
-        {
-          "title": "Scholar yearly",
-          "body": "$15.83/month, billed $189.99 yearly — save 21% against the monthly plan. Same limits as Scholar monthly: 60,000 characters, 300 scans, 10-file batches, 36 months of history."
-        },
-        {
-          "title": "Deadline Pass",
-          "body": "$6.99 once, lasts 14 days. 30 scans at Pro's per-scan length, PDF export included, and history kept 30 days. No subscription, nothing to cancel."
-        }
-      ]
-    },
-    {
-      "id": "in-practice",
-      "title": "A paid plan in practice",
-      "body": "This is an example of the workflow, not a user quote: a worked run described step by step, using the same check this site runs free in your browser. Nothing in it is invented — you can reproduce every step yourself.",
-      "items": [
-        {
-          "title": "The chapter",
-          "body": "A student has one thesis chapter of about 12,000 characters to hand in and wants to see how it reads before submitting it."
-        },
-        {
-          "title": "The same checker",
-          "body": "The whole chapter is pasted into [the same check](/) this site runs in the browser: one engine, one scoring method, no separate pro tool and no upload."
-        },
-        {
-          "title": "Free: four scans",
-          "body": "The free tier allows 3,000 characters per scan, so a 12,000-character chapter takes four scans — four runs, each returning its own result to read side by side."
-        },
-        {
-          "title": "Pro: one scan",
-          "body": "On Pro the per-scan ceiling rises from 3,000 to 30,000 characters, so the same chapter finishes in one scan instead of four."
-        },
-        {
-          "title": "The result",
-          "body": "The result is the same overall score the free check gives, plus per-paragraph flags across the whole chapter, so each flagged passage is read in the context of the full text rather than a 3,000-character slice of it."
-        },
-        {
-          "title": "Kept and reusable",
-          "body": "That result exports as a PDF report and stays in scan history for 12 months, so it can be attached to an email or re-read later without running the check again."
-        },
-        {
-          "title": "Reproduce it yourself",
-          "body": "Nothing here needs a paid plan to be tested: run the [free check](/) on a long text of your own and compare what it reports with what the plan table above promises."
-        },
-        {
-          "title": "If a plan worked well",
-          "body": "After a paid check has done its job for you, the site welcomes honest feedback through the [contact form](/contact/)."
+          "body": "$14.99/mo for thesis and long-form work. History kept 24 months, drafts to 100,000 characters, projects with no stated cap. Or $99.99 a year, billed yearly."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "",
+      "body": "One table, the rows that actually differ.",
       "table": {
-        "caption": "Plan limits at a glance",
+        "caption": "Plan limits and entitlements",
         "columns": [
+          "What differs",
           "Free",
-          "Pro",
-          "Pro yearly",
-          "Scholar",
-          "Scholar yearly",
-          "Deadline Pass"
+          "Plus",
+          "Pro"
         ],
         "rows": [
           {
             "cells": [
               "Price",
               "$0",
-              "$1 first month, then $9.99/mo",
-              "$89.99/yr",
-              "$19.99/mo",
-              "$189.99/yr",
-              "$6.99 once"
+              "$7.99/mo ($1.99 first month; $59.99/yr)",
+              "$14.99/mo ($99.99/yr)"
             ],
-            "status": "working",
-            "recordKey": "plan-price-row",
-            "observedAt": "2026-12-29"
+            "status": "working"
           },
           {
             "cells": [
               "Max characters per scan",
-              "3,000",
+              "10,000",
               "30,000",
-              "30,000",
-              "60,000",
-              "60,000",
-              "30,000"
+              "100,000"
             ],
-            "status": "working",
-            "recordKey": "plan-chars-row",
-            "observedAt": "2026-12-29"
+            "status": "working"
           },
           {
             "cells": [
-              "Scans",
-              "5/day",
-              "100/month",
-              "100/month",
-              "300/month",
-              "300/month",
-              "30 total"
-            ],
-            "status": "working",
-            "recordKey": "plan-scans-row",
-            "observedAt": "2026-12-29"
-          },
-          {
-            "cells": [
-              "PDF report export",
-              "No",
-              "Yes",
-              "Yes",
-              "Yes",
-              "Yes",
-              "Yes"
-            ],
-            "status": "working",
-            "recordKey": "plan-pdf-row",
-            "observedAt": "2026-12-29"
-          },
-          {
-            "cells": [
-              "Batch files",
-              "No",
-              "No",
-              "No",
-              "10",
-              "10",
-              "No"
-            ],
-            "status": "working",
-            "recordKey": "plan-batch-row",
-            "observedAt": "2026-12-29"
-          },
-          {
-            "cells": [
-              "Shareable report links",
-              "No",
-              "No",
-              "No",
-              "Yes",
-              "Yes",
-              "No"
-            ],
-            "status": "working",
-            "recordKey": "plan-links-row",
-            "observedAt": "2026-12-29"
-          },
-          {
-            "cells": [
-              "Scan history kept",
-              "Not kept",
+              "Saved scan history",
+              "Not saved",
               "12 months",
-              "12 months",
-              "36 months",
-              "36 months",
-              "30 days"
+              "24 months"
             ],
-            "status": "working",
-            "recordKey": "plan-history-row",
-            "observedAt": "2026-12-29"
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Exports",
+              "None",
+              "No stated cap",
+              "No stated cap"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Projects",
+              "—",
+              "—",
+              "No stated cap"
+            ],
+            "status": "working"
           }
-        ],
-        "lastCheckedAt": "2026-12-29"
+        ]
       }
-    },
-    {
-      "id": "trust",
-      "title": "Payments",
-      "body": "Checkout runs on a secure hosted payment page. Card, PayPal, Apple Pay and Google Pay are accepted, and the checkout states any tax before you pay."
     },
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Billing, cancelling, and refunds, answered in plain words."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Can I cancel a subscription?",
-      "answer": "Yes, anytime. Cancelling stops the next charge, and your plan stays active until the end of the period you already paid for. Credits and history attached to that plan remain until it ends."
+      "body": "The answers buyers ask before checkout.",
+      "items": [
+        {
+          "title": "What happens after the first month",
+          "body": "Plus renews at $7.99/mo once the $1.99 first month ends. First-month pricing applies to new customers only."
+        },
+        {
+          "title": "Can I cancel",
+          "body": "Any time from your account. You keep paid features to the end of the period you have paid for."
+        },
+        {
+          "title": "Refunds",
+          "body": "Refund eligibility and the process are set out on the [refund page](/refund/)."
+        },
+        {
+          "title": "Which checkout",
+          "body": "Payment runs through a hosted checkout; the site never sees your card details."
+        }
+      ]
     },
     {
-      "question": "What happens after the $1 first month?",
-      "answer": "Pro continues at the regular monthly price, billed on the same date each month. The intro price is for first-time customers only, and that regular price is shown beside it before you pay so there is no surprise at renewal."
-    },
-    {
-      "question": "How does yearly billing work?",
-      "answer": "A yearly plan is charged once for the whole year ($89.99 for Pro yearly, $189.99 for Scholar yearly) and renews annually until you cancel. It works out cheaper per month than the monthly price of the same plan."
-    },
-    {
-      "question": "What happens when a Deadline Pass runs out?",
-      "answer": "After 14 days the pass ends on its own. Nothing renews and nothing is charged again. If you still need scans, buy another pass or start a monthly plan."
-    },
-    {
-      "question": "How do I get a refund or ask about a charge?",
-      "answer": "Write through the [contact form](/contact/) with the email you paid from and what the charge was for. A wrong-looking charge is fixed, and questions about a plan you cancelled are answered there too. The full refund policy, including the 14-day window and how a refund is issued, is on the [refund policy](/refund/) page."
+      "id": "cta",
+      "title": "Back to the check",
+      "body": "Try the free check first; upgrade only when a longer draft or saved history is worth it to you."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "AI Detector paid plans",
-    "description": "Paid plans for AI Detector: longer scans, PDF report export, batch files and scan history, with a free browser-based check for everyone.",
-    "offers": {
-      "@type": "AggregateOffer",
-      "lowPrice": "0",
-      "highPrice": "189.99",
-      "priceCurrency": "USD",
-      "offers": [
-        {
-          "@type": "Offer",
-          "name": "Free",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Pro",
-          "price": "1.00",
-          "priceCurrency": "USD",
-          "description": "First month, then $9.99/month"
-        },
-        {
-          "@type": "Offer",
-          "name": "Pro yearly",
-          "price": "89.99",
-          "priceCurrency": "USD",
-          "description": "$89.99 billed yearly"
-        },
-        {
-          "@type": "Offer",
-          "name": "Scholar",
-          "price": "19.99",
-          "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Scholar yearly",
-          "price": "189.99",
-          "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Deadline Pass",
-          "price": "6.99",
-          "priceCurrency": "USD",
-          "description": "One-time, 14 days"
-        }
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the free check expire?"
+          },
+          {
+            "@type": "Question",
+            "name": "Is the first month really $1.99?"
+          },
+          {
+            "@type": "Question",
+            "name": "Do yearly plans renew automatically?"
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Plus and Pro?"
+          }
+        ]
+      }
+    ]
   }
 }

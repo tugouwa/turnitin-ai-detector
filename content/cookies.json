@@ -1,63 +1,44 @@
 {
-  "title": "Cookies Policy — AI Detector",
-  "description": "What AI Detector stores in your browser, what it never stores, and how paid accounts keep their scan history.",
-  "h1": "Cookies Policy",
-  "heroText": "",
-  "ctas": [],
+  "title": "Cookie Policy | AI Detector",
+  "description": "AI Detector uses no third-party tracking cookies. This policy explains the browser storage the detector and paid features use, and how to clear it.",
+  "h1": "Cookie policy",
+  "heroText": "AI Detector sets no advertising or third-party tracking cookies. Everything the site keeps on your device is browser storage used to run the tool and, if you subscribe, to remember that you are signed in.",
+  "ctas": [
+    {
+      "label": "See how the detector works",
+      "href": "/methodology/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-the-free-tool-stores",
-      "title": "What the free tool stores",
-      "body": "The free checker runs entirely in your browser. The text you paste never leaves your device: no upload, no server copy, no cookie that records it.",
-      "items": [
-        {
-          "title": "Local only",
-          "body": "Your pasted text and your results live in the page you have open. Close the tab and they are gone."
-        }
-      ]
+      "id": "what-is-stored-locally",
+      "title": "What is stored on your device",
+      "body": "Two kinds of local storage exist. The free detector saves nothing at all: your pasted text and its result live only in the page's memory. If you take out a paid plan, a session record keeps you signed in between visits. Anonymous usage events are stored server-side with no identifier that points back to you."
     },
     {
-      "id": "cookies-we-use",
-      "title": "Cookies this site uses",
-      "body": "We keep the list short on purpose.",
-      "items": [
-        {
-          "title": "Essential cookies",
-          "body": "A session cookie keeps the site working and remembers choices like your preferred billing view. These cannot be switched off without breaking the site."
-        },
-        {
-          "title": "Paid account sessions",
-          "body": "If you sign in to a paid plan, a login cookie keeps you signed in. It is removed when you sign out."
-        }
-      ]
+      "id": "clearing-storage",
+      "title": "Clearing what is stored",
+      "body": "You can clear site data any time in your browser settings under the site's entry. Nothing on this site depends on that storage except staying signed in, so clearing it costs you only a fresh sign-in on your next paid visit."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you show ads or use Google Analytics-style trackers?",
+      "answer": "No. The site runs no third-party trackers and loads no ad scripts. The only records are the anonymous usage events and contact messages described on the privacy page."
     },
     {
-      "id": "what-we-do-not-use",
-      "title": "What we do not use",
-      "body": "No advertising cookies, no cross-site trackers, no social media pixels. We do not build a profile of you from your checks. For account data beyond cookies, see our [privacy policy](/privacy/).",
-      "items": [
-        {
-          "title": "Scan history",
-          "body": "Paid plans keep a scan history for you to review; how long it is kept depends on the plan and is stated on the pricing page. Free use keeps no history at all."
-        },
-        {
-          "title": "Changes",
-          "body": "If this policy changes, the new version applies from the day it is published. Questions go through the form on our [contact page](/contact/)."
-        }
-      ]
+      "question": "Do I have to accept cookies to run a free check?",
+      "answer": "No. A free check needs no cookie and no consent, because the check runs in your browser and stores nothing."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookies Policy",
+    "@type": "Article",
+    "name": "Cookie policy",
     "publisher": {
       "@type": "Organization",
       "name": "AI Detector"
     }
-  },
-  "path": "/cookies/",
-  "index": false,
-  "primary_keyword": "AI Detector cookies policy",
-  "faq": []
+  }
 }
