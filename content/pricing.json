@@ -58,15 +58,15 @@
         },
         {
           "title": "Free: four scans",
-          "body": "The free tier allows 3,000 characters per scan, so a 12,000-character chapter takes four scans — four runs, each returning its own result to read side by side."
+          "body": "At the free tier’s per-scan limit, a 12,000-character chapter takes four scans — four runs, each returning its own result to read side by side."
         },
         {
           "title": "Pro: one scan",
-          "body": "On Pro the per-scan ceiling rises from 3,000 to 30,000 characters, so the same chapter finishes in one scan instead of four."
+          "body": "On Pro the per-scan ceiling rises to 30,000 characters, so the same chapter finishes in one scan instead of four."
         },
         {
           "title": "The result",
-          "body": "The result is the same overall score the free check gives, plus per-paragraph flags across the whole chapter, so each flagged passage is read in the context of the full text rather than a 3,000-character slice of it."
+          "body": "The result is the same overall score the free check gives, plus per-paragraph flags across the whole chapter, so each flagged passage is read in the context of the full text rather than a small slice of it."
         },
         {
           "title": "Kept and reusable",
@@ -221,7 +221,7 @@
     },
     {
       "question": "How does yearly billing work?",
-      "answer": "A yearly plan is charged once for the whole year ($89.99 for Pro yearly, $189.99 for Scholar yearly) and renews annually until you cancel. It works out cheaper per month than the monthly price of the same plan."
+      "answer": "A yearly plan is charged once for the whole year and renews annually until you cancel. It works out cheaper per month than the monthly price of the same plan; the yearly totals sit on each plan card above."
     },
     {
       "question": "What happens when a Deadline Pass runs out?",

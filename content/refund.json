@@ -38,11 +38,11 @@
     {
       "id": "one-time-pass",
       "title": "Deadline Pass",
-      "body": "The Deadline Pass is a one-time purchase that lasts 14 days from the day you buy it, with a fixed number of scans. It does not renew and needs no cancellation.",
+      "body": "The Deadline Pass is a one-time purchase that lasts two weeks from the day you buy it, with a fixed number of scans. It does not renew and needs no cancellation.",
       "items": [
         {
           "title": "Refunds on the pass",
-          "body": "If the pass did not work at all for you, write within 14 days of purchase with the same details as any other refund request."
+          "body": "If the pass did not work at all for you, request a refund within the window described above, with the same details as any other refund request."
         }
       ]
     },

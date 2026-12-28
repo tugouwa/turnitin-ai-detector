@@ -38,7 +38,30 @@
     {
       "id": "institutional",
       "title": "How Turnitin-style detection works, and why tools disagree",
-      "body": "Turnitin's AI detection works from public, citable sources: it scores text sentence by sentence, then aggregates those sentence-level scores into an overall AI-writing percentage. Unlike a free web checker, it is sold to institutions — schools and universities — not to individual students, which is exactly why students search for an independent way to self-check before submitting.\n\nIf you run the same text through several detectors, you will often get different percentages. That is expected, not a malfunction. Different tools use different underlying models, were trained on different data, and set their thresholds differently — one tool may call 40% 'likely AI' while another calls it inconclusive. A percentage is a tool's opinion expressed as a number, not a measurement like a temperature reading.\n\nOne honest caveat before anything else: this site is an independent checker. It is not affiliated with Turnitin, and no independent tool can tell you what Turnitin will report. What it can do is show you where your writing carries the signals institutional detectors look for, before it matters."
+      "body": "Turnitin's AI detection works from public, citable sources: it scores text sentence by sentence, then aggregates those sentence-level scores into an overall AI-writing percentage. Unlike a free web checker, it is sold to institutions — schools and universities — not to individual students, which is exactly why students search for an independent way to self-check before submitting.\n\nIf you run the same text through several detectors, you will often get different percentages. That is expected, not a malfunction. Different tools use different underlying models, were trained on different data, and set their thresholds differently — one tool may call 40% 'likely AI' while another calls it inconclusive. A percentage is a tool's opinion expressed as a number, not a measurement like a temperature reading.\n\nOne honest caveat before anything else: this site is an independent checker. It is not affiliated with Turnitin, and no independent tool can tell you what Turnitin will report. What it can do is show you where your writing carries the signals institutional detectors look for, before it matters.\n\nWhat the instructor sees in Turnitin’s own readout: one AI-writing percentage for the whole submission, reported only when the text is long enough to mean anything — at least 300 words of continuous prose ([turnitin.com](https://www.turnitin.com/solutions/topics/ai-writing/), read 22 Dec 2026) — with the finer marks underneath: Turnitin’s sentence highlights, this checker’s paragraph flags. By default the student sees none of that readout, which is the gap a self-check before submission fills."
+    },
+    {
+      "id": "accuracy-reports",
+      "title": "What the public accuracy reports say",
+      "body": "Turnitin AI detection accuracy is a live research question, and the honest answer is that the public record is more nuanced than any single number a marketing page can quote:",
+      "items": [
+        {
+          "title": "The vendor's own claim",
+          "body": "Turnitin cites a peer-reviewed study (published in De Gruyter's Open Information Science) in which its checker achieved very high document-level accuracy ([turnitin.com](https://www.turnitin.com/solutions/topics/ai-writing/), read 22 Dec 2026). A vendor's citation of favourable research is a starting point, not proof."
+        },
+        {
+          "title": "False positives are the risk that matters",
+          "body": "Accuracy is not symmetrical: a false negative costs a vendor nothing, while a false positive lands on a student. Turnitin's own research on English-language-learner papers measured false-positive rates of about 1.4% for ELL writing versus 1.3% for native-English writing — close, and clearly not zero ([turnitin.com](https://www.turnitin.com/solutions/topics/ai-writing/), read 22 Dec 2026)."
+        },
+        {
+          "title": "The bias can run the other way, too",
+          "body": "The bias can run the other way, too: a Stanford-led study of seven GPT detectors misclassified 61.3% of TOEFL essays by non-native English writers as AI-generated ([arxiv.org](https://arxiv.org/abs/2304.02819), read 29 Dec 2026)."
+        },
+        {
+          "title": "What accuracy means for you",
+          "body": "No detector — this one included — is evidence of misconduct, and none should be treated as one. Every percentage says where a detector saw machine-like patterns; the actionable part is the flags, which tell you what to rewrite."
+        }
+      ]
     },
     {
       "id": "this-checker",
