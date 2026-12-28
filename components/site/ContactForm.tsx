@@ -43,7 +43,12 @@ export function ContactForm({ t, topics, path }: { t: UiStrings; topics: Topic[]
           topic,
         }),
       });
-      if (!response.ok) throw new Error(String(response.status));
+      const data = (await response.json().catch(() => null)) as { stored?: boolean } | null;
+      // Only a stored row (the Worker answers stored:true after the D1 insert
+      // commits) counts as sent. Anything else — HTTP error, or a 200 without
+      // stored:true — is undelivered: the status says so and the message stays
+      // in the fields for a retry.
+      if (!response.ok || data?.stored !== true) throw new Error("not_stored");
       setStatus({ kind: "sent", text: t.contactSent });
       setEmail("");
       setTopic("");

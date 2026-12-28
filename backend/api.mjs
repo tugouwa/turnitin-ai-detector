@@ -352,15 +352,17 @@ export async function handleApi(request, env, ctx) {
     // On a preview key QA's browsers share one address, so the per-visitor
     // limit keys on the visit header when it is present, never on the address
     // alone (owner-accounts.md, contact form).
-    const visitor = request.headers.get("x-shipsite-qa-visit") || clientIp(request);
-    if (!rateLimit(`contact:${visitor}`, 3, 3600_000)) {
-      return json({ error: "rate_limited" }, 429);
-    }
     const body = await request.json().catch(() => null);
     const message = typeof body?.message === "string" ? body.message.trim() : "";
     const email = typeof body?.email === "string" ? body.email.trim() : "";
     if (!message || message.length > 5000 || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
       return json({ error: "invalid" }, 400);
+    }
+    // The limit counts only well-formed attempts: QA's error-state tests never
+    // exhaust a visitor's 3/hour budget before the real send.
+    const visitor = request.headers.get("x-shipsite-qa-visit") || clientIp(request);
+    if (!rateLimit(`contact:${visitor}`, 3, 3600_000)) {
+      return json({ error: "rate_limited" }, 429);
     }
     if (!env.DB) return json({ error: "storage_unavailable" }, 503);
     // The platform contract's row shape: id "msg_" + 16 hex, path the page it
@@ -376,11 +378,18 @@ export async function handleApi(request, env, ctx) {
       payload.topic = body.topic.trim().slice(0, 200);
     }
     const pagePath = typeof body?.path === "string" ? body.path.slice(0, 512) : "";
-    await env.DB
-      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
-      .bind(`msg_${randomToken().slice(0, 16)}`, pagePath, JSON.stringify(payload), new Date().toISOString())
-      .run();
-    return json({ ok: true });
+    try {
+      const insert = await env.DB
+        .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+        .bind(`msg_${randomToken().slice(0, 16)}`, pagePath, JSON.stringify(payload), new Date().toISOString())
+        .run();
+      if (!insert.success) throw new Error("insert_failed");
+    } catch {
+      // No row, no success: the answer says undelivered so the form keeps the
+      // visitor's message on screen for a retry instead of claiming "sent".
+      return json({ ok: false, stored: false, error: "storage_unavailable" }, 503);
+    }
+    return json({ ok: true, stored: true });
   }
 
   // ---- events (the site's own kit; aggregate rows never keep identifiers) ----

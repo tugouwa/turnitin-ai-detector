@@ -90,7 +90,11 @@
         },
         {
           "title": "False positives are the risk that matters",
-          "body": "Accuracy is not symmetrical: a false negative costs a vendor nothing, while a false positive lands on a student. Turnitin's own research on English-language-learner papers measured false-positive rates of about 1.4% for ELL writing versus 1.3% for native-English writing — close, and clearly not zero ([turnitin.com](https://www.turnitin.com/solutions/topics/ai-writing/), read 22 Dec 2026). The bias can run the other way, too: a Stanford-led study of seven GPT detectors misclassified 61.3% of TOEFL essays by non-native English writers as AI-generated ([arxiv.org](https://arxiv.org/abs/2304.02819), read 29 Dec 2026)."
+          "body": "Accuracy is not symmetrical: a false negative costs a vendor nothing, while a false positive lands on a student. Turnitin's own research on English-language-learner papers measured false-positive rates of about 1.4% for ELL writing versus 1.3% for native-English writing — close, and clearly not zero ([turnitin.com](https://www.turnitin.com/solutions/topics/ai-writing/), read 22 Dec 2026)."
+        },
+        {
+          "title": "The bias can run the other way, too",
+          "body": "The bias can run the other way, too: a Stanford-led study of seven GPT detectors misclassified 61.3% of TOEFL essays by non-native English writers as AI-generated ([arxiv.org](https://arxiv.org/abs/2304.02819), read 29 Dec 2026)."
         },
         {
           "title": "What accuracy means for you",

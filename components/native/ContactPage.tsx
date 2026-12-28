@@ -29,9 +29,9 @@ export default function ContactPage({ route, content, config }: Props) {
             ) : null}
           </div>
         </div>
-        <div className="ss-form-wrap">
+        <Section id="write-to-us">
           <ContactForm t={t} topics={topics} path={route.path} />
-        </div>
+        </Section>
         {(content.sections ?? []).map((section) => (
           <Section
             key={section.id}

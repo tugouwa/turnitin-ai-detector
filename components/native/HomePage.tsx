@@ -48,6 +48,32 @@ function sectionNode(section: PageSection, t: UiStrings): ReactNode {
           ))}
         </div>
       ) : null}
+      {isTool ? (
+        <figure className="ss-figure ss-result-shape">
+          <div className="ss-result-demo" aria-hidden="true">
+            <div className="ss-demo-row">
+              <span className="ss-demo-label">{t.resultLabel}</span>
+              <span className="ss-demo-track"><span className="ss-demo-fill" style={{ width: "18%" }} /></span>
+              <span className="ss-demo-chip">{t.bandLow}</span>
+            </div>
+            <div className="ss-demo-row">
+              <span className="ss-demo-label">{t.flagsHeading}</span>
+              <span className="ss-demo-track">
+                <span className="ss-demo-fill ss-demo-flag" style={{ width: "40%" }} />
+                <span className="ss-demo-fill ss-demo-flag ss-demo-flag-mid" style={{ width: "18%" }} />
+              </span>
+            </div>
+            <div className="ss-demo-scale" data-label={t.bandScaleLabel}>
+              <span>{t.bandLow}</span>
+              <span>{t.bandMid}</span>
+              <span>{t.bandHigh}</span>
+            </div>
+          </div>
+          <figcaption>
+            What one scan returns: the overall band above, a flag on every suspect paragraph, and the readout of what moved the score — exactly what the tool at the top of this page draws.
+          </figcaption>
+        </figure>
+      ) : null}
       {section.id === "what-this-is" ? (
         <figure className="ss-figure">
           <img
