@@ -47,8 +47,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing — Free AI Detector and Paid Plans",
-      "description": "Free AI detector with paid plans from $1 for your first month: longer scans, PDF reports and scan history. No sign-up needed for the free check.",
+      "title": "AI Detector Pricing — Free vs Paid Plans",
+      "description": "AI detector pricing: the check stays free in your browser with no upload. See how the free plan compares with paid plans for longer scans, PDF reports and scan history.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -71,7 +71,7 @@
       ],
       "copyContractRef": "copy:3b0b88cee80303cd1c196f2db571fa59d4e9354ca69c9b5fbfcf8c4c07424285",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-21"
+      "lastModified": "2026-12-28"
     },
     {
       "path": "/privacy/",
