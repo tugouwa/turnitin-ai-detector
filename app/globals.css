@@ -34,6 +34,26 @@ h2 {
   max-width: var(--ss-lead, 62ch);
 }
 
+/* Links inside running text carry an underline, so colour alone never has to
+   distinguish a link from the prose around it (WCAG 1.4.1). Buttons, chips and
+   chrome links keep their own text-decoration rules. */
+main p a,
+main li a,
+main dd a,
+main td a {
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+}
+
+/* One content edge on the home page: the kit centres a lone reading section
+   above 60rem width, but the home's sections share the content edge with the
+   header, the CTA row and the footer, so a reading section sits there too.
+   Brief sections keep their own title-beside-body grid. */
+main[data-page="home"] .ss-section[data-reading]:not([data-brief]) > .ss-container {
+  inline-size: 100%;
+  margin-inline: 0;
+}
+
 /* Screen-reader-only text (the result's accessible label). */
 .ss-sr {
   position: absolute;
@@ -327,6 +347,13 @@ a.ss-secondary {
   .p-table,
   .p-table tbody {
     display: block;
+  }
+  /* A caption keeps display: table-caption inside the block-level table and is
+     squeezed to a one-character column; lay it out as the block it should be. */
+  .p-table caption {
+    display: block;
+    inline-size: 100%;
+    box-sizing: border-box;
   }
   .p-table tbody tr {
     display: block;

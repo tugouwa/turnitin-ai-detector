@@ -65,7 +65,7 @@ export default function HomePage({
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
-      <main id="main">
+      <main id="main" data-page="home">
         <HeroTool id="check" title={content.h1} intro={content.heroText}>
           <AiTextCheckTool strings={t} language={config.language || "en"} />
         </HeroTool>
