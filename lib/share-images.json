@@ -1,8 +1,8 @@
 {
-  "/images/student-reviewing-draft.png": {
-    "src": "/images/derived/share/student-reviewing-draft.66f28e26.1200x630.jpg",
+  "/brand/logo.svg": {
+    "src": "/images/derived/share/brand/logo.4b4e7ea3.1200x630.png",
     "width": 1200,
     "height": 630,
-    "sha": "66f28e2605acd90a453eb4ad3180e4b36e8b60df922f2c2003f28361288e77c5"
+    "sha": "4b4e7ea3e4f0e5b6389d9a3fa8e51fcf6c5c28ae77354b0a7aa64bc80fb3ae3a"
   }
 }

@@ -2,7 +2,7 @@
   "title": "Refund and Cancellation Policy | AI Detector",
   "description": "How to cancel a paid plan on AI Detector and how refund requests are handled: cancel any time, keep access to the end of the paid period, and write through the contact form.",
   "h1": "Refund and cancellation policy",
-  "heroText": "Paid plans are billed through Stripe. You can cancel at any time, and cancellation stops the next charge while your access runs to the end of the period you already paid for.",
+  "heroText": "Paid plans are billed through Waffo. You can cancel at any time, and cancellation stops the next charge while your access runs to the end of the period you already paid for.",
   "ctas": [
     {
       "label": "Manage your plan on the pricing page",
@@ -34,7 +34,7 @@
     },
     {
       "question": "Who processes the payments?",
-      "answer": "Stripe handles all card payments. The site never sees or stores your card number; refunds are issued through Stripe back to the card you paid with."
+      "answer": "Waffo handles all card payments. The site never sees or stores your card number; refunds are issued through Waffo back to the card you paid with."
     }
   ],
   "schema": {

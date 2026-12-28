@@ -8,14 +8,6 @@
       "label": "Start free on the home page",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Upgrade to Plus",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
     }
   ],
   "sections": [

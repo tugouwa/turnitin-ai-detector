@@ -45,7 +45,7 @@ const FLAG_CAP = 4;
 /** Characters of a flagged paragraph quoted under its heading. */
 const FLAG_EXCERPT_CHARS = 300;
 
-type Phase = "idle" | "working" | "result" | "error";
+type Phase = "idle" | "working" | "success" | "error";
 
 const KIND_KEY: Record<FlagKind, string> = {
   boilerplate: "kindBoilerplate",
@@ -122,7 +122,7 @@ export default function AiTextCheckTool({ language, strings: t }: { language: st
     }
     setOutcome(pendingScan.outcome);
     setTrimNote(pendingScan.trim);
-    setPhase("result");
+    setPhase("success");
     if (pendingScan.outcome.kind === "result") {
       const r = pendingScan.outcome.result;
       report("result_shown", {
@@ -274,7 +274,7 @@ export default function AiTextCheckTool({ language, strings: t }: { language: st
 
   const onEdit = (next: string) => {
     setText(next);
-    if (phase === "result" || phase === "error") {
+    if (phase === "success" || phase === "error") {
       setPhase("idle");
       setOutcome(null);
       setTrimNote(null);
@@ -291,7 +291,7 @@ export default function AiTextCheckTool({ language, strings: t }: { language: st
       <ToolFrame
         id="tool"
         label={t.toolLabel}
-        state={phase === "result" ? "result" : phase}
+        state={phase}
         error={phase === "error" ? errorCode : undefined}
       >
         <div className="ss-tool-body">
@@ -310,7 +310,7 @@ export default function AiTextCheckTool({ language, strings: t }: { language: st
               aria-describedby="draft-count"
             />
             {phase === "error" ? (
-              <p className="ss-alert" role="alert">
+              <p className="ss-alert" role="alert" data-tool-output>
                 {alertText}
               </p>
             ) : null}
@@ -331,20 +331,15 @@ export default function AiTextCheckTool({ language, strings: t }: { language: st
                 </a>
               </p>
             ) : null}
-            <div className="ss-actions">
+            <div className="ss-actions capability-actions">
               <button
                 type="button"
-                className="ss-primary"
+                className="ss-primary primary"
+                data-jtbd-action="run"
                 data-tool-action="run"
                 aria-disabled={!ready}
                 aria-busy={working || undefined}
-                onClick={() => {
-                  if (!ready) {
-                    areaRef.current?.focus();
-                    return;
-                  }
-                  run();
-                }}
+                onClick={run}
               >
                 {working ? t.primaryWorking : result ? t.primaryAgain : ready ? t.primaryReady : t.primaryNotReady}
               </button>
@@ -372,7 +367,7 @@ export default function AiTextCheckTool({ language, strings: t }: { language: st
             </p>
           </div>
           {result ? (
-            <div className="ss-result" aria-live="polite">
+            <div className="ss-result" aria-live="polite" data-tool-output>
               <span className="ss-sr">{t.resultLabel}</span>
               {trimNote ? (
                 <p className="ss-warn" role="status">
@@ -430,7 +425,7 @@ export default function AiTextCheckTool({ language, strings: t }: { language: st
               ) : null}
             </div>
           ) : outcome?.kind === "too-short" ? (
-            <div className="ss-result" aria-live="polite">
+            <div className="ss-result" aria-live="polite" data-tool-output>
               <p className="ss-guide">{t.tooShort}</p>
               <p className="ss-guide">{t.guideNote}</p>
             </div>

@@ -126,7 +126,7 @@ h2 {
 .ss-warn {
   display: none;
 }
-[data-state="result"][data-overlimit="true"] .ss-warn {
+[data-state="success"][data-overlimit="true"] .ss-warn {
   display: block;
   margin: 0 0 12px;
   padding: 10px 12px;
@@ -273,46 +273,6 @@ a.ss-secondary {
   cursor: pointer;
 }
 
-/* The recommended badge beside the plan name. */
-.ss-plan-rec {
-  display: inline-block;
-  margin-inline-start: 10px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  vertical-align: middle;
-}
-
-/* Today's price beside the struck regular price (Plus, monthly). */
-.p-strike {
-  margin-inline-start: 10px;
-  color: var(--text-quiet);
-  font-size: 0.55em;
-  font-weight: 600;
-}
-
-/* The share saved against monthly billing, beside the yearly average. */
-.p-save {
-  display: inline-block;
-  margin-inline-start: 10px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--accent-wash);
-  color: var(--accent-deep);
-  font-size: 13px;
-  font-weight: 700;
-  vertical-align: middle;
-}
-
-/* The billing saving under each paid button. */
-.p-plan-save {
-  display: block;
-  text-align: center;
-}
-
 /* The billing switch stays usable while the cards scroll on a phone. */
 @media (max-width: 720px) {
   .ss-plans-wrap > .ss-plan-periods {
@@ -395,4 +355,92 @@ a.ss-secondary {
     color: var(--text-quiet);
     flex: 0 0 auto;
   }
+}
+
+/* ── Skip link: rides above the viewport until keyboard focus ── */
+.ss-skip {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline-start: clamp(16px, 4vw, 44px);
+  z-index: 80;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1.5px solid var(--edge);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 24px));
+  transition: transform 0.2s ease;
+}
+.ss-skip:focus-visible { transform: none; }
+
+/* ── Pricing page: the free-first state and the contract figures ── */
+.ss-plan-coming {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1.5px solid var(--edge);
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--text-quiet);
+  font-size: 15px;
+  font-weight: 600;
+}
+.ss-plan-rec {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  vertical-align: 2px;
+}
+.p-strike {
+  color: var(--text-quiet);
+  font-size: 15px;
+  font-weight: 500;
+  margin-inline-start: 6px;
+}
+.p-save {
+  display: inline-block;
+  margin-inline-start: 8px;
+  color: var(--good);
+  font-size: 14px;
+  font-weight: 600;
+}
+.p-plan-save {
+  display: block;
+  margin-block-start: 8px;
+  color: var(--text-quiet);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ---- Policy pages (/privacy/, /terms/, /cookies/, /refund/) ---- */
+
+/* The page's one primary link sits under the lede: the reader's next step. */
+.ss-legal-cta {
+  margin-block-start: 24px;
+}
+
+/* The FAQ as a definition list: questions carry weight, answers read at the
+   prose measure, and the pairs separate by space, not by rules. */
+.ss-legal-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 62ch;
+  margin: 0;
+}
+.ss-legal-faq dt {
+  font-weight: 600;
+  color: var(--text);
+}
+.ss-legal-faq dd {
+  margin: 8px 0 0;
+  color: #3f495c;
+  line-height: 1.65;
 }

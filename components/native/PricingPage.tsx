@@ -2,46 +2,15 @@
 // by side under a monthly/annual switch, each card led by the price the buyer
 // pays today (the $1.99 first month on Plus, the monthly average on the
 // yearly cards), one comparison table and the billing questions. Approved
-// copy lives in content/pricing.json; the figures and checkout targets come
-// from the pricing contract (Plus $7.99/mo or $59.99/yr with a $1.99 first
-// month for new customers; Pro $14.99/mo or $99.99/yr). Every paid plan's
-// button is its own checkout link.
-import type { ReactNode } from "react";
+// copy lives in content/pricing.json. The site launches free-first: the
+// check on the home page is the product today, so the paid plans are listed
+// with their contract figures but carry no buy control until payments are
+// connected — "Coming soon" in place of a checkout link.
 import { Closing, Faq, PlanCard, Plans, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import type { PageContent, PageSection, PageTable, Route, SiteConfig } from "@/lib/content";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
-
-/** The site's entry offer: Plus monthly with the $1.99 first month. */
-const ENTRY_OFFER = "plus-intro";
-
-/** One checkout link, marked for the selling funnel. */
-function CheckoutLink({
-  product,
-  label,
-  tone = "secondary",
-  offer,
-}: {
-  product: string;
-  label: string;
-  tone?: "primary" | "secondary";
-  offer?: string;
-}) {
-  return (
-    <a
-      href={`/api/pay/checkout?plan=${product}`}
-      className={tone === "primary" ? "ss-primary" : "ss-secondary"}
-      data-shipsite-checkout=""
-      data-product={product}
-      data-shipsite-cta=""
-      data-shipsite-moment="page"
-      data-shipsite-offer={offer}
-    >
-      {label}
-    </a>
-  );
-}
 
 /** The card's feature list is the plan's own copy, one sentence per row. */
 function featureList(body: string): string[] {
@@ -50,6 +19,11 @@ function featureList(body: string): string[] {
     .map((sentence, index, all) => (index === all.length - 1 ? sentence.replace(/\.$/, "") : sentence))
     .map((sentence) => sentence.trim())
     .filter(Boolean);
+}
+
+/** Paid plans are listed but not purchasable while the site is free-first. */
+function ComingSoon() {
+  return <span className="ss-plan-coming">Coming soon</span>;
 }
 
 /** The comparison table: the recommended column tinted; on a phone each row
@@ -100,10 +74,12 @@ export default function PricingPage({ route, content, config }: Props) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <div className="ss-container">
-          <div className="ss-page-head">
-            <h1>{content.h1}</h1>
-            <p className="ss-page-lede">{inline(content.heroText)}</p>
+        <div className="ss-lines">
+          <div className="ss-container">
+            <div className="ss-page-head">
+              <h1>{content.h1}</h1>
+              <p className="ss-page-lede">{inline(content.heroText)}</p>
+            </div>
           </div>
         </div>
         {plans ? (
@@ -125,7 +101,7 @@ export default function PricingPage({ route, content, config }: Props) {
                 features={plusFeatures}
                 action={
                   <>
-                    <CheckoutLink product="plus" offer={ENTRY_OFFER} tone="primary" label="Upgrade to Plus" />
+                    <ComingSoon />
                     <span className="ss-plan-terms p-plan-save">Saves $6.00 on the first month.</span>
                   </>
                 }
@@ -140,7 +116,7 @@ export default function PricingPage({ route, content, config }: Props) {
                 features={plusFeatures}
                 action={
                   <>
-                    <CheckoutLink product="plus-annual" tone="primary" label="Upgrade to Plus" />
+                    <ComingSoon />
                     <span className="ss-plan-terms p-plan-save">Save $35.89 compared to monthly.</span>
                   </>
                 }
@@ -153,7 +129,7 @@ export default function PricingPage({ route, content, config }: Props) {
                 features={proFeatures}
                 action={
                   <>
-                    <CheckoutLink product="pro" label="Choose Pro" />
+                    <ComingSoon />
                     <span className="ss-plan-terms p-plan-save">No difference compared to monthly.</span>
                   </>
                 }
@@ -167,7 +143,7 @@ export default function PricingPage({ route, content, config }: Props) {
                 features={proFeatures}
                 action={
                   <>
-                    <CheckoutLink product="pro-annual" label="Choose Pro" />
+                    <ComingSoon />
                     <span className="ss-plan-terms p-plan-save">Save $79.89 compared to monthly.</span>
                   </>
                 }
