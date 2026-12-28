@@ -2,21 +2,23 @@
 // much a text reads as AI-generated. It never uploads anything — the whole
 // scan runs on the visitor's device. It computes, per paragraph: stock AI
 // phrase density, sentence-length uniformity (burstiness), repeated sentence
-// openers, formal connector density and punctuation polish, against the
-// human signals (contractions, first person, concrete specifics). The result
-// is one overall percentage on a low/mid/high band plus a flag per suspect
-// paragraph. The words the visitor reads for labels, states and errors come
-// from lib/ui-strings.ts; this module returns data and signal tags only.
+// openers, verbatim sentence repetition, formal connector density and
+// punctuation polish, against the human signals (contractions, first person,
+// concrete specifics). The result is one overall percentage on a low/mid/high
+// band plus a flag per suspect paragraph, each carrying the paragraph's own
+// text and the character ranges that drove the flag — the on-page highlight
+// the marker draws. The words the visitor reads for labels, states and errors
+// come from lib/ui-strings.ts; this module returns data and signal tags only.
 //
-// This is the free lane only: the pricing contract's free tier is 5 scans a
-// day, up to 3,000 characters per scan, and those are the only limits this
-// module enforces. It takes no payment, offers no checkout and knows nothing
-// about tiers — sales are paused for this site (publicSalesAllowed false).
-//
-// The daily counter lives in localStorage on this device only.
+// This is the free lane only: the free tier is one scan of up to 10,000
+// characters, and that is the only limit this module knows. A longer draft
+// is trimmed to its opening by trimToLimit() — the tool warns and says so on
+// the result; it never refuses. It takes no payment, offers no checkout and
+// knows nothing about tiers — sales are paused for this site
+// (lib/site-config.json publicSalesAllowed false) — and nothing lands in
+// storage on the device either: the old lane's daily counter is gone.
 
-export const FREE_CHAR_LIMIT = 3000;
-export const FREE_SCANS_PER_DAY = 5;
+export const FREE_CHAR_LIMIT = 10000;
 
 const MIN_WORDS = 8;
 const MIN_CHARS = 45;
@@ -33,6 +35,10 @@ export interface ParagraphFlag {
   kind: FlagKind;
   /** Stock phrases found here, quoted into the reason line. */
   samples: string[];
+  /** The paragraph's own text, quoted on the page under the flag. */
+  text: string;
+  /** Character ranges inside `text` that drive this flag: the highlight. */
+  spans: Array<[number, number]>;
 }
 
 export interface ScanStats {
@@ -52,11 +58,7 @@ export interface ScanResult {
   signals: string[];
 }
 
-export type CheckOutcome =
-  | { kind: "too-short" }
-  | { kind: "over-limit"; chars: number }
-  | { kind: "daily-limit"; used: number }
-  | { kind: "result"; result: ScanResult };
+export type CheckOutcome = { kind: "too-short" } | { kind: "result"; result: ScanResult };
 
 /** [regex, weight] — phrases and patterns that read as unedited AI prose. */
 const MARKERS: Array<[RegExp, number]> = [
@@ -98,6 +100,30 @@ function sentencesOf(text: string): string[] {
     .filter((s) => wordsOf(s).length > 0);
 }
 
+/** Sentences with their offsets inside `text` — the highlight needs ranges,
+ *  not just strings, so the built page can paint the exact words. */
+interface LocatedSentence {
+  text: string;
+  start: number;
+  end: number;
+  words: number;
+}
+
+function locateSentences(text: string): LocatedSentence[] {
+  const out: LocatedSentence[] = [];
+  const re = /[^.!?]+[.!?]+["')\]]*|\S+$/g;
+  for (const m of text.matchAll(re)) {
+    const raw = m[0];
+    const pad = raw.length - raw.trimStart().length;
+    const sentence = raw.trim();
+    if (wordsOf(sentence).length > 0) {
+      const start = (m.index ?? 0) + pad;
+      out.push({ text: sentence, start, end: start + sentence.length, words: wordsOf(sentence).length });
+    }
+  }
+  return out;
+}
+
 function stdev(values: number[]): number {
   if (values.length < 2) return 0;
   const mean = values.reduce((a, b) => a + b, 0) / values.length;
@@ -116,20 +142,31 @@ interface UnitAnalysis {
   burstiness: number;
   kind: FlagKind;
   hasPolish: boolean;
+  /** The unit's own text, carried into its flag. */
+  text: string;
+  /** Character ranges inside `text` that drove the flag. */
+  spans: Array<[number, number]>;
 }
 
 function analyseUnit(text: string): UnitAnalysis {
-  const sentenceList = sentencesOf(text);
+  const located = locateSentences(text);
+  const sentenceList = located.map((s) => s.text);
+  const lengths = located.map((s) => s.words);
   const wordList = wordsOf(text);
-  const lengths = sentenceList.map((s) => wordsOf(s).length);
 
   const markers: string[] = [];
+  const markerSpans: Array<[number, number]> = [];
   let markerScore = 0;
   for (const [re, weight] of MARKERS) {
     const found = text.match(new RegExp(re.source, "gi"));
     if (found) {
       markers.push(found[0].replace(/\s+/g, " ").trim());
       markerScore += weight * Math.min(found.length, 2);
+      for (const m of text.matchAll(new RegExp(re.source, "gi"))) {
+        if (markerSpans.length >= 4) break;
+        const at = m.index ?? 0;
+        markerSpans.push([at, at + m[0].length]);
+      }
     }
   }
   markerScore = Math.min(58, markerScore);
@@ -153,6 +190,10 @@ function analyseUnit(text: string): UnitAnalysis {
   const openerRepeats = [...openers.values()].reduce((a, n) => a + (n - 1), 0);
   const openerScore = Math.min(10, openerRepeats * 4);
 
+  // Verbatim repeated sentences — the classic tell of padded AI prose.
+  const verbatimRepeats = sentenceList.length - new Set(sentenceList.map((s) => s.toLowerCase())).size;
+  const repeatScore = Math.min(30, verbatimRepeats * 15);
+
   // Formal connectors opening sentences.
   const connectorCount = sentenceList.filter((s) => SENTENCE_CONNECTORS.test(s.trim())).length;
   const connectorScore = Math.min(9, connectorCount * 3);
@@ -167,7 +208,7 @@ function analyseUnit(text: string): UnitAnalysis {
   const digits = /\d/.test(text) ? 2 : 0;
   const humanScore = (contractions > 0 ? 5 : 0) + (firstPerson > 0.02 ? 6 : 0) + digits;
 
-  const raw = 14 + markerScore + burstScore + openerScore + connectorScore + punctScore - humanScore;
+  const raw = 14 + markerScore + burstScore + openerScore + repeatScore + connectorScore + punctScore - humanScore;
   const score = Math.round(clamp(raw, 3, 97));
 
   const kind: FlagKind =
@@ -176,6 +217,45 @@ function analyseUnit(text: string): UnitAnalysis {
     : score >= 67 ? "uniform"
     : score >= 34 ? "polished"
     : "human";
+
+  // The highlight each flag kind draws, in the paragraph's own text:
+  // - boilerplate: the stock phrases themselves;
+  // - uniform: the sentences sitting on the modal length (three or more of
+  //   one length is what makes the rhythm uniform);
+  // - polished: the connector-led, semicolon-polished sentences.
+  const modalSpans: Array<[number, number]> = [];
+  if (lengths.length >= 3) {
+    const counts = new Map<number, number>();
+    for (const l of lengths) counts.set(l, (counts.get(l) ?? 0) + 1);
+    let modal = -1;
+    let modalCount = 0;
+    for (const [l, c] of counts) {
+      if (c > modalCount || (c === modalCount && l > modal)) {
+        modal = l;
+        modalCount = c;
+      }
+    }
+    if (modalCount >= 3) {
+      for (const s of located) {
+        if (modalSpans.length >= 4) break;
+        if (s.words === modal) modalSpans.push([s.start, s.end]);
+      }
+    }
+  }
+  const polishSpans: Array<[number, number]> = [];
+  for (const s of located) {
+    if (polishSpans.length >= 3) break;
+    if (SENTENCE_CONNECTORS.test(s.text) || /[;—–]/.test(s.text)) polishSpans.push([s.start, s.end]);
+  }
+  if (polishSpans.length === 0 && located.length > 0) {
+    const longest = [...located].sort((a, b) => b.words - a.words)[0];
+    polishSpans.push([longest.start, longest.end]);
+  }
+  const spans =
+    kind === "boilerplate" ? markerSpans
+    : kind === "uniform" ? modalSpans
+    : kind === "polished" ? polishSpans
+    : [];
 
   return {
     words: wordList.length,
@@ -186,6 +266,8 @@ function analyseUnit(text: string): UnitAnalysis {
     burstiness,
     kind,
     hasPolish: polishMarks > 0,
+    text,
+    spans,
   };
 }
 
@@ -195,20 +277,19 @@ function bandOf(score: number): Band {
   return "low";
 }
 
-/** One scan. `scansUsed` is the count of successful scans already made today. */
-export function checkText(text: string, scansUsed: number): CheckOutcome {
+/** One scan of the visitor's own text, in this browser. */
+export function checkText(text: string): CheckOutcome {
   const trimmed = (text ?? "").trim();
   const chars = [...trimmed].length;
   if (wordsOf(trimmed).length < MIN_WORDS || chars < MIN_CHARS) return { kind: "too-short" };
-  if (chars > FREE_CHAR_LIMIT) return { kind: "over-limit", chars };
-  if (scansUsed >= FREE_SCANS_PER_DAY) return { kind: "daily-limit", used: scansUsed };
 
-  // Paragraph blocks; a single long block splits into sentence groups so the
-  // flags stay paragraph-sized.
-  let blocks = trimmed.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
-  if (blocks.length === 1) {
-    const sentences = sentencesOf(blocks[0]);
-    if (sentences.length >= 4) {
+  // Paragraph blocks. A lone wall of text (240+ words) splits into sentence
+   // groups so its flags stay paragraph-sized; a normal paragraph stays
+   // whole, so uniformity and repetition evidence keeps its full weight.
+   let blocks = trimmed.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
+   if (blocks.length === 1) {
+     const sentences = sentencesOf(blocks[0]);
+     if (blocks[0].split(/\s+/).length > 240 && sentences.length >= 6) {
       const groupSize = Math.max(2, Math.ceil(sentences.length / 3));
       const groups: string[] = [];
       for (let i = 0; i < sentences.length; i += groupSize) groups.push(sentences.slice(i, i + groupSize).join(" "));
@@ -228,13 +309,20 @@ export function checkText(text: string, scansUsed: number): CheckOutcome {
     band: bandOf(u.score),
     kind: u.kind,
     samples: u.markers.slice(0, 2).map((m) => (m.length > 44 ? `${m.slice(0, 44)}…` : m)),
+    text: u.text,
+    spans: u.spans,
   }));
 
   const docBurst = units.reduce((a, u) => a + u.burstiness * u.words, 0) / totalWords;
   const markerCount = units.reduce((a, u) => a + u.markers.length, 0);
+  const docRepeats = units.reduce((a, u) => {
+    const located = locateSentences(u.text);
+    return a + Math.max(0, located.length - new Set(located.map((s) => s.text.toLowerCase())).size);
+  }, 0);
   const signals: string[] = [];
   if (docBurst < 0.35) signals.push(`even sentence rhythm (burstiness ${docBurst.toFixed(2)})`);
   if (markerCount > 0) signals.push(`${markerCount} stock AI phrase${markerCount === 1 ? "" : "s"}`);
+  if (docRepeats > 0) signals.push(`${docRepeats} verbatim repeated sentence${docRepeats === 1 ? "" : "s"}`);
   if (units.some((u) => u.hasPolish)) signals.push("formal punctuation patterns");
   if (!signals.length) signals.push("varied sentence rhythm and concrete detail");
 
@@ -256,35 +344,28 @@ export function checkText(text: string, scansUsed: number): CheckOutcome {
   };
 }
 
-// --- the on-device daily counter (localStorage only; nothing is sent anywhere)
-
-const SCAN_KEY = "aid-scans-v1";
-
-function todayKey(): string {
-  return new Date().toISOString().slice(0, 10);
+/** The opening of a draft that runs past the free limit: cut at the last
+ *  paragraph break (or sentence end) that fits, so a flag never lands
+ *  mid-thought. The tool warns and scans this opening; it never refuses. */
+export interface TrimmedDraft {
+  text: string;
+  kept: number;
+  total: number;
 }
 
-function readCounter(): number {
-  if (typeof window === "undefined") return 0;
-  try {
-    const raw = window.localStorage.getItem(SCAN_KEY);
-    if (!raw) return 0;
-    const parsed = JSON.parse(raw) as { date?: string; count?: number };
-    return parsed.date === todayKey() ? Math.max(0, Number(parsed.count) || 0) : 0;
-  } catch {
-    return 0;
-  }
-}
-
-export function scansUsedToday(): number {
-  return readCounter();
-}
-
-export function recordScan(): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(SCAN_KEY, JSON.stringify({ date: todayKey(), count: readCounter() + 1 }));
-  } catch {
-    // Storage unavailable (private mode): the check still runs, just uncounted.
-  }
+export function trimToLimit(text: string): TrimmedDraft {
+  const trimmed = text.trim();
+  const total = [...trimmed].length;
+  if (total <= FREE_CHAR_LIMIT) return { text: trimmed, kept: total, total };
+  const hard = trimmed.slice(0, FREE_CHAR_LIMIT);
+  const paraBreak = Math.max(hard.lastIndexOf("\n\n"), hard.lastIndexOf("\n"));
+  const sentenceEnd = Math.max(
+    hard.lastIndexOf(". "),
+    hard.lastIndexOf(".\n"),
+    hard.lastIndexOf("! "),
+    hard.lastIndexOf("? "),
+  );
+  const cut = paraBreak > FREE_CHAR_LIMIT * 0.5 ? paraBreak : sentenceEnd > FREE_CHAR_LIMIT * 0.5 ? sentenceEnd + 1 : FREE_CHAR_LIMIT;
+  const out = trimmed.slice(0, cut).trim();
+  return { text: out, kept: [...out].length, total };
 }

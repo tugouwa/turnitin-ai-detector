@@ -1,157 +1,196 @@
-// /pricing/ — the page where a student compares plans before a deadline: the
-// tiers side by side with the contract's own prices and limits, the limits
-// table, the payment trust note, billing questions, and the hand back to the
-// free check. Paid checkout is paused for this site, so the page sells
-// nothing: no buy control exists, and the one action is the free check.
-import { Section, Faq, Closing, inline } from "@/components/Layout";
+// /pricing/ — the conventional, scannable pricing page: the three plans side
+// by side under a monthly/annual switch, each card led by the price the buyer
+// pays today (the $1.99 first month on Plus, the monthly average on the
+// yearly cards), one comparison table and the billing questions. Approved
+// copy lives in content/pricing.json; the figures and checkout targets come
+// from the pricing contract (Plus $7.99/mo or $59.99/yr with a $1.99 first
+// month for new customers; Pro $14.99/mo or $99.99/yr). Every paid plan's
+// button is its own checkout link.
+import type { ReactNode } from "react";
+import { Closing, Faq, PlanCard, Plans, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { renderInline } from "@/lib/rich-text";
-import { resolveHref } from "@/lib/content";
-import { formatDateLabel } from "@/lib/date-format";
-import type { PageContent, PageSection, Route, SiteConfig } from "@/lib/content";
+import type { PageContent, PageSection, PageTable, Route, SiteConfig } from "@/lib/content";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
 
-function splitFirstSentence(body: string): { lead: string; rest: string[] } {
-  const text = String(body ?? "").trim();
-  const match = text.match(/^([\s\S]*?[.!?])(?:\s+|$)/);
-  if (!match) return { lead: text, rest: [] };
-  const rest = text.slice(match[0].length).trim();
-  return { lead: match[1], rest: rest ? rest.split(/(?<=[.!?])\s+/) : [] };
-}
+/** The site's entry offer: Plus monthly with the $1.99 first month. */
+const ENTRY_OFFER = "plus-intro";
 
-function planCard(item: { title: string; body: string }) {
-  const { lead, rest } = splitFirstSentence(item.body);
-  const key = item.title.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+/** One checkout link, marked for the selling funnel. */
+function CheckoutLink({
+  product,
+  label,
+  tone = "secondary",
+  offer,
+}: {
+  product: string;
+  label: string;
+  tone?: "primary" | "secondary";
+  offer?: string;
+}) {
   return (
-    <article key={key} className="ss-plan">
-      <h3>{item.title}</h3>
-      <p className="ss-plan-price">{renderInline(lead, `${key}-lead`)}</p>
-      {rest.length ? (
-        <ul>
-          {rest.map((line, index) => (
-            <li key={index}>{renderInline(line, `${key}-${index}`)}</li>
-          ))}
-        </ul>
-      ) : null}
-    </article>
+    <a
+      href={`/api/pay/checkout?plan=${product}`}
+      className={tone === "primary" ? "ss-primary" : "ss-secondary"}
+      data-shipsite-checkout=""
+      data-product={product}
+      data-shipsite-cta=""
+      data-shipsite-moment="page"
+      data-shipsite-offer={offer}
+    >
+      {label}
+    </a>
   );
 }
 
-function plansNode(section: PageSection) {
-  return (
-    <Section key={section.id} id={section.id} title={section.title} lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}>
-      <div className="ss-plans">{(section.items ?? []).map((item) => planCard(item))}</div>
-    </Section>
-  );
+/** The card's feature list is the plan's own copy, one sentence per row. */
+function featureList(body: string): string[] {
+  return body
+    .split(". ")
+    .map((sentence, index, all) => (index === all.length - 1 ? sentence.replace(/\.$/, "") : sentence))
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
 }
 
-// An item section other than "plans" is a walk-through, not a price list: its
-// items are numbered steps, set with the kit's points list in one column so the
-// order of the example stays readable (data-columns="1" is the default column).
-function stepsNode(section: PageSection) {
-  const items = section.items ?? [];
+/** The comparison table: the recommended column tinted; on a phone each row
+ *  becomes a labelled card. */
+function ComparisonTable({ table }: { table: PageTable }) {
   return (
-    <Section key={section.id} id={section.id} title={section.title} lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}>
-      <div className="ss-set">
-        <ol className="ss-points" data-columns="1">
-          {items.map((item, index) => (
-            <li key={item.title}>
-              <div className="ss-point">
-                <strong className="ss-point-title">{item.title}.</strong>{" "}
-                <span>{inline(item.body)}</span>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </Section>
-  );
-}
-
-function tableNode(section: PageSection) {
-  const table = section.table;
-  if (!table) return null;
-  return (
-    <Section key={section.id} id={section.id} title={section.title} lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}>
-      <div className="ss-scroll">
-        <table>
-          {table.caption ? <caption>{table.caption}</caption> : null}
-          <thead>
-            <tr>
-              <th scope="col" aria-label="Feature" />
-              {table.columns.map((column) => (
-                <th key={column} scope="col">{column}</th>
+    <div className="ss-scroll">
+      <table className="p-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {table.columns.map((column, i) => (
+              <th key={i} scope="col">
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, r) => (
+            <tr key={r}>
+              <th scope="row">{row.cells[0]}</th>
+              {row.cells.slice(1).map((cell, i) => (
+                <td key={i} data-label={table.columns[i + 1]}>
+                  {inline(cell)}
+                </td>
               ))}
             </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row, rowIndex) => (
-              <tr key={rowIndex}>
-                <th scope="row">{row.cells[0]}</th>
-                {row.cells.slice(1).map((cell, cellIndex) => (
-                  <td key={cellIndex}>{renderInline(cell, `cell-${rowIndex}-${cellIndex}`)}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </Section>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
 export default function PricingPage({ route, content, config }: Props) {
-  const faq = content.faq ?? [];
-  const cta = content.ctas[0];
+  const section = (id: string): PageSection | undefined => (content.sections ?? []).find((s) => s.id === id);
+  const plans = section("plans");
+  const comparison = section("comparison");
+  const faq = section("faq");
+  const closing = section("cta");
+  const planBody = (title: string): string => plans?.items?.find((item) => item.title === title)?.body ?? "";
+  const freeFeatures = featureList(planBody("Free"));
+  const plusFeatures = featureList(planBody("Plus"));
+  const proFeatures = featureList(planBody("Pro"));
+
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <div className="ss-page-head">
-          <div className="ss-page-shell">
+        <div className="ss-container">
+          <div className="ss-page-head">
             <h1>{content.h1}</h1>
-            {content.heroText ? <p className="ss-page-lede">{renderInline(content.heroText, "hero")}</p> : null}
+            <p className="ss-page-lede">{inline(content.heroText)}</p>
           </div>
         </div>
-        {content.lastUpdated ? (
-          <div className="ss-page-shell">
-            <p className="ss-updated">
-              Last updated{" "}
-              <time dateTime={content.lastUpdated}>{formatDateLabel(content.lastUpdated)}</time>
-            </p>
-          </div>
+        {plans ? (
+          <Section id={plans.id} title={plans.title} lead={plans.body}>
+            <Plans periods={{ month: "Monthly", year: "Yearly", label: "Billing period" }}>
+              <PlanCard
+                name="Free"
+                price="$0"
+                features={freeFeatures}
+                action={<a className="ss-secondary" href="/">Start free on the home page</a>}
+              />
+              <PlanCard
+                name={<>Plus<span className="ss-plan-rec">Recommended</span></>}
+                billing="month"
+                featured
+                price={<>$1.99<del className="p-strike">$7.99</del></>}
+                period="first month"
+                terms="then $7.99/mo. New customers only."
+                features={plusFeatures}
+                action={
+                  <>
+                    <CheckoutLink product="plus" offer={ENTRY_OFFER} tone="primary" label="Upgrade to Plus" />
+                    <span className="ss-plan-terms p-plan-save">Saves $6.00 on the first month.</span>
+                  </>
+                }
+              />
+              <PlanCard
+                name="Plus"
+                billing="year"
+                featured
+                price={<>$5.00<span className="p-save">Save 37%</span></>}
+                period="per month"
+                terms="$59.99 a year, billed yearly."
+                features={plusFeatures}
+                action={
+                  <>
+                    <CheckoutLink product="plus-annual" tone="primary" label="Upgrade to Plus" />
+                    <span className="ss-plan-terms p-plan-save">Save $35.89 compared to monthly.</span>
+                  </>
+                }
+              />
+              <PlanCard
+                name="Pro"
+                billing="month"
+                price="$14.99"
+                period="per month"
+                features={proFeatures}
+                action={
+                  <>
+                    <CheckoutLink product="pro" label="Choose Pro" />
+                    <span className="ss-plan-terms p-plan-save">No difference compared to monthly.</span>
+                  </>
+                }
+              />
+              <PlanCard
+                name="Pro"
+                billing="year"
+                price={<>$8.33<span className="p-save">Save 44%</span></>}
+                period="per month"
+                terms="$99.99 a year, billed yearly."
+                features={proFeatures}
+                action={
+                  <>
+                    <CheckoutLink product="pro-annual" label="Choose Pro" />
+                    <span className="ss-plan-terms p-plan-save">Save $79.89 compared to monthly.</span>
+                  </>
+                }
+              />
+            </Plans>
+          </Section>
         ) : null}
-        {(content.sections ?? []).map((section) => {
-          if (section.table) return tableNode(section);
-          if (section.id === "plans" && section.items?.length) return plansNode(section);
-          if (section.items?.length) return stepsNode(section);
-          if (section.id === "faq") {
-            return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}>
-                {faq.length ? <Faq items={faq} /> : null}
-              </Section>
-            );
-          }
-          return (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined} />
-          );
-        })}
-        {cta ? (
+        {comparison?.table ? (
+          <Section id={comparison.id} title={comparison.title} lead={comparison.body}>
+            <ComparisonTable table={comparison.table} />
+          </Section>
+        ) : null}
+        {faq?.items?.length ? (
+          <Section id={faq.id} title={faq.title} lead={faq.body}>
+            <Faq items={faq.items.map((item) => ({ question: item.title, answer: item.body }))} />
+          </Section>
+        ) : null}
+        {closing ? (
           <Closing
-            id="end"
-            title={cta.label}
-            line={
-              <span>
-                Wondering what the score actually reads? See{" "}
-                <a href={resolveHref("/methodology/", config.routes)}>how AI detection works</a>.
-              </span>
-            }
-            action={
-              <a className="ss-primary" href={resolveHref(cta.href, config.routes)}>
-                {cta.label}
-              </a>
-            }
+            id={closing.id}
+            title={closing.title}
+            line={closing.body}
+            action={<a className="ss-primary" href="/">Start free on the home page</a>}
           />
         ) : null}
       </main>

@@ -17,6 +17,11 @@
       "body": "When you paste a draft and run a check, the analysis runs on your own device. Nothing about the draft — the words, the paragraph structure, or the result — is transmitted or saved. Closing the tab erases it completely."
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as a timestamp and whether a scan was started) to count usage — no draft text, no name, no email is attached to it, and there is no copy of your writing on any server to keep or leak. Closing the tab erases the draft completely; there is no file for us to store because no file was ever received."
+    },
+    {
       "id": "what-the-site-stores",
       "title": "What the site does store",
       "body": "Two kinds of records exist, and neither contains your writing. The contact form saves the message you send so the owner can reply to it. The site also records anonymous usage events (a page visit, a check started) with no name, address, or text attached, to know which pages are used."

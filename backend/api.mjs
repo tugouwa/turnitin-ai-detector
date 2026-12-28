@@ -111,12 +111,11 @@ async function planForUser(env, sub) {
 // The pricing contract's tiers, in the order the pricing page shows them.
 // Waffo price ids are added to each tier when the store is set up (SALES_ENABLED).
 const TIERS = [
-  { id: "free", name: "Free", billing_period: "none", price_usd: 0, checkout: "disabled" },
-  { id: "pro", name: "Pro", billing_period: "month", price_usd: 9.99, checkout: "enabled", intro_offer: { price_usd: 1, label: "$1 for your first month" } },
-  { id: "pro-annual", name: "Pro (yearly)", billing_period: "year", price_usd: 89.99, checkout: "enabled" },
-  { id: "scholar", name: "Scholar", billing_period: "month", price_usd: 19.99, checkout: "enabled" },
-  { id: "scholar-annual", name: "Scholar (yearly)", billing_period: "year", price_usd: 189.99, checkout: "enabled" },
-  { id: "deadline-pass", name: "Deadline Pass", billing_period: "none", price_usd: 6.99, checkout: "enabled" },
+  { id: "free", name: "Free", billing_period: "none", price_usd: 0, checkout: "disabled", chars_per_scan: 10000, history_months: 0 },
+  { id: "plus", name: "Plus", billing_period: "month", price_usd: 7.99, checkout: "enabled", intro_offer: { price_usd: 1.99, label: "$1.99 for your first month" }, chars_per_scan: 30000, history_months: 12 },
+  { id: "plus-annual", name: "Plus (yearly)", billing_period: "year", price_usd: 59.99, checkout: "enabled", chars_per_scan: 30000, history_months: 12 },
+  { id: "pro", name: "Pro", billing_period: "month", price_usd: 14.99, checkout: "enabled", chars_per_scan: 100000, history_months: 24 },
+  { id: "pro-annual", name: "Pro (yearly)", billing_period: "year", price_usd: 99.99, checkout: "enabled", chars_per_scan: 100000, history_months: 24 },
 ];
 
 function authReady(env) {
@@ -241,8 +240,8 @@ export async function handleApi(request, env, ctx) {
     return json({
       paid: false,
       plan: "free",
-      daily_scans: 5,
-      max_chars_per_scan: 3000,
+      daily_scans: null,
+      max_chars_per_scan: 10000,
       monthly_scans: null,
       history: false,
       sales_enabled: salesReady(env),
@@ -252,6 +251,8 @@ export async function handleApi(request, env, ctx) {
         billing_period: tier.billing_period,
         price_usd: tier.price_usd,
         checkout: salesReady(env) ? tier.checkout : "disabled",
+        chars_per_scan: tier.chars_per_scan,
+        history_months: tier.history_months,
       })),
     });
   }

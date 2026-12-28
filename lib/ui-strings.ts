@@ -19,85 +19,102 @@ const primary = {
   skipToContent: "Skip to content",
   menu: "Menu",
   closeMenu: "Close menu",
-
-  // --- ai-text-check tool
-  toolLabel: "AI text check",
-  pasteLabel: "Paste your draft",
-  pastePlaceholder: "Paste your essay or assignment text here…",
-  charCount: "{count} characters pasted — the free check covers up to 3,000 per scan",
-  primaryNotReady: "Paste your draft first",
-  primaryReady: "Check my text now",
-  primaryWorking: "Checking…",
-  clear: "Clear",
-  clearAria: "Clear the pasted draft",
   brandName: "AI Detector",
   navContact: "Contact",
   navRunCheck: "Run a check",
+
+  // --- ai-text-check tool
+  toolLabel: "AI likelihood checker",
+  pasteLabel: "Paste your draft text",
+  pastePlaceholder:
+    "Paste your essay, coursework or research writing here. Nothing is uploaded — the check runs in your browser.",
+  charCount: "{count} characters",
+  charCountOver: "{count} characters — over the 10,000-character free scan",
+  loadSample: "Load sample",
+  loadSampleAria: "Load the sample draft into the box",
+  undoSample: "Undo — restore my draft",
+  primaryNotReady: "Paste your draft first",
+  primaryReady: "Analyze text",
+  primaryWorking: "Checking your draft…",
+  primaryAgain: "Check again",
+  stageOne: "Scanning paragraph rhythm…",
+  stageTwo: "Reading sentence variety…",
+  progressAria: "Check progress",
+  resultLabel: "AI-likelihood report",
+  scoreAria: "AI-likelihood {percent} percent — {band}",
+  scoreGuide:
+    "Mostly human-written under 35% · Mixed signals 35–60% · High AI-like patterns over 60%",
+  bandLow: "Mostly human-written",
+  bandMid: "Mixed signals",
+  bandHigh: "High AI-like patterns",
   scoreWordLow: "reads as human-written",
   scoreWordMid: "reads as mixed",
   scoreWordHigh: "reads as AI-written",
-  figureAlt: "Abstract drawing of text lines with a berry highlighter swash over one line",
-  figureCaption: "One draft, one flagged line: what the checker marks and why.",
-  faqHeading: "Common questions",
+  flagsHeading: "Flagged paragraphs",
+  flagHeading: "Paragraph {index} — {label}",
+  kindBoilerplate: "stock AI phrases",
+  kindUniform: "uniform sentence rhythm",
+  kindPolished: "AI-polished style",
+  kindHuman: "reads as your own",
+  kindShort: "too short to read",
+  humanStripTitle: "Paragraphs {list} — reads as your own",
+  humanAllTitle: "All {total} paragraphs — read as your own",
+  humanStripBody:
+    "Varied sentence rhythm and specific wording; nothing here looks machine-uniform.",
+  moreFlags: "…and {more} more in the summary below.",
+  guideNote:
+    "Every score is an estimate, not a verdict — read the reasons, rework what they point at, then check again.",
+  methodLink: "How this score is worked out",
   summaryTitle: "AI Detector — text check",
-  summaryOverall: "Overall: {percent}% AI-likelihood ({band} band — {word})",
+  summaryOverall: "Overall: {percent}% AI-likelihood ({band} — {word})",
   summaryFlags: "Paragraphs flagged: {flagged} of {total}",
   summaryFlagLine: "Paragraph {index} — {percent}% — {reason}",
   summarySignals: "Signals: {signals}",
-  summaryPrivacy: "Scanned in your browser — the text never left this device. Scores are estimates, not verdicts.",
-  privacyLine: "Runs in your browser — your text never leaves your device.",
-  limitsLine: "5 free checks a day, up to 3,000 characters each.",
-  paidPlansLead: "Longer scans on ",
-  paidPlansLink: "paid plans",
-  workingLine: "Scanning your draft — checking paragraph by paragraph…",
-  progressAria: "Check progress",
-  resultLabel: "AI-likelihood result",
-  scoreAria: "AI-likelihood {percent} percent — {band} band",
-  bandScaleLabel: "Score bands from low through mid-range to high",
-  bandLow: "Low",
-  bandMid: "Mid-range",
-  bandHigh: "High",
-  verdictHigh: "High band — {flagged} of {total} paragraphs flagged below.",
-  verdictMid: "Mid band — {flagged} of {total} paragraphs flagged below.",
-  verdictLow: "Low band — {flagged} of {total} paragraphs crossed the flag line.",
-  flagsHeading: "Paragraph flags",
-  flagChip: "Paragraph {index} — {percent}%",
-  flagChipAria: "Paragraph {index}: {percent} percent AI-likelihood",
-  reasonBoilerplate: "Reads like AI boilerplate: stock phrasing ({samples}) with even, uniform sentence rhythm.",
-  reasonUniform: "Uniform, polished sentence rhythm with few concrete details — typical of unedited AI drafts.",
-  reasonPolished: "Polished, even prose with mild stock phrasing — worth a second look.",
-  reasonHuman: "Varied sentence rhythm and concrete detail — reads like human writing.",
+  summaryPrivacy:
+    "Scanned in your browser — the text never left this device. Scores are estimates, not verdicts.",
+  reasonBoilerplate:
+    "Reads like AI boilerplate: stock phrasing ({samples}) with even, uniform sentence rhythm.",
+  reasonUniform:
+    "Sentences repeat the same length and shape — vary them in your own voice.",
+  reasonPolished:
+    "Polished, even prose with mild stock phrasing — worth a second look.",
+  reasonHuman:
+    "Varied sentence rhythm and concrete detail — reads like human writing.",
   reasonShort: "Short sample — not enough signal for a confident read.",
   signalsHeading: "What moved the score",
-  statsLine: "{paragraphs} paragraphs · {sentences} sentences · {words} words",
-  estimateNote: "An estimate to read your draft by — not a verdict, and not a Turnitin score.",
-  copySummary: "Copy summary of flags",
+  copySummary: "Copy summary",
   copied: "Summary copied",
   copyFail: "Copy failed — select the summary text instead",
-  tooShort: "That text is too short to check — paste at least a paragraph, then run it again.",
-  overLimit: "This draft is {chars} characters — the free check covers up to 3,000 characters per scan. Split it and check the first 3,000, or see the plans for longer scans.",
-  dailyLimit: "You've used your {count} free checks for today — they reset tomorrow. Paid plans raise the daily cap.",
-  seePlans: "See the plans",
-  errorGeneric: "Something went wrong while checking — try again.",
+  tooShort:
+    "That text is too short to check — paste at least a paragraph, then run it again.",
+  emptyPaste: "Paste your draft first",
+  overLimitResult:
+    "Checked the first 10,000 of {chars} characters. Trim the draft and check again to scan the rest.",
+  errorGeneric:
+    "Something went wrong while checking — try again. Your text is still here.",
+  fineprint: "Free check covers up to 10,000 characters per scan",
+  paidPlansLink: "what paid plans add",
+  faqHeading: "Common questions",
 
-  // --- contact form (contact-form capability)
-  contactFormLabel: "Send a message to the owner",
+  // --- contact form (contact-message capability)
+  contactFormLabel: "Send a message to the site owner",
+  contactName: "Your name",
   contactEmail: "Your email",
-  contactTopic: "What is it about",
   contactMessage: "Your message",
-  contactMessagePlaceholder: "Tell us what happened, with the text or the receipt if it helps…",
+  contactMessagePlaceholder: "What happened, and which page were you on?",
   contactSend: "Send the message",
   contactSending: "Sending…",
-  contactSent: "Your message is sent. We usually reply within a few days.",
+  contactSent: "Message sent — a reply goes to {email}.",
+  contactErrorName: "Add your name so the owner knows who to reply to.",
   contactErrorEmail: "Add the email you want the reply at.",
-  contactErrorTopic: "Pick what the message is about.",
   contactErrorMessage: "Write the message itself.",
-  contactErrorSend: "The message did not go through — try again in a moment.",
+  contactErrorSend:
+    "The message did not go through — try again in a moment. Your words are still in the form.",
   contactStatusSending: "Sending your message…",
-  topicWrongResult: "A result that looks wrong",
-  topicBilling: "Billing and refunds",
-  topicPrivacy: "Privacy and deletion",
-  topicFeatures: "Missing features",
+  contactStorageError:
+    "The message could not be stored just now. It is still in the form — try again in a minute.",
+  contactPrivacyNote:
+    "Only this form reaches the server: it stores your name, email and message so the owner can reply, and nothing else.",
 
   // --- pricing chrome words (copy numbers come from content/pricing.json)
   billingMonthly: "Monthly",
@@ -119,8 +136,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {
