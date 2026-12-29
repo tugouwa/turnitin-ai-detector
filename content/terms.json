@@ -14,17 +14,17 @@
     {
       "id": "what-the-service-is",
       "title": "What the service is",
-      "body": "AI Detector estimates how likely pasted text was written by AI. The result is a statistical estimate, not a verdict, a grade, or proof of misconduct. It is offered for your own review of your drafts and carries no guarantee about how any other system, including any institution's, will classify the same text."
+      "body": "AI Detector estimates how likely pasted text was written by AI. Running it costs nothing and asks for no account: paste a draft, press the button, and the browser returns an overall score, a flag on each paragraph with a one-line reason, and the sentences that drove each flag highlighted. The result is a statistical estimate, not a verdict, a grade, or proof of misconduct, and it carries no guarantee about how any other system, including any institution's, will classify the same text."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the tool on text you have the right to analyze. Do not use it to harass anyone, to make accusations about another person's work, or to build an automated service that drives traffic through this site. Academic decisions belong to your institution, not to this tool."
+      "body": "Use the tool on text you have the right to analyze — your own drafts, or writing you are authorized to review. Do not use it to harass anyone, to make accusations about another person's work, or to build an automated service that drives traffic through this site. Academic decisions belong to your institution, not to this tool."
     },
     {
       "id": "intellectual-property",
       "title": "Ownership and your text",
-      "body": "You keep all rights to anything you paste. The site claims no license over your drafts. The site's own name, design, and written pages belong to its owner. Names such as Turnitin appear only to describe the context students search for, which is accurate nominative use, not a claim of affiliation."
+      "body": "You keep all rights to anything you paste. The draft stays on your device and the site receives no copy, so there is nothing to license or claim. The site's own name, design, and written pages belong to its owner. Names such as Turnitin appear only to describe the context students search for, which is accurate nominative use, not a claim of affiliation."
     },
     {
       "id": "liability",

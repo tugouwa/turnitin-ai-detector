@@ -14,17 +14,17 @@
     {
       "id": "what-happens-to-your-text",
       "title": "What happens to your text",
-      "body": "When you paste a draft and run a check, the analysis runs on your own device. Nothing about the draft — the words, the paragraph structure, or the result — is transmitted or saved. Closing the tab erases it completely."
+      "body": "The check is a page script. Paste a draft, press the button, and the analysis runs in your own browser: the score, the paragraph flags and the highlighted sentences render in the result panel without the draft leaving your device. Nothing about the text — the words, the structure, the result — is uploaded, stored, or shown to anyone. Closing the tab erases it completely, because the draft never became a file anywhere."
     },
     {
       "id": "what-the-site-stores",
       "title": "What the site does store",
-      "body": "Two kinds of records exist, and neither contains your writing. The contact form saves the message you send so the owner can reply to it. The site also records anonymous usage events (a page visit, a check started) with no name, address, or text attached, to know which pages are used."
+      "body": "Two kinds of records exist, and neither contains your writing. The contact form saves the message and the reply address you give, so the owner can answer you. The site also keeps anonymous usage counts (a page visit, a check started or finished) on its own server, with no name, address, or text attached, to see which pages are used. Browsers set to Do Not Track, or sending the Global Privacy Control signal, are not counted at all."
     },
     {
       "id": "removal-requests",
       "title": "Asking for removal",
-      "body": "If you want a contact-form message deleted, send a note through the contact page saying which message to remove, and it will be removed. Because checks leave no server record, there is nothing else to delete."
+      "body": "If you want a contact-form message deleted, send a note through the contact page saying which message to remove, and it will be removed. Usage counts contain nothing that points back to a person, so there is nothing to remove there: a check leaves no server record of your draft at all."
     },
     {
       "id": "your-files",
@@ -35,11 +35,11 @@
   "faq": [
     {
       "question": "Do I need to give my email or name to run a check?",
-      "answer": "No. The detector runs without any sign-up. You paste text, get the result, and nothing is asked of you. An email is only involved if you choose to write through the contact form."
+      "answer": "No. The detector runs without any sign-up: you paste text, press the button, and the result appears. No email, name, or account is asked for. An email is only involved if you choose to write through the contact form."
     },
     {
       "question": "Is my draft compared against a database of student papers?",
-      "answer": "No. The check looks only at the statistical patterns of the text you pasted, on your own device. Nothing is uploaded, so nothing can be compared or retained by anyone."
+      "answer": "No. The check reads only the statistical patterns of the text you pasted, on your own device. Nothing is uploaded, so there is nothing on any server that could be compared, retained, or read."
     }
   ],
   "schema": {

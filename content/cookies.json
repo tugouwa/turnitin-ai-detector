@@ -14,22 +14,22 @@
     {
       "id": "what-is-stored-locally",
       "title": "What is stored on your device",
-      "body": "Two kinds of local storage exist. The free detector saves nothing at all: your pasted text and its result live only in the page's memory. If you take out a paid plan, a session record keeps you signed in between visits. Anonymous usage events are stored server-side with no identifier that points back to you."
+      "body": "Nothing, today. The free detector saves nothing at all: your pasted text and its result live only in the page's memory and are gone when the tab closes. No cookie, storage entry, or session record is written for a check. The records the site keeps — anonymous usage counts and contact messages — live on its server, not in your browser. If paid plans return, a session record will be added so the site remembers you are signed in; that will be the first thing written on your device, and it lasts only as long as you keep the plan."
     },
     {
       "id": "clearing-storage",
       "title": "Clearing what is stored",
-      "body": "You can clear site data any time in your browser settings under the site's entry. Nothing on this site depends on that storage except staying signed in, so clearing it costs you only a fresh sign-in on your next paid visit."
+      "body": "You can clear site data any time in your browser settings, under the site's entry. Nothing on this site depends on that storage, so clearing it costs you nothing today — and only a fresh sign-in once a paid plan returns."
     }
   ],
   "faq": [
     {
       "question": "Do you show ads or use Google Analytics-style trackers?",
-      "answer": "No. The site runs no third-party trackers and loads no ad scripts. The only records are the anonymous usage events and contact messages described on the privacy page."
+      "answer": "No. The site loads no ad scripts and no third-party analytics. The only measurement is first-party usage counting that sends anonymous events with no identifier, as the privacy page describes, and the contact form's messages are stored server-side for replies."
     },
     {
       "question": "Do I have to accept cookies to run a free check?",
-      "answer": "No. A free check needs no cookie and no consent, because the check runs in your browser and stores nothing."
+      "answer": "No. A free check needs no cookie and no consent, because the check runs in your browser and stores nothing. If paid plans return and add a sign-in session, its cookie will be described on this page."
     }
   ],
   "schema": {

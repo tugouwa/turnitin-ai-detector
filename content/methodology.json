@@ -19,7 +19,7 @@
     {
       "id": "what-the-score-measures",
       "title": "What the ai score measures",
-      "body": "An ai score is a probability, not a fact. The detector asks a statistical question: how closely does this text match the patterns of machine-written prose? Every detector, including Turnitin's, answers with a percentage the reader interprets. None of them inspects a draft's history or knows who typed it."
+      "body": "An ai score is a probability, not a fact. The detector asks a statistical question: how closely does this text match the patterns of machine-written prose? Every detector, including Turnitin's, answers with a percentage the reader interprets — this tool returns one on a 0–100 scale, beside the paragraph flags that explain it. None of them inspects a draft's history or knows who typed it."
     },
     {
       "id": "perplexity-and-burstiness",
@@ -29,7 +29,7 @@
     {
       "id": "how-this-tool-decides",
       "title": "How this tool reaches its flags",
-      "body": "This detector runs the analysis in your browser and returns three things: an overall ai score, a flag per paragraph with a one-line reason, and a plain-language guide to reading the numbers. The paragraph-level flags exist because a draft is rarely uniform — an introduction written by a model sits next to paragraphs you rewrote yourself, and one overall number would hide that."
+      "body": "This detector runs the analysis in your browser and returns three things: an overall ai score on a 0–100 scale, a flag per paragraph with a one-line reason, and a plain-language guide to reading the numbers. The flags read the patterns the field watches for — sentence-length rhythm, stock AI phrases, sentences repeated verbatim, and connector-led, heavily polished prose — each weighed against the human signals, contractions and first-person voice among them. The paragraph-level flags exist because a draft is rarely uniform: an introduction written by a model sits next to paragraphs you rewrote yourself, and one overall number would hide that."
     },
     {
       "id": "false-positives",
@@ -63,7 +63,7 @@
     },
     {
       "question": "Can the score tell me which sentences were AI-written?",
-      "answer": "The tool flags paragraphs, not sentences, and gives a reason per flag. Sentence-level attribution is beyond what any published method supports reliably, and a tool claiming it would be guessing."
+      "answer": "Not with proof. The tool flags paragraphs with a reason and paints the sentences that drove each flag with the highlight bar, so you can see exactly where a pattern sits. But a highlighted sentence marks the location of a statistical pattern, not evidence about its author — sentence-level attribution is beyond what any published method supports reliably."
     },
     {
       "question": "Does my text get compared to a database of student submissions?",
