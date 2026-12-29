@@ -337,7 +337,7 @@ export default function AiTextCheckTool({ language, strings: t }: { language: st
                 className="ss-primary primary"
                 data-jtbd-action="run"
                 data-tool-action="run"
-                aria-disabled={!ready}
+                aria-disabled={working || undefined}
                 aria-busy={working || undefined}
                 onClick={run}
               >
