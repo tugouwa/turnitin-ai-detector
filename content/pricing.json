@@ -1,7 +1,8 @@
 {
-  "title": "AI Detector Pricing – Free Checks, Paid Depth, History and Export",
+  "title": "Turnitin AI Detector Price – Free Checks, Paid Depth, History and Export",
   "description": "Free checks with no monthly word budget, Plus for 30,000-character drafts with history and exports, Pro for 100,000 characters and projects. First month $1.99.",
   "h1": "Pricing – free checks, paid depth, history and export",
+  "lastUpdated": "2026-12-22",
   "heroText": "The check you run on the home page is the full check and stays free: no sign-up, no word budget, nothing uploaded. The plans below are for the work around it, for writers who check every draft all term and want their scans kept, exported and handled at full length.",
   "ctas": [
     {
@@ -18,15 +19,15 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. The full check: overall score, paragraph analysis, sentence highlighting and reasons. Up to 10,000 characters per scan, no account needed."
+          "body": "The full check: overall score, paragraph analysis, sentence highlighting and reasons. Up to 10,000 characters per scan, no account needed."
         },
         {
           "title": "Plus",
-          "body": "$1.99 for your first month, then $7.99/mo, for students checking every assignment. Scan history kept 12 months, drafts to 30,000 characters, exports with no stated cap. Or $59.99 a year, billed yearly."
+          "body": "For students checking every assignment. Scan history kept 12 months, drafts to 30,000 characters, exports with no stated cap."
         },
         {
           "title": "Pro",
-          "body": "$14.99/mo for thesis and long-form work. History kept 24 months, drafts to 100,000 characters, projects with no stated cap. Or $99.99 a year, billed yearly."
+          "body": "For thesis and long-form work. History kept 24 months, drafts to 100,000 characters, projects with no stated cap."
         }
       ]
     },

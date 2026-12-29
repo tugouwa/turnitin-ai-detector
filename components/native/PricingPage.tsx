@@ -1,13 +1,16 @@
-// /pricing/ — the conventional, scannable pricing page: the three plans side
-// by side under a monthly/annual switch, each card led by the price the buyer
-// pays today (the $1.99 first month on Plus, the monthly average on the
-// yearly cards), one comparison table and the billing questions. Approved
+/* /pricing/ — the conventional, scannable pricing page: the three plans under
+// a monthly/annual switch, each plan named and priced exactly as the pricing
+// contract sells it (Free $0; Plus $7.99/month, first month $1.99; Plus
+// $59.99/year; Pro $14.99/month; Pro $99.99/year — each yearly price beside
+// its monthly plan), one comparison table and the billing questions. Approved
 // copy lives in content/pricing.json. The site launches free-first: the
 // check on the home page is the product today, so the paid plans are listed
 // with their contract figures but carry no buy control until payments are
 // connected — "Coming soon" in place of a checkout link.
+*/
 import { Closing, Faq, PlanCard, Plans, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { formatDateLabel } from "@/lib/date-format";
 import type { PageContent, PageSection, PageTable, Route, SiteConfig } from "@/lib/content";
 
 type Props = { route: Route; content: PageContent; config: SiteConfig };
@@ -79,6 +82,12 @@ export default function PricingPage({ route, content, config }: Props) {
             <div className="ss-page-head">
               <h1>{content.h1}</h1>
               <p className="ss-page-lede">{inline(content.heroText)}</p>
+              {content.lastUpdated ? (
+                <p className="ss-updated">
+                  Last updated{" "}
+                  <time dateTime={content.lastUpdated}>{formatDateLabel(content.lastUpdated)}</time>
+                </p>
+              ) : null}
             </div>
           </div>
         </div>
@@ -95,31 +104,20 @@ export default function PricingPage({ route, content, config }: Props) {
                 name={<>Plus<span className="ss-plan-rec">Recommended</span></>}
                 billing="month"
                 featured
-                price={<>$1.99<del className="p-strike">$7.99</del></>}
-                period="first month"
-                terms="then $7.99/mo. New customers only."
+                price="$7.99"
+                period="per month"
+                terms="First month $1.99, new customers only."
                 features={plusFeatures}
-                action={
-                  <>
-                    <ComingSoon />
-                    <span className="ss-plan-terms p-plan-save">Saves $6.00 on the first month.</span>
-                  </>
-                }
+                action={<ComingSoon />}
               />
               <PlanCard
                 name="Plus"
                 billing="year"
                 featured
-                price={<>$5.00<span className="p-save">Save 37%</span></>}
-                period="per month"
-                terms="$59.99 a year, billed yearly."
-                features={plusFeatures}
-                action={
-                  <>
-                    <ComingSoon />
-                    <span className="ss-plan-terms p-plan-save">Save $35.89 compared to monthly.</span>
-                  </>
-                }
+                price="$59.99"
+                period="per year"
+                terms="Billed yearly."
+                action={<ComingSoon />}
               />
               <PlanCard
                 name="Pro"
@@ -127,26 +125,15 @@ export default function PricingPage({ route, content, config }: Props) {
                 price="$14.99"
                 period="per month"
                 features={proFeatures}
-                action={
-                  <>
-                    <ComingSoon />
-                    <span className="ss-plan-terms p-plan-save">No difference compared to monthly.</span>
-                  </>
-                }
+                action={<ComingSoon />}
               />
               <PlanCard
                 name="Pro"
                 billing="year"
-                price={<>$8.33<span className="p-save">Save 44%</span></>}
-                period="per month"
-                terms="$99.99 a year, billed yearly."
-                features={proFeatures}
-                action={
-                  <>
-                    <ComingSoon />
-                    <span className="ss-plan-terms p-plan-save">Save $79.89 compared to monthly.</span>
-                  </>
-                }
+                price="$99.99"
+                period="per year"
+                terms="Billed yearly."
+                action={<ComingSoon />}
               />
             </Plans>
           </Section>

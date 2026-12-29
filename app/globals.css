@@ -293,6 +293,10 @@ a.ss-secondary {
   cursor: pointer;
 }
 
+/* One action row, one height: the hero tool raises its primary to 3.5rem
+   (frame.css), so the row's other buttons match it. */
+.ss-hero-tool .ss-actions .ss-secondary { min-block-size: 3.5rem; }
+
 /* The billing switch stays usable while the cards scroll on a phone. */
 @media (max-width: 720px) {
   .ss-plans-wrap > .ss-plan-periods {
