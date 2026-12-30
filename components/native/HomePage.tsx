@@ -4,7 +4,7 @@
 // reorder them from the Studio without a code change. The comp draws no
 // figure, no demo and no banner: the tool's own result is the proof.
 
-import { Cards, Faq, HeroTool, Points, Section } from "@/components/Layout";
+import { Cards, Closing, Faq, HeroTool, Points, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import AiTextCheckTool from "./AiTextCheckTool";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
@@ -60,6 +60,7 @@ export default function HomePage({
 }) {
   const t = uiStringsFor(config.language);
   const sections = content.sections ?? [];
+  const closing = sections.find((section) => section.id === "closing");
   const faq = content.faq ?? [];
   const updated = content.lastUpdated ? formatDateLabel(content.lastUpdated) : "";
   return (
@@ -90,11 +91,25 @@ export default function HomePage({
             </p>
           </div>
         ) : null}
-        {sections.map((section) => sectionNode(section, t))}
+        {sections
+          .filter((section) => section.id !== "closing")
+          .map((section) => sectionNode(section, t))}
         {faq.length ? (
           <Section id="faq" title={t.faqHeading}>
             <Faq items={faq.map((item) => ({ ...item, key: item.question }))} />
           </Section>
+        ) : null}
+        {closing ? (
+          <Closing
+            id={closing.id}
+            title={closing.title}
+            line={closing.body}
+            action={
+              <a className="ss-primary" href="#check">
+                Paste your draft first
+              </a>
+            }
+          />
         ) : null}
       </main>
       <SiteFooter config={config} />
