@@ -30,6 +30,24 @@
 h2 {
   max-width: 42ch;
 }
+
+/* Leads balance their lines, so a three-line lead never ends on a short
+   orphan row under a wide one (post-launch wrap finding). */
+.ss-lead {
+  text-wrap: balance;
+}
+
+/* The kit styles a bare h1 only inside its own header blocks; the pricing
+   page's .ss-page-head h1 falls through to body size, so give it the
+   display step, the heading weight and balanced lines here. --step-4 is the
+   kit's largest heading step (--text-display is never materialized in the
+   built CSS, so the var alone computes to invalid and inherits). */
+.ss-page-head h1 {
+  font-size: var(--step-4);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+}
 .ss-lead {
   max-width: var(--ss-lead, 62ch);
 }

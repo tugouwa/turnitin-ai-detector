@@ -61,6 +61,11 @@
       "body": "This site is an independent project run by its owner, built for students who submit through Turnitin and want to see their own draft the way a detector might, before the grade depends on it."
     },
     {
+      "id": "closing",
+      "title": "Start with your draft",
+      "body": "The full check is free and runs in your browser; paste your draft and see the score and flags while you can still rewrite."
+    },
+    {
       "id": "faq-block",
       "title": "Questions before you paste",
       "body": "The short answers, with the details in the sections above.",
