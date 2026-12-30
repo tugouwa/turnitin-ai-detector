@@ -36,18 +36,16 @@ export function LegalPage({ route, content, config }: Props) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <div className="ss-page-head">
-          <div className="ss-page-shell">
-            <h1>{content.h1}</h1>
-            {content.heroText ? (
-              <p className="ss-page-lede">{renderInline(content.heroText, "hero")}</p>
-            ) : null}
-            {cta ? (
-              <p className="ss-legal-cta">
-                <a className="ss-primary" href={cta.href}>{cta.label}</a>
-              </p>
-            ) : null}
-          </div>
+        <div className="page-head">
+          <h1>{content.h1}</h1>
+          {content.heroText ? (
+            <p className="ss-lede">{renderInline(content.heroText, "hero")}</p>
+          ) : null}
+          {cta ? (
+            <p className="ss-legal-cta">
+              <a className="ss-primary" href={cta.href}>{cta.label}</a>
+            </p>
+          ) : null}
         </div>
         {(content.sections ?? []).map((section) => sectionNode(section))}
         {content.faq?.length ? (
