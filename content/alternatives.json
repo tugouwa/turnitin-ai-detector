@@ -1,0 +1,82 @@
+{
+  "title": "Turnitin AI Detector Alternatives for Checking Your Draft",
+  "description": "Compare Turnitin AI detector alternatives for a pre-submission check: what GPTZero, ZeroGPT and our free browser check report, and the limits of each.",
+  "h1": "Turnitin AI Detector Alternatives: What You Can Use to Check Your Draft",
+  "heroText": "Turnitin's AI detection runs on the institution side of submission, so there is no student-facing way to check a draft through it. That is why you are here. The honest alternative is a self-check estimate: below, the two free detectors with verified behavior — GPTZero and ZeroGPT — sit next to this site's free browser check, and the page says plainly what each number can and cannot tell you before you submit.",
+  "ctas": [
+    {
+      "label": "Run the free check",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the check works",
+      "href": "/methodology/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-you-cant-self-check",
+      "title": "Why you cannot check a draft with Turnitin itself",
+      "body": "Turnitin's AI detection is a feature of the submission workflow your institution runs. The file is scanned when work is handed in, and the AI indicator appears in the instructor's report — there is no student side, no self-service score, and no draft preview. Searching for an alternative is the reasonable response, but be clear about what an alternative delivers: it estimates what a detector might flag, using the statistical signals the whole field watches for (how those signals work is on our [methodology page](/methodology/)). It is not a preview of your actual Turnitin result, because Turnitin has not published its classifier and no outside tool replicates it."
+    },
+    {
+      "id": "the-two-verified-alternatives",
+      "title": "The two alternatives worth comparing",
+      "body": "Most \"Turnitin alternative\" lists name a dozen detectors. Only two could be verified for what they actually report and what their free tiers allow: GPTZero and ZeroGPT. Where each wins, honestly: GPTZero wins on granularity, pinpointing individual sentences rather than whole paragraphs. ZeroGPT wins on free allowance, with a higher character wall before the free tier cuts off. This site's check wins on where the text goes and on explaining itself — nothing is uploaded, and every flag carries a reason you can read. The rows below carry the numbers."
+    },
+    {
+      "id": "side-by-side",
+      "title": "The comparison at a glance",
+      "body": "Three facts decide the choice: what the tool reports, where your text is processed, and what the free tier allows.",
+      "items": [
+        {
+          "title": "GPTZero",
+          "body": "Reports an overall AI-likelihood score plus sentence-level highlighting of the prose that drove it. Your text is submitted to GPTZero's service and processed there. The free tier stops at a wall of 10,000 characters."
+        },
+        {
+          "title": "ZeroGPT",
+          "body": "Reports an overall score with sentence- and paragraph-level flags. Your text is submitted to ZeroGPT's service and processed there. The free tier stops at a wall of 15,000 characters."
+        },
+        {
+          "title": "This site's free check",
+          "body": "Reports an overall score on a 0–100 scale, a flag per paragraph with a one-line reason, and a score guide for reading the numbers. It runs entirely in your browser — nothing is uploaded — with no sign-up and no character wall on the free tier."
+        }
+      ]
+    },
+    {
+      "id": "institutional-vs-free",
+      "title": "Free detectors vs. an institutional tool like Turnitin",
+      "body": "The two kinds of tool answer the same question in different rooms. Institutional detection sits inside the grading workflow: the scan happens at submission, the indicator reports to the instructor, and real consequences can follow. Free web detectors are self-check estimates: you paste a draft, a number comes back, and nobody but you sees it. Neither number is a verdict. Turnitin's indicator feeds a human decision, and a free score is only yours to interpret. One more thing worth knowing: scores do not transfer between tools. Each detector is a different classifier with its own thresholds, so a 40 on one site and a 40 on another are not the same claim."
+    },
+    {
+      "id": "when-a-check-is-useful",
+      "title": "When a free check earns its place",
+      "body": "A pre-submission check has three good moments: while drafting, to catch machine-flavored prose early; the night before submission, when the draft is complete; and afterward, to decide which specific paragraphs to rework in your own voice. That last one is the point of paragraph flags with reasons — they tell you where to look, so you do not rewrite work that was already yours. None of these tools is a way to evade detection, and this site does not offer a humanizer or a bypass; rewriting a flagged paragraph in your own words is ordinary revision, not laundering."
+    },
+    {
+      "id": "reading-any-score",
+      "title": "How to read any detector's score responsibly",
+      "body": "Every tool on this page — ours included — makes two kinds of mistakes. False positives: formulaic academic writing, heavy paraphrasing, and the patterns common in non-native English can all flag genuinely human text, because they mimic the statistical signature detectors look for. False negatives: text that was edited or mixes AI-written and hand-written passages can score low, because revision blurs the machine's rhythm. So treat any score as a smoke check. Read the flagged sentences yourself before you act, ask whether the style or the wording triggered the flag, and let your own knowledge of what you wrote be the tiebreaker."
+    },
+    {
+      "id": "check-your-draft-here",
+      "title": "Check your draft now, in your browser",
+      "body": "The practical entry point is the checker on the [home page](/). The flow takes under a minute: paste the draft, run the check, and get an overall score, a flag on each paragraph that carries a risk, with a one-line reason for each, plus the score guide that explains how to read the numbers. A worked example: you paste a full essay in which the introduction and conclusion were drafted with an AI assistant and the body paragraphs you rewrote yourself last week. The overall score comes back elevated, the flags sit on the introduction and conclusion — reasons cite uniform sentence rhythm and stock connectors — and the rewritten body paragraphs come back clear. You rework the two flagged paragraphs in your own voice, re-run the check, and the flags drop. No sign-up, and the text never leaves your browser."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will one of these scores tell me what Turnitin will say?",
+      "answer": "No. Each detector is a separate classifier with its own thresholds, and Turnitin has not published its internals, so no free tool replicates its result. A low score is a reason to feel calm, not a guarantee; a high score is a reason to revise specific paragraphs, not a prediction of a specific outcome."
+    },
+    {
+      "question": "Two tools disagreed on my draft — which do I trust?",
+      "answer": "Neither, blindly. Read the reasons each tool gives: where the flags agree, those paragraphs deserve a close look. Where they disagree, read the flagged text yourself and judge whether the style is genuinely yours. A disagreement between detectors is the clearest sign that both numbers are estimates."
+    },
+    {
+      "question": "How high is a score too high?",
+      "answer": "There is no universal threshold — every tool slices its scale differently. The check on this site returns a score guide alongside the results that explains how to read the numbers, and the paragraph reasons matter more than the headline figure: a high score concentrated in one paragraph points at that passage, while a moderate score on heavily edited text often reflects your own revisions rather than machine writing."
+    }
+  ]
+}

@@ -123,16 +123,14 @@ export default function MethodologyPage({ route, content, config }: Props) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <div className="ss-page-head">
-          <div className="ss-page-shell">
-            <h1>{content.h1}</h1>
-            {content.heroText ? <p className="ss-page-lede">{inline(content.heroText, "hero")}</p> : null}
-            {content.lastUpdated ? (
-              <p className="ss-updated">
-                Last updated <time dateTime={content.lastUpdated}>{formatDateLabel(content.lastUpdated)}</time>
-              </p>
-            ) : null}
-          </div>
+        <div className="page-head">
+          <h1>{content.h1}</h1>
+          {content.heroText ? <p className="ss-lede">{inline(content.heroText, "hero")}</p> : null}
+          {content.lastUpdated ? (
+            <p className="ss-updated">
+              Last updated <time dateTime={content.lastUpdated}>{formatDateLabel(content.lastUpdated)}</time>
+            </p>
+          ) : null}
         </div>
         {(content.sections ?? []).map((section) => sectionNode(section))}
         {faq.length ? (
@@ -140,6 +138,13 @@ export default function MethodologyPage({ route, content, config }: Props) {
             <Faq items={faq} />
           </Section>
         ) : null}
+        <Section id="related" title="Related on this site">
+          <p>
+            Deciding what to run before you submit? Compare the{" "}
+            <a href={resolveHref("/alternatives/", config.routes)}>Turnitin AI detector alternatives</a> we
+            verified, side by side with this checker.
+          </p>
+        </Section>
         {cta ? (
           <Closing
             id="end"
