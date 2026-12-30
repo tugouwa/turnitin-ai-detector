@@ -240,6 +240,17 @@
       "copyContractRef": "copy:ccd7f63e2a6ec37f38a239720d8089a1d94274cfbd486fb8d6fbd331428f95b2",
       "verdict": "not_applicable",
       "lastModified": "2026-12-28"
+    },
+    {
+      "path": "/alternatives/",
+      "contentKey": "alternatives",
+      "role": "compare",
+      "title": "Turnitin AI Detector Alternatives for Checking Your Draft",
+      "description": "Compare Turnitin AI detector alternatives for a pre-submission check: what GPTZero, ZeroGPT and our free browser check report, and the limits of each.",
+      "index": true,
+      "navLabel": "Alternatives",
+      "lastModified": "2026-12-30",
+      "canonical": "/alternatives/"
     }
   ],
   "nav": [
@@ -254,6 +265,10 @@
     {
       "label": "Method",
       "href": "/methodology/"
+    },
+    {
+      "label": "Alternatives",
+      "href": "/alternatives/"
     }
   ],
   "navGroups": [],
@@ -1002,6 +1017,10 @@
         {
           "label": "Method",
           "href": "/methodology/"
+        },
+        {
+          "label": "Alternatives",
+          "href": "/alternatives/"
         }
       ]
     },
