@@ -131,6 +131,16 @@ export default function AlternativesPage({ route, content, config }: Props) {
             <Faq items={faq} />
           </Section>
         ) : null}
+        <Section id="related" title="Related on this site">
+          <p>
+            Writing as a student? The{" "}
+            <a href={resolveHref("/turnitin-ai-detector-for-students/", config.routes)}>
+              Turnitin AI detector guide for students
+            </a>{" "}
+            covers what schools see versus what you see, and a four-step way to pre-check a draft before you
+            submit.
+          </p>
+        </Section>
         {cta ? (
           <Closing
             id="end"
