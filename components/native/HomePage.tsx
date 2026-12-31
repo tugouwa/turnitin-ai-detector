@@ -62,25 +62,31 @@ function sectionTable(section: PageSection): ReactNode {
 
 function sectionNode(section: PageSection, t: UiStrings): ReactNode {
   const items = section.items ?? [];
+  // "How the check works" puts its three steps in the Section's aside slot,
+  // beside the prose, so the lead column never sits alone with an empty half
+  // beside it; the score-guide table follows the prose at the flow's width.
+  const stepsAside =
+    section.id === "how-it-works" && section.steps ? (
+      <div className="ss-steps">
+        {section.steps.map((step) => (
+          <div className="ss-step" key={step.title}>
+            <h3>{step.title}</h3>
+            <p>{renderInline(step.body, `step-${step.title}`)}</p>
+          </div>
+        ))}
+      </div>
+    ) : null;
   return (
     <Section
       key={section.id}
       id={section.id}
       title={section.title}
-      lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}
-      aside={sectionTable(section)}
+      lead={stepsAside ? undefined : section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}
+      aside={stepsAside ?? sectionTable(section)}
     >
+      {stepsAside && section.body ? <p>{renderInline(section.body, `sec-${section.id}`)}</p> : null}
       {section.id === "who-this-is-for" ? <RoomsFigure /> : null}
-      {section.id === "how-it-works" && section.steps ? (
-        <div className="ss-steps">
-          {section.steps.map((step) => (
-            <div className="ss-step" key={step.title}>
-              <h3>{step.title}</h3>
-              <p>{renderInline(step.body, `step-${step.title}`)}</p>
-            </div>
-          ))}
-        </div>
-      ) : null}
+      {stepsAside ? sectionTable(section) : null}
       {section.id === "limitations" && items.length >= 3 ? (
         <table>
           <thead>
