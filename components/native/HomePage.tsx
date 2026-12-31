@@ -14,6 +14,25 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import { formatDateLabel } from "@/lib/date-format";
 import type { ReactNode } from "react";
 
+// The two rooms of a submission, drawn in code: where the institutional scan
+// runs versus where this browser check runs. The labels reuse the section's
+// own facts; the figure is the page's visual anchor under the prose.
+function RoomsFigure() {
+  return (
+    <figure className="ss-rooms">
+      <div>
+        <h3>The institution&apos;s side</h3>
+        <p>You hand in the file. Turnitin scans it. The indicator reaches the instructor, and the grade depends on it.</p>
+      </div>
+      <div data-yours="">
+        <h3>Your side, in this tab</h3>
+        <p>You paste the draft. The check runs in your browser. The first reader of the score is you.</p>
+      </div>
+      <figcaption>Same draft, two places it can be read — before or after submission.</figcaption>
+    </figure>
+  );
+}
+
 /** A section's table, drawn as the kit's wide element so the prose sits beside it. */
 function sectionTable(section: PageSection): ReactNode {
   const table = section.table;
@@ -51,6 +70,7 @@ function sectionNode(section: PageSection, t: UiStrings): ReactNode {
       lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}
       aside={sectionTable(section)}
     >
+      {section.id === "who-this-is-for" ? <RoomsFigure /> : null}
       {section.id === "how-it-works" && section.steps ? (
         <div className="ss-steps">
           {section.steps.map((step) => (

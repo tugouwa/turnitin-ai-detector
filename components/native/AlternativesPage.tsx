@@ -92,19 +92,114 @@ function cardNode(item: { title?: string; body?: string }, sectionId: string, in
   );
 }
 
-function sectionNode(section: PageSection) {
-  const lead = section.body && !section.body.includes("\n") ? inline(section.body, `sec-${section.id}`) : undefined;
+// Two rooms of a submission, drawn in code: where the institutional scan runs
+// versus where this browser check runs. The labels reuse the section's own
+// facts; the figure is the anchor under the prose.
+function RoomsFigure() {
   return (
-    <Section
-      key={section.id}
-      id={section.id}
-      title={section.title}
-      lead={lead}
-    >
-      {section.body && section.body.includes("\n") ? bodyBlocks(section.body, `sec-${section.id}`) : null}
-      {section.items?.length ? (
-        <Cards>{section.items.map((item, index) => cardNode(item, section.id, index))}</Cards>
-      ) : null}
+    <figure className="ss-rooms">
+      <div>
+        <h3>The institutional scan</h3>
+        <p>Work is handed in, then scanned. The AI indicator appears in the instructor&apos;s report.</p>
+      </div>
+      <div data-yours="">
+        <h3>The free check in this tab</h3>
+        <p>You paste a draft, and a score with flags comes back in your browser. Nobody but you sees it.</p>
+      </div>
+      <figcaption>Where a scan runs decides who sees its score.</figcaption>
+    </figure>
+  );
+}
+
+// A three-item section reads as rows, not as three narrow cards: the words
+// stay as they are and the text gets room to line up.
+function rowTable(section: PageSection) {
+  return (
+    <table className="ss-compare">
+      <tbody>
+        {(section.items ?? []).map((item, index) => (
+          <tr key={item.title ?? index}>
+            <th scope="row">{item.title}</th>
+            <td>{item.body ? <p>{inline(item.body, `cmp-${section.id}-${index}`)}</p> : null}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function sectionNode(section: PageSection) {
+  const body = section.body ?? "";
+  const lead = body && !body.includes("\n") ? inline(body, `sec-${section.id}`) : undefined;
+  const blocks = body.includes("\n") ? bodyBlocks(body, `sec-${section.id}`) : null;
+  const cards = section.items?.length ? (
+    <Cards>{section.items.map((item, index) => cardNode(item, section.id, index))}</Cards>
+  ) : null;
+
+  // The comparison: rows, not three narrow cards.
+  if ((section.items?.length ?? 0) === 3) {
+    return (
+      <Section key={section.id} id={section.id} title={section.title} lead={lead}>
+        {blocks}
+        {rowTable(section)}
+      </Section>
+    );
+  }
+
+  // The free detectors against the institutional tool: the two rooms under the prose.
+  if (section.id === "institutional-vs-free" || /free detectors vs/i.test(section.title ?? "")) {
+    return (
+      <Section key={section.id} id={section.id} title={section.title} lead={lead}>
+        {blocks}
+        <RoomsFigure />
+        {cards}
+      </Section>
+    );
+  }
+
+  // The two kinds of mistakes, drawn as the page's definition table; the words
+  // move from the paragraph into the pairs they name.
+  const pos = body.indexOf("False positives:");
+  const neg = body.indexOf("False negatives:");
+  if (pos > 0 && neg > pos) {
+    const outroAt = body.indexOf("So treat any score");
+    const intro = body.slice(0, pos).trim();
+    const positives = body.slice(pos + "False positives:".length, neg).trim();
+    const negatives = body.slice(neg + "False negatives:".length, outroAt > neg ? outroAt : body.length).trim();
+    const outro = outroAt > neg ? body.slice(outroAt).trim() : "";
+    return (
+      <Section key={section.id} id={section.id} title={section.title} lead={inline(intro, `sec-${section.id}`)}>
+        <dl className="ss-kinds">
+          <div>
+            <dt>False positives</dt>
+            <dd>{inline(positives, `kinds-${section.id}-pos`)}</dd>
+          </div>
+          <div>
+            <dt>False negatives</dt>
+            <dd>{inline(negatives, `kinds-${section.id}-neg`)}</dd>
+          </div>
+        </dl>
+        {outro ? <p>{inline(outro, `kinds-${section.id}-outro`)}</p> : null}
+      </Section>
+    );
+  }
+
+  // The worked example gets its own panel under the section's prose.
+  const exampleAt = body.indexOf("A worked example");
+  if (exampleAt > 0) {
+    return (
+      <Section key={section.id} id={section.id} title={section.title} lead={inline(body.slice(0, exampleAt).trim(), `sec-${section.id}`)}>
+        <figure className="ss-example">
+          <p>{inline(body.slice(exampleAt).trim(), `example-${section.id}`)}</p>
+        </figure>
+      </Section>
+    );
+  }
+
+  return (
+    <Section key={section.id} id={section.id} title={section.title} lead={lead}>
+      {blocks}
+      {cards}
     </Section>
   );
 }
