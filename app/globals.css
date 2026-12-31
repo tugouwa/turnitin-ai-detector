@@ -72,6 +72,11 @@ main[data-page="home"] .ss-section[data-reading]:not([data-brief]) > .ss-contain
   margin-inline: 0;
 }
 
+/* Reading measure: the frame's 80ch box fits about 95 characters of prose
+   (the ch unit is the width of a zero), which runs a line past the eye's
+   comfortable return; 70ch lands prose in the 45–90 character range. */
+:root { --ss-measure: 70ch; }
+
 /* Screen-reader-only text (the result's accessible label). */
 .ss-sr {
   position: absolute;

@@ -14,6 +14,33 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import { formatDateLabel } from "@/lib/date-format";
 import type { ReactNode } from "react";
 
+/** A section's table, drawn as the kit's wide element so the prose sits beside it. */
+function sectionTable(section: PageSection): ReactNode {
+  const table = section.table;
+  if (!table) return null;
+  return (
+    <table>
+      {table.caption ? <caption>{table.caption}</caption> : null}
+      <thead>
+        <tr>
+          {table.columns.map((column) => (
+            <th scope="col" key={column}>{column}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {table.rows.map((row, rowIndex) => (
+          <tr key={row.cells[0] ?? rowIndex}>
+            {row.cells.map((cell, cellIndex) => (
+              <td key={cellIndex}>{renderInline(cell, `table-${section.id}-${rowIndex}-${cellIndex}`)}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 function sectionNode(section: PageSection, t: UiStrings): ReactNode {
   const items = section.items ?? [];
   return (
@@ -22,6 +49,7 @@ function sectionNode(section: PageSection, t: UiStrings): ReactNode {
       id={section.id}
       title={section.title}
       lead={section.body ? renderInline(section.body, `sec-${section.id}`) : undefined}
+      aside={sectionTable(section)}
     >
       {section.id === "how-it-works" && section.steps ? (
         <div className="ss-steps">
@@ -33,7 +61,24 @@ function sectionNode(section: PageSection, t: UiStrings): ReactNode {
           ))}
         </div>
       ) : null}
-      {items.length >= 3 ? (
+      {section.id === "limitations" && items.length >= 3 ? (
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">What can go wrong</th>
+              <th scope="col">How to read it</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map((item, index) => (
+              <tr key={item.title ?? index}>
+                <th scope="row">{item.title}</th>
+                <td>{item.body ? renderInline(item.body, `limit-${section.id}-${index}`) : null}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : items.length >= 3 ? (
         <Cards>
           {items.map((item, index) => (
             <div className="ss-card" key={item.title ?? index}>
