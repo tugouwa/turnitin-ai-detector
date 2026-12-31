@@ -26,10 +26,8 @@
   --radius-card: var(--radius-card);
 }
 
-/* Reading measure: headings and leads stay on the kit's column. */
-h2 {
-  max-width: 42ch;
-}
+/* Reading measure: headings and leads stay on the kit's one column
+   (--ss-lead), prose on the kit's one measure (--ss-measure). */
 
 /* Leads balance their lines, so a three-line lead never ends on a short
    orphan row under a wide one (post-launch wrap finding). */
@@ -237,7 +235,7 @@ main[data-page="home"] .ss-section[data-reading]:not([data-brief]) > .ss-contain
 }
 .ss-step p {
   margin: 0;
-  max-width: 68ch;
+  max-width: var(--ss-measure);
 }
 
 /* The header's brand mark (config.brandLogo, the site's own SVG). */
@@ -486,7 +484,7 @@ a.ss-secondary {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  max-width: 62ch;
+  max-width: var(--ss-measure);
   margin: 0;
 }
 .ss-legal-faq dt {
@@ -498,3 +496,104 @@ a.ss-secondary {
   color: #3f495c;
   line-height: 1.65;
 }
+
+/* ---- One measure, one rhythm (post-launch layout findings) ---- */
+
+/* Headings share the kit's heading column, prose the kit's measure, so the
+   right edge stops jumping from block to block. */
+main :where(.ss-hero-tool h1, .ss-page-head h1) { max-width: var(--ss-lead); }
+.ss-section :where(h3, h4) { max-width: var(--ss-lead); }
+main .ss-section .ss-head h2 { max-width: var(--ss-lead); }
+/* The kit's narrow column under the hero tool leaves its h2 at container width;
+   one heading measure across the page caps it too. */
+main > .ss-hero:has(.ss-tool) ~ .ss-section.ss-section:not(.ss-band, .ss-closing)
+  > .ss-container:has(> .ss-head > h2 + .ss-lead) > .ss-head > h2 {
+  max-inline-size: var(--ss-lead);
+}
+.ss-updated { max-width: var(--ss-measure); }
+
+/* One token between same-level sections: the kit zeroes the top padding of
+   adjacent sections, which left some pairs tight and others far wider; an
+   explicit margin-top on every pair restores one rhythm. */
+main .ss-section:not(.ss-band) + .ss-section:not(.ss-band) {
+  margin-top: var(--ss-section);
+}
+
+/* Prose that shares a section with a figure keeps the reading measure too. */
+main .ss-section .ss-flow > p { max-width: var(--ss-measure); }
+
+/* ---- Figures drawn in code: the visual anchors on the long reads (the
+   comparison rows, the two rooms, the kinds of mistakes, the worked example) ---- */
+.ss-compare { border-collapse: collapse; inline-size: 100%; }
+.ss-compare tbody th {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px 20px 14px 0;
+  font-size: 15px;
+  inline-size: 220px;
+  border-bottom: 1px solid var(--line);
+}
+.ss-compare tbody td {
+  vertical-align: top;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ss-compare tbody td p {
+  margin: 0;
+  max-width: var(--ss-measure);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.ss-compare tbody tr:last-child th,
+.ss-compare tbody tr:last-child td { border-bottom: 0; }
+
+.ss-rooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+.ss-rooms > div {
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  padding: 14px 16px 16px;
+}
+.ss-rooms > [data-yours] { border-inline-start: 4px solid var(--accent); }
+.ss-rooms h3 { margin: 0 0 6px; font-size: 15px; }
+.ss-rooms p { margin: 0; font-size: 14px; line-height: 1.6; color: #3f495c; }
+.ss-rooms figcaption {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--text-quiet);
+}
+
+.ss-kinds {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px 24px;
+  margin: 0;
+}
+.ss-kinds > div { display: contents; }
+.ss-kinds dt {
+  font-weight: 600;
+  font-size: 15px;
+  border-inline-start: 4px solid var(--accent);
+  padding-inline-start: 10px;
+}
+.ss-kinds dd {
+  margin: 0;
+  max-width: var(--ss-measure);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3f495c;
+}
+
+.ss-example {
+  margin: 0;
+  max-width: var(--ss-measure);
+  border: 1px solid var(--edge);
+  border-inline-start: 4px solid var(--accent);
+  background: var(--surface);
+  padding: 16px 18px;
+}
+.ss-example p { margin: 0; font-size: 15px; line-height: 1.6; color: #3f495c; }
