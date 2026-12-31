@@ -29,6 +29,9 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/alternatives/": AlternativesPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  // The students guide shares the methodology page's article renderer: same
+  // Section/Cards/Faq/Closing family, its own frozen content under its route.
+  "/turnitin-ai-detector-for-students/": MethodologyPage,
   "/methodology/": MethodologyPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,

@@ -1,0 +1,120 @@
+{
+  "title": "Turnitin AI Detector for Students: Pre-Check Your Essay",
+  "description": "What Turnitin's AI detector shows students versus schools, how to pre-check your essay draft before submitting, and what an AI score band really means.",
+  "h1": "Turnitin AI Detector for Students: How to Pre-Check Before You Submit",
+  "heroText": "Turnitin's AI detection is not something you can log into. It is a feature your school switches on inside Turnitin, and once an assignment is submitted through it, an AI-writing indicator joins the report on the school's side. That leaves students in a strange spot: the scan happens where you cannot reach it, and there is no official way to run it on your draft first. This guide is for the moment that actually exists — the pre-check. It explains what the feature is and who runs it, what students see versus what schools see, a four-step way to pre-check your essay draft with a free browser check, a worked example from draft to decision, how to read an AI score band, and what to do if your own writing gets flagged. Nothing here is affiliated with Turnitin; the guide walks through its product from the student's side and hands you a working check when you are ready.",
+  "ctas": [
+    {
+      "label": "Pre-check your draft free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how detection works",
+      "href": "/methodology/"
+    },
+    {
+      "label": "Compare other detectors",
+      "href": "/alternatives/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-turnitin-ai-detection-is",
+      "title": "What Turnitin's AI detection actually is",
+      "body": "Turnitin is an academic-integrity company whose products are licensed by schools, universities and publishers rather than bought by individuals. Its AI writing detection is not a separate website; it is a capability built into Turnitin Originality, the report many institutions run on every submission. When you hand work in through a Turnitin-enabled assignment, the platform produces two headline readings side by side: a similarity score, which compares your text against its database of existing sources, and an AI writing indicator, which estimates how much of the text appears machine-generated. Turnitin describes this combination on its [Turnitin Originality product page](https://www.turnitin.com/products/turnitin-originality). The two halves answer different questions, and the AI half is the one students worry about, because it judges patterns of style rather than copying. That gap — a scan that runs on the school's side with no student-facing equivalent — is precisely why the search for a turnitin ai detector for students exists, and why a pre-check has to come from an independent tool rather than from Turnitin itself."
+    },
+    {
+      "id": "what-students-see",
+      "title": "What students see versus what schools see",
+      "body": "The short version: the official AI-writing report is shown to instructors, and students generally do not see it. Turnitin builds the AI-writing indicator into the report that opens on the instructor's side when a submission is processed; whether any part of an originality report reaches students at all is a decision each institution makes, and many show students nothing. What is verifiable is the direction of the flow — the indicator is produced for the person marking your work, not for the person who wrote it. There is no student login that runs a draft through the official detector and no official pre-submission channel. Two practical consequences follow. First, any site promising to show you \"your Turnitin score\" before submission is estimating, not reporting — no student can see that number before the instructor does. Second, your instructor's settings, not Turnitin's defaults, decide what you are shown afterwards, so if visibility matters to you, asking is the only reliable way to know. A turnitin ai detector for students, then, can only ever be a separate estimate of the patterns the official report reacts to — which is what the pre-check below offers, with its limits stated plainly."
+    },
+    {
+      "id": "how-to-pre-check",
+      "title": "How to pre-check your essay draft in four steps",
+      "body": "What a turnitin ai detector for students can honestly do is this loop: estimate, read the reasons, rewrite what deserves it, re-check. It works because the check does not just hand you a number — every flagged paragraph comes with a one-line reason, so each step ends in a decision rather than a worry.",
+      "items": [
+        {
+          "title": "Step 1 — Paste the draft into the free browser check",
+          "body": "Open the [check on the home page](/), paste your full draft, introduction to conclusion, and run it. The analysis works paragraph by paragraph. If you would rather see the mechanics before trusting it with your real essay, the worked example below uses text you can copy, paste and replace with your own."
+        },
+        {
+          "title": "Step 2 — Read the paragraph analysis, not just the headline",
+          "body": "You get an overall percentage plus a flag on each paragraph with a one-line reason — uniform sentence rhythm, stock AI transitions, repeated sentence shapes, or the human signals that pushed the other way, such as contractions and first-person voice. The sentences that drove each flag are highlighted, so you can see exactly where a pattern sits. A draft is rarely uniform: a model-written introduction sits beside paragraphs you rewrote yourself, and the flags show that split."
+        },
+        {
+          "title": "Step 3 — Rewrite flagged paragraphs in your own voice",
+          "body": "A flag is a style report, so the fix is genuine rewriting, not word-swapping. Read the reason, then rewrite the passage the way you would explain it to a classmate: vary your sentence lengths, use your own framing and examples, keep contractions and first person where the assignment allows. Do not run a paraphrasing or \"humanizer\" tool — it changes words without changing the patterns detectors read, and handing in text that is not yours raises an integrity problem no score can fix."
+        },
+        {
+          "title": "Step 4 — Re-run, then submit with a clear expectation",
+          "body": "Run the check again on the revised draft and compare the flags. When the paragraphs you deliberately rewrote read as human and the rest matches your own memory of writing them, you have done what a pre-check can do: you submit knowing which paragraphs carry which signals, with evidence of your own editing process behind you."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked pre-check, from draft to decision",
+      "body": "The fastest way to understand a pre-check is to read one end to end. The input, output and decision below are illustrative — open the [home-page check](/), paste the sample, then swap in two paragraphs of your own draft and compare the flags against your memory of writing them.",
+      "items": [
+        {
+          "title": "The input — two paragraphs from one essay",
+          "body": "Paragraph one: \"In today's rapidly evolving educational landscape, it is crucial to understand the multifaceted role of technology in the classroom. Furthermore, digital tools play a pivotal role in enhancing student engagement. Moreover, educators must leverage these innovative resources to foster a collaborative learning environment. In conclusion, technology serves as a cornerstone of modern pedagogy.\" Paragraph two: \"I liked the discussion-board experiment less than I expected to. Half my class stopped writing like themselves and started writing like press releases. When I typed my own reply the third week — short sentences, a joke that landed — two classmates answered in kind, and the thread finally felt like talk.\""
+        },
+        {
+          "title": "The output — one score, two flags",
+          "body": "The check returned an overall AI score of 74. Paragraph one was flagged high, with the reason \"uniform sentence rhythm and stock AI transitions — furthermore, moreover, in conclusion\". Paragraph two read low, with the reason \"varied sentence lengths, first-person voice\". The transitions in paragraph one were highlighted, which is exactly where a rewrite should start."
+        },
+        {
+          "title": "The decision — what got rewritten",
+          "body": "Paragraph two was left alone; it already sounded like its author. Paragraph one was rewritten from memory of the actual experience: \"Technology changed how my class talked to each other, not always for the better. The discussion boards made some people bolder and others nearly silent. I stopped trying to sound academic and wrote what I actually noticed, and the replies got better.\" On the re-run, the overall score fell to 31 and the paragraph no longer carried a flag. That is the shape of a real pre-check: one paragraph rewritten for a stated reason, one left alone."
+        },
+        {
+          "title": "What this example can and cannot tell you",
+          "body": "The numbers are illustrative, not a benchmark. The check is an independent heuristic estimator running in your browser; it does not reproduce Turnitin's unpublished classifier, so a low score is reassurance rather than a guarantee and a high score is a signal to look, not a verdict. The method and its limits are described openly on our [methodology page](/methodology/)."
+        },
+        {
+          "title": "Troubleshooting a result that surprises you",
+          "body": "If everything flags, the likely cause is formal, uniform academic style rather than machine writing — read each reason and check it against how you actually wrote. If nothing flags but part of the draft was AI-assisted, the heuristics missed it, and the honest decision is still yours to make. If flags scatter across text you know you wrote, read the highlighted sentences against your own memory before changing anything."
+        }
+      ]
+    },
+    {
+      "id": "reading-the-score",
+      "title": "Reading the AI score and its band",
+      "body": "The check gives you one number — a percentage on a 0–100 scale — and the honest way to read it is as a band, not a decimal. The ranges are presented as an estimate of pattern strength: low means the draft reads predominantly human in its statistical shape; moderate means mixed signals that deserve a look at the flagged paragraphs; high means strong machine-pattern signals across the text. No band is a verdict. The single most useful habit is to read the paragraph reasons before the headline figure. A 70 that comes almost entirely from two flagged paragraphs tells a different story from the same 70 spread evenly across a draft, and only the reasons show you which story you have. Mixed drafts — part rewritten, part not — are exactly where the paragraph level earns its keep. Two cautions keep this honest. Turnitin presents its own indicator in its own way, and no independent tool can promise to reproduce it. And because every figure here estimates patterns in the text, a score describes your draft, never your honesty. The [methodology page](/methodology/) explains what the statistics can and cannot see."
+    },
+    {
+      "id": "accuracy-false-positives",
+      "title": "Accuracy, false positives and false negatives",
+      "body": "No turnitin ai detector for students — ours included — can promise perfection, because every detector estimates a probability from patterns in the text and can be wrong in both directions. A false positive flags human writing as machine: the formal, uniform, heavily polished prose many assignments reward sits statistically close to model output, so a rigid five-paragraph structure, a formal register or sentences built to the same beat can raise a flag on work you wrote entirely yourself. Non-native English patterns can be caught the same way — careful, predictable phrasing resembles machine regularity to a heuristic. False negatives are the mirror image: AI-assisted prose that has been substantially edited, or that simply varies its rhythm the way people do, can read as human. If your own work is flagged, treat it as a style report, not an accusation: read the one-line reason, check the highlighted sentences against your memory of writing them, keep your drafts and notes as evidence of your process, and talk to your instructor early if a flag matters — a conversation with your version history behind you goes further than any number. If you want a second estimate, other free detectors such as GPTZero and ZeroGPT behave differently on the same text; our [alternatives comparison](/alternatives/) sets out what each free tier does and where each stops."
+    },
+    {
+      "id": "run-the-check",
+      "title": "Pre-check your draft now",
+      "body": "A turnitin ai detector for students is most useful the night before, when the draft is done and the official scan is out of reach. That is what the [free check on the home page](/) is for: paste your draft, read the paragraph reasons, rewrite what genuinely deserves it, and submit with a clear expectation of the signals your instructor will see. No sign-up, and nothing leaves your browser — the analysis runs entirely on your device, so your draft is never uploaded anywhere."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will this check show the exact score Turnitin will give?",
+      "answer": "No, and no honest tool can. This site runs its own heuristic analysis in your browser; Turnitin's classifier is unpublished, so its exact output cannot be predicted from the outside. Treat the check as a directional read of the patterns detectors tend to react to, not a prediction of what your instructor's report will say."
+    },
+    {
+      "question": "Is there a word limit on the free check?",
+      "answer": "No. The free tier has no word-count wall: you can paste a full essay draft and get the overall score plus the paragraph flags and reasons."
+    },
+    {
+      "question": "What does the paid plan add over the free check?",
+      "answer": "Deeper per-paragraph analysis for long documents, saved check history across the term, and report exports. The free tier already covers the core pre-check loop — paste, score, paragraph flags, rewrite decisions — with no account required."
+    },
+    {
+      "question": "Is pre-checking my own draft before submission allowed?",
+      "answer": "Reviewing your own work before submitting is ordinary editing, not cheating. The check reads patterns and shows where your style may read as machine-written; it does not alter your text or game any detector. The line is authorship: rewrite passages in your own voice because they are yours, and avoid paraphrasing or humanizer tools that pass machine text off as personal work."
+    },
+    {
+      "question": "Can I check a single paragraph instead of the whole essay?",
+      "answer": "You can, but treat a single-paragraph result as a weak signal. Statistical patterns need some length to be read at all, and the paragraph flags exist precisely because a full draft gives each paragraph its context — how it sits beside the paragraphs around it changes what its style means."
+    }
+  ]
+}

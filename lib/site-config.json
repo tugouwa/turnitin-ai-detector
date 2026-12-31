@@ -251,6 +251,17 @@
       "navLabel": "Alternatives",
       "lastModified": "2026-12-30",
       "canonical": "/alternatives/"
+    },
+    {
+      "path": "/turnitin-ai-detector-for-students/",
+      "contentKey": "turnitin-ai-detector-for-students",
+      "role": "guide",
+      "title": "Turnitin AI Detector for Students: Pre-Check Your Essay",
+      "description": "What Turnitin's AI detector shows students versus schools, how to pre-check your essay draft before submitting, and what an AI score band really means.",
+      "index": true,
+      "navLabel": "For Students",
+      "lastModified": "2026-12-31",
+      "canonical": "/turnitin-ai-detector-for-students/"
     }
   ],
   "nav": [
@@ -269,6 +280,10 @@
     {
       "label": "Alternatives",
       "href": "/alternatives/"
+    },
+    {
+      "label": "For Students",
+      "href": "/turnitin-ai-detector-for-students/"
     }
   ],
   "navGroups": [],

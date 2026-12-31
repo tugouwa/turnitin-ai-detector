@@ -143,6 +143,21 @@ export default function MethodologyPage({ route, content, config }: Props) {
             Deciding what to run before you submit? Compare the{" "}
             <a href={resolveHref("/alternatives/", config.routes)}>Turnitin AI detector alternatives</a> we
             verified, side by side with this checker.
+            {route.path === "/methodology/" ? (
+              <>
+                {" "}Submitting through Turnitin as a student? The{" "}
+                <a href={resolveHref("/turnitin-ai-detector-for-students/", config.routes)}>
+                  pre-check guide for students
+                </a>{" "}
+                covers what you see versus what your school sees, and a four-step way to pre-check a draft.
+              </>
+            ) : null}
+            {route.path === "/turnitin-ai-detector-for-students/" ? (
+              <>
+                {" "}For the mechanics behind each flag, read{" "}
+                <a href={resolveHref("/methodology/", config.routes)}>how the check works</a>.
+              </>
+            ) : null}
           </p>
         </Section>
         {cta ? (
