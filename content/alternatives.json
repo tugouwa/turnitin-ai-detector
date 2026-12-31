@@ -23,7 +23,7 @@
     {
       "id": "the-two-verified-alternatives",
       "title": "The two alternatives worth comparing",
-      "body": "Most \"Turnitin alternative\" lists name a dozen detectors. Only two could be verified for what they actually report and what their free tiers allow: GPTZero and ZeroGPT. Where each wins, honestly: GPTZero wins on granularity, pinpointing individual sentences rather than whole paragraphs. ZeroGPT wins on free allowance, with a higher character wall before the free tier cuts off. This site's check wins on where the text goes and on explaining itself — nothing is uploaded, and every flag carries a reason you can read. That is the standard a serious Turnitin AI detector alternative has to meet: say what it reports, where the text goes, and what free really covers. The rows below carry the numbers."
+      "body": "Most \"Turnitin alternative\" lists name a dozen detectors. Only two could be verified for what they actually report and what their free tiers allow: [GPTZero](https://gptzero.me) and [ZeroGPT](https://www.zerogpt.com). Where each wins, honestly: GPTZero wins on granularity, pinpointing individual sentences rather than whole paragraphs. ZeroGPT wins on free allowance, with a higher character wall before the free tier cuts off. This site's check wins on where the text goes and on explaining itself — nothing is uploaded, and every flag carries a reason you can read. That is the standard a serious Turnitin AI detector alternative has to meet: say what it reports, where the text goes, and what free really covers. The rows below carry the numbers."
     },
     {
       "id": "side-by-side",
