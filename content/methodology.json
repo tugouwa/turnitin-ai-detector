@@ -1,6 +1,6 @@
 {
   "title": "How Turnitin AI Detection Works – the Method in Plain Words",
-  "description": "How AI writing detection works and how this free detector scores your draft: perplexity, sentence variety, per-paragraph flags, and why every ai score is an estimate, not a verdict.",
+  "description": "How AI writing detection works in plain words: perplexity, burstiness, per-paragraph flags, and why every ai score is an estimate, not a verdict.",
   "h1": "How this AI writing detection works",
   "heroText": "This page explains, in plain words, how the free check on the home page estimates whether text was written by AI, what the ai score measures, and where every detector of this kind — this one and Turnitin's included — reaches its limits. No jargon is needed beyond two terms explained below.",
   "ctas": [

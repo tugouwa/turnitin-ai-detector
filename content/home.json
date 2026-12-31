@@ -3,7 +3,7 @@
   "description": "Free AI detector check before you submit: an overall AI-likelihood score, paragraph flags with reasons, and a plain score guide. Runs in your browser, no sign-up.",
   "h1": "Turnitin AI Detector – check your draft free before you submit",
   "lastUpdated": "2026-12-22",
-  "heroText": "Paste your essay draft and get an overall AI-likelihood percentage, a flag on every paragraph the pattern worries about, and one-line reasons under each flag. The check runs entirely in your browser: no sign-up, no upload, no record anywhere. You see the sentence highlighting and the paragraph analysis a grader's tool might see, and decide what to rewrite before the real deadline.",
+  "heroText": "Paste your essay draft and get an overall AI-likelihood percentage, a flag on every paragraph the pattern worries about, and one-line reasons under each flag. The check runs entirely in your browser: no sign-up, no upload, no record anywhere. You see the sentence highlighting and the paragraph analysis a grader's tool might see, and decide what to rewrite before the real deadline. It is a Turnitin AI detector check you run yourself: the same pre-submission question, asked on your side of the submission wall.",
   "ctas": [
     {
       "label": "Check my draft now",
@@ -20,7 +20,7 @@
     {
       "id": "how-it-works",
       "title": "How the check works",
-      "body": "The tool reads your text the way an AI detector does: it looks at how predictable each sentence is, how much the writing style varies between sentences (burstiness), and where the rhythm turns uniform. Three steps, under a minute.",
+      "body": "The tool reads your text the way an AI detector does: it looks at how predictable each sentence is, how much the writing style varies between sentences (burstiness), and where the rhythm turns uniform. These are the same signals a Turnitin AI detector and commercial checkers such as [GPTZero](https://gptzero.me) read; what this check adds is a plain-words reason under every flag. Three steps, under a minute.",
       "steps": [
         {
           "title": "Paste your draft",
@@ -34,12 +34,21 @@
           "title": "Read the reasons",
           "body": "Every flag carries a one-line reason in plain words, plus a score guide that explains what each range means, so you know exactly which sentences to rework."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What each range of the overall score suggests",
+        "columns": ["Overall score", "What it suggests", "What to do before you submit"],
+        "rows": [
+          { "cells": ["Under 35%", "Mostly human-written", "Re-read once with the paragraph flags in view"] },
+          { "cells": ["35–60%", "Mixed signals", "Rewrite the sentences behind each flag in your own voice"] },
+          { "cells": ["Over 60%", "High AI-like patterns", "Rework the flagged paragraphs, then run the check again"] }
+        ]
+      }
     },
     {
       "id": "limitations",
       "title": "What the score can and cannot tell you",
-      "body": "No AI detection accuracy figure is honest, including ours: every detector, Turnitin included, estimates a probability, and every estimate can be wrong in both directions.",
+      "body": "No AI detection accuracy figure is honest, including ours: every detector, Turnitin included, estimates a probability, and every estimate can be wrong in both directions — commercial checkers such as [ZeroGPT](https://www.zerogpt.com) publish no verified accuracy figure either.",
       "items": [
         {
           "title": "A false negative is possible",
@@ -58,7 +67,7 @@
     {
       "id": "who-this-is-for",
       "title": "Built for one job: the check before you submit",
-      "body": "This site is an independent project run by its owner, built for students who submit through Turnitin and want to see their own draft the way a detector might, before the grade depends on it."
+      "body": "This site is an independent project run by its owner, built for students who submit through Turnitin and want to see their own draft the way a detector might, before the grade depends on it. A Turnitin AI detector runs on the institution's side of the submission; this one runs on yours, in your browser, so the first reader of the draft is you."
     },
     {
       "id": "closing",
@@ -68,7 +77,7 @@
     {
       "id": "faq-block",
       "title": "Questions before you paste",
-      "body": "The short answers, with the details in the sections above.",
+      "body": "The short answers, with the details in the sections above. Weighing a score before a submission that goes through Turnitin? The [Turnitin AI detector guide for students](/turnitin-ai-detector-for-students/) covers what your school sees versus what you see.",
       "items": [
         {
           "title": "Free means free",
@@ -88,7 +97,7 @@
     },
     {
       "question": "How accurate is the AI score?",
-      "answer": "No AI detector, including commercial ones like GPTZero and ZeroGPT, publishes verified accuracy numbers, and this tool does not claim one. Read the flags and reasons rather than trusting the percentage: the tool's value is showing you which paragraphs look machine-uniform while you can still fix them."
+      "answer": "No Turnitin AI detector, and no commercial checker like GPTZero or ZeroGPT, publishes verified accuracy numbers, and this tool does not claim one. Read the flags and reasons rather than trusting the percentage: the tool's value is showing you which paragraphs look machine-uniform while you can still fix them."
     },
     {
       "question": "Why was my fully human-written paragraph flagged?",

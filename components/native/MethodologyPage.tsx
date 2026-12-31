@@ -131,6 +131,16 @@ export default function MethodologyPage({ route, content, config }: Props) {
               Last updated <time dateTime={content.lastUpdated}>{formatDateLabel(content.lastUpdated)}</time>
             </p>
           ) : null}
+          <figure className="ss-figure">
+            <img
+              src="/images/method-revision.png"
+              alt="A student revising an essay draft by hand before submitting it"
+              width={1600}
+              height={900}
+              loading="lazy"
+            />
+            <figcaption>Revising a draft by hand — the check is for the pass before this one.</figcaption>
+          </figure>
         </div>
         {(content.sections ?? []).map((section) => sectionNode(section))}
         {faq.length ? (
