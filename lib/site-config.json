@@ -262,6 +262,17 @@
       "navLabel": "For Students",
       "lastModified": "2026-12-31",
       "canonical": "/turnitin-ai-detector-for-students/"
+    },
+    {
+      "path": "/is-turnitin-ai-detector-accurate/",
+      "contentKey": "is-turnitin-ai-detector-accurate",
+      "role": "guide",
+      "title": "Is Turnitin's AI Detector Accurate? What the Numbers Say",
+      "description": "Is Turnitin's AI detector accurate? Turnitin reports about 98% sentence-level accuracy and about 1% document-level false positives — independent research disagrees. What that means for your draft.",
+      "index": true,
+      "navLabel": "Accuracy",
+      "lastModified": "2026-12-31",
+      "canonical": "/is-turnitin-ai-detector-accurate/"
     }
   ],
   "nav": [
