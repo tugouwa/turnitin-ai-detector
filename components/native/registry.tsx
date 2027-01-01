@@ -4,6 +4,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
+import AccuracyPage from "./AccuracyPage";
 import AlternativesPage from "./AlternativesPage";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
@@ -29,6 +30,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/alternatives/": AlternativesPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
+  "/is-turnitin-ai-detector-accurate/": AccuracyPage,
   // The students guide shares the methodology page's article renderer: same
   // Section/Cards/Faq/Closing family, its own frozen content under its route.
   "/turnitin-ai-detector-for-students/": MethodologyPage,
