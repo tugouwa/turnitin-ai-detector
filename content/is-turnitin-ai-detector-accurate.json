@@ -1,0 +1,57 @@
+{
+  "title": "Is Turnitin's AI Detector Accurate? What the Numbers Say",
+  "description": "Is Turnitin's AI detector accurate? Turnitin reports about 98% sentence-level accuracy and about 1% document-level false positives — independent research disagrees. What that means for your draft.",
+  "h1": "Is Turnitin's AI Detector Accurate?",
+  "heroText": "The honest answer is: accurate on its own terms, with limits the numbers themselves admit. Turnitin, the company, reports its own figures — about 98% accuracy at the sentence level and about 1% false positives at the document level. Independent research tells a less tidy story: paraphrasing can push detection accuracy down sharply, and non-native English writers are flagged disproportionately. This page lays out both sides, every number with its source, and what to do if your own writing is the one that gets mislabeled. Nothing here is affiliated with Turnitin.",
+  "ctas": [
+    {
+      "label": "Run a free check now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how detection works",
+      "href": "/methodology/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "turnitin-official-numbers",
+      "title": "The official numbers — and whose they are",
+      "body": "Turnitin has published its own performance figures for its AI writing detection: approximately 98% accuracy at the sentence level and a false-positive rate of about 1% at the document level. Both figures come from Turnitin itself — the company's own reporting on its own classifier, not an outside audit — so the right way to read them is as the vendor's self-assessment of how its product performs, not as a third-party measurement. The 1% figure matters most in practice: it is a document-level rate, meaning Turnitin's own reporting accepts that roughly one submission in a hundred could be flagged wholly or partly as AI-written when it was not. On a campus where every submission runs through the detector, that is not a rounding error; it is a steady trickle of students whose entirely human writing carries an AI indicator. Turnitin describes the AI writing indicator on its [Turnitin Originality product page](https://www.turnitin.com/products/turnitin-originality), where the feature sits alongside the similarity score. The classifier's internals are not published, so no one outside the company can check the 98% figure against an independent test set — which is exactly why independent research, covered next, is worth reading."
+    },
+    {
+      "id": "independent-criticism",
+      "title": "What independent research found",
+      "body": "Independent studies have probed detectors like Turnitin's with the two questions a vendor's self-report tends to leave open: can the detector be evaded, and does it treat all writers equally? On evasion, the arXiv paper [Sadasivan et al., 2303.11156](https://arxiv.org/abs/2303.11156) (\"Can AI-Generated Text be Reliably Detected?\") showed that a paraphrasing attack — running machine-written text through a paraphrase tool before checking it — can cut detection accuracy dramatically. The paper reports accuracy dropping from near-perfect to roughly 50% after paraphrasing, which is about the accuracy of a coin flip. On fairness, the same body of independent work — including the analysis in arXiv 2303.11156 and related studies of detector bias — reports that detectors misclassify writing by non-native English speakers as AI-generated more often than writing by native speakers. Careful, predictable, well-structured prose from a second-language writer sits statistically close to model output, so the very traits that come from studying English hard can raise a flag. Neither finding makes Turnitin's published figures wrong — they were measured on the company's own conditions — but together they explain why a confident 98% and a worried inbox of mislabeled students can both be true."
+    },
+    {
+      "id": "if-you-are-mislabeled",
+      "title": "What to do if your writing is mislabeled",
+      "body": "Being flagged as AI when you wrote the work yourself is stressful, but the order of moves matters. First, keep your evidence before the conversation, not after: drafts, version history, notes and research trails show process in a way no detector can. Second, read the report's specifics rather than the headline — an AI indicator built from flagged sentences points at particular passages, and those passages are what you can speak to, one by one, against your memory of writing them. Third, talk to your instructor early and calmly: a conversation with your drafts behind you goes much further than an argument about the number itself. Fourth, if a paragraph reads as machine-like because of uniform sentence rhythm or formal phrasing, that is a style signal, not a verdict — [our methodology page](/methodology/) explains exactly which patterns detectors of this kind read and why formal academic prose trips them. What not to do: do not run your text through a paraphrasing or \"humanizer\" tool in response. The paraphrase attack in arXiv 2303.11156 works precisely because such tools rewrite the patterns detectors read — and passing rewritten text off as your original writing turns a style misunderstanding into a genuine integrity problem. The honest fix is rewriting flagged passages in your own voice, because they are yours."
+    },
+    {
+      "id": "run-the-check",
+      "title": "Check your draft before it matters",
+      "body": "The practical lesson from both sides of the accuracy question is the same: never let a detector's number reach your instructor first. The [free check on the home page](/) runs in your browser with no sign-up — paste your draft, get an overall AI-likelihood score plus a flag on each paragraph with a one-line reason, and see which passages carry machine-like patterns while there is still time to act on them. Nothing leaves your device, and the [student pre-check guide](/turnitin-ai-detector-for-students/) walks the full loop from paste to submission with a worked example."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What accuracy does Turnitin claim for its AI detector?",
+      "answer": "Turnitin's own published reporting gives approximately 98% accuracy at the sentence level and a false-positive rate of about 1% at the document level. These are the company's self-reported figures measured on its own classifier — Turnitin has not released the internals that would let an outside party reproduce the numbers."
+    },
+    {
+      "question": "Does paraphrasing really beat AI detectors?",
+      "answer": "The arXiv paper Sadasivan et al. 2303.11156 reports that a paraphrasing attack — rewriting machine-generated text with a paraphrase tool before checking it — can drop detection accuracy from near-perfect to roughly 50%. The caveat cuts both ways: if paraphrasing defeats detectors, it also means text rewritten that way is being passed off as original writing, which is an integrity problem rather than a detection loophole worth using."
+    },
+    {
+      "question": "Are non-native English writers flagged more often?",
+      "answer": "Independent research — including the analysis in arXiv 2303.11156 and related studies of detector bias — reports that detectors misclassify writing by non-native English speakers as AI-generated at higher rates than writing by native speakers. Predictable, well-structured second-language prose statistically resembles model output, so the bias is a property of the method, not of any single product."
+    },
+    {
+      "question": "If Turnitin is about 98% accurate, why was my human-written text flagged?",
+      "answer": "Turnitin's own reporting accepts a document-level false-positive rate of about 1% — in plain terms, roughly one submission in a hundred can be flagged partly or wholly as AI-written when it was not. Nobody can say in advance whether a given draft is in that 1%, which is why the sensible move is a pre-check with the free tool on our home page, your drafts and version history kept as evidence, and an early conversation with your instructor if a flag matters."
+    }
+  ]
+}
