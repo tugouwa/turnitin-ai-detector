@@ -31,6 +31,9 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/is-turnitin-ai-detector-accurate/": AccuracyPage,
+  // The free-check page shares the accuracy page's article renderer: same
+  // Section/Cards/Faq/Closing family, its own frozen content under its route.
+  "/turnitin-ai-detector-free/": AccuracyPage,
   // The students guide shares the methodology page's article renderer: same
   // Section/Cards/Faq/Closing family, its own frozen content under its route.
   "/turnitin-ai-detector-for-students/": MethodologyPage,

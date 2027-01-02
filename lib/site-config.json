@@ -273,6 +273,17 @@
       "navLabel": "Accuracy",
       "lastModified": "2026-12-31",
       "canonical": "/is-turnitin-ai-detector-accurate/"
+    },
+    {
+      "path": "/turnitin-ai-detector-free/",
+      "contentKey": "turnitin-ai-detector-free",
+      "role": "guide",
+      "title": "Turnitin AI Detector Free – No Sign-Up, No Upload Check",
+      "description": "A free Turnitin AI detector alternative: no sign-up, no upload, up to 10,000 characters per scan, with an overall score, paragraph analysis and sentence-level reasons. There is no free version of Turnitin — this is an independent self-check.",
+      "index": true,
+      "navLabel": "Free Check",
+      "lastModified": "2026-12-31",
+      "canonical": "/turnitin-ai-detector-free/"
     }
   ],
   "nav": [
