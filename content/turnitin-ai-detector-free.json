@@ -1,0 +1,92 @@
+{
+  "title": "Turnitin AI Detector Free – No Sign-Up, No Upload Check",
+  "description": "A free Turnitin AI detector alternative: no sign-up, no upload, up to 10,000 characters per scan, with an overall score, paragraph analysis and sentence-level reasons. There is no free version of Turnitin — this is an independent self-check.",
+  "h1": "Turnitin AI Detector Free: Check Your Draft Without Sign-Up or Upload",
+  "lastUpdated": "2026-12-31",
+  "heroText": "The check on this page is free and stays free: no sign-up, no account, and no file upload — your draft is pasted into the browser and analyzed on your own device, never sent anywhere. A single scan takes up to 10,000 characters, enough for a full essay draft, and the output is the full report: one overall AI-likelihood score, a per-paragraph analysis that flags the sections carrying machine-like patterns, and sentence-level highlighting with a one-line reason under every flag. One honest note up front: this is not Turnitin. A free version of Turnitin does not exist, and this site is an independent free alternative for self-checking your draft before submission — not affiliated with, endorsed by or impersonating Turnitin."
+  },
+  "ctas": [
+    {
+      "label": "Run the free check now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-free-check-includes",
+      "title": "What the free check includes",
+      "body": "The free check is the full check, not a teaser. Paste up to 10,000 characters of essay, coursework or research writing — no registration, no email, no file upload — and the analysis runs entirely in your browser, so your text never leaves your device. The report you get back has four parts. First, an overall AI-likelihood percentage that sums up the draft. Second, a per-paragraph analysis that flags every section whose sentence rhythm or phrasing patterns look machine-uniform. Third, sentence-level highlighting that shows exactly which sentences drove each flag. Fourth, a one-line reason under every flag in plain words — uniform sentence rhythm, stock AI transitions, or the human signals that pushed the other way — so you know what to rewrite rather than just that something was flagged. Nothing is saved: when you close the tab, the scan is gone.",
+      "items": [
+        {
+          "title": "No sign-up",
+          "body": "There is no account to create and nothing to log into. Open the [free check on the home page](/), paste your draft, and run it.",
+        },
+        {
+          "title": "No upload",
+          "body": "The analysis runs on your own device. Your draft is never uploaded, stored or transmitted, which is why the check is instant and private."
+        },
+        {
+          "title": "10,000 characters per scan",
+          "body": "One scan takes a draft up to 10,000 characters — typically a full essay with room to spare. Longer drafts are covered by the paid plans below."
+        }
+      ]
+    },
+    {
+      "id": "no-free-turnitin",
+      "title": "There is no free version of Turnitin",
+      "body": "Searches for a free Turnitin AI detector usually start from a mistaken premise, so it is worth stating plainly: a free version of Turnitin does not exist. Turnitin is licensed by institutions, not sold to individuals, and its AI writing detection is a feature schools switch on inside Turnitin Originality. When an assignment runs through it, the AI-writing indicator appears in the report on the instructor's side, accessed through the school's Turnitin account — there is no student login, no public website and no free tier that lets you run the official detector on your own draft first. Any site claiming to show you \"your Turnitin score\" before submission is estimating, not reporting. What this page offers is different and honest: a free alternative self-check. It estimates the same kind of patterns detectors react to, in your browser, with every reason shown — and it is an independent site with no affiliation to, endorsement from or impersonation of Turnitin. If your institution runs Turnitin, the only source of the official indicator is the report your school generates after you submit."
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "The free check versus the paid plans",
+      "body": "The detection method is identical on every plan; what the paid plans add is length, memory and paperwork. The free check on the [home page](/) is the full analysis — overall score, paragraph flags, sentence highlighting and reasons — on drafts up to 10,000 characters per scan, with no account and nothing saved. The plans are for writers who check every draft all term and want their work handled at full length. Figures below are stated on the [pricing page](/pricing/); this page does not sell anything, it only compares.",
+      "items": [
+        {
+          "title": "Plus — longer drafts and a year of history",
+          "body": "Raises the per-scan limit to 30,000 characters, keeps saved scan history for 12 months, and adds report exports with no stated cap. Listed at $7.99/mo ($1.99 first month; $59.99/yr)."
+        },
+        {
+          "title": "Pro — thesis length and projects",
+          "body": "Raises the per-scan limit to 100,000 characters, keeps saved scan history for 24 months, adds exports and projects with no stated cap. Listed at $14.99/mo ($99.99/yr)."
+        }
+      ]
+    },
+    {
+      "id": "when-free-is-enough",
+      "title": "When the free check is enough",
+      "body": "For the moment this page is about — a finished essay draft, the night before submission — the free check covers the whole job. Ten thousand characters hold a typical essay with references, the paragraph analysis and sentence highlighting show you exactly where to look, and the reasons tell you what to rewrite. You only need a paid plan if your draft outgrows the 10,000-character limit, or if you want the scans themselves kept and exported afterwards rather than living once in your browser. Trying the free check first costs nothing and requires nothing; upgrading later changes none of the analysis you already saw, because the method is the same."
+    },
+    {
+      "id": "run-the-free-check",
+      "title": "Run the free check on your draft now",
+      "body": "Everything described on this page is one paste away. Open the [free check on the home page](/), paste your draft — up to 10,000 characters — and read the overall score, the paragraph flags and the sentence-level reasons while you can still act on them. No sign-up, no upload, no cost, and your text never leaves your browser. If a flag surprises you, the [student pre-check guide](/turnitin-ai-detector-for-students/) walks the full loop from paste to rewrite with a worked example."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a free version of Turnitin?",
+      "answer": "No. Turnitin sells licenses to institutions, and its AI writing detection runs through a school's Turnitin account, producing the indicator in the instructor's report after submission. There is no free, public or student-facing tier of the official detector. This page is an independent free alternative for self-checking your draft — it is not Turnitin and does not pretend to be."
+    },
+    {
+      "question": "Is this free check made by Turnitin?",
+      "answer": "No. AI Detector is an independent site run by its owner, with no affiliation to, endorsement from or connection to Turnitin. It estimates AI-likelihood using its own method, described on the [method page](/methodology/), and reports the result as a percentage with reasons you interpret yourself."
+    },
+    {
+      "question": "What are the limits of the free check?",
+      "answer": "One: a single scan takes up to 10,000 characters, and nothing is saved between visits — there is no scan history on the free tier. Within that limit the analysis is complete: overall score, per-paragraph flags, sentence highlighting and one-line reasons."
+    },
+    {
+      "question": "Does the free check upload or store my text?",
+      "answer": "No. The analysis runs entirely in your browser and the pasted draft is never uploaded, stored or sent anywhere. Only a paid plan saves anything, and what it saves is scan history for your own account, visible only to you."
+    },
+    {
+      "question": "Will my school see that I ran this free check?",
+      "answer": "No. Because the check runs on your device and sends nothing anywhere, there is no record for your institution to see. The official AI indicator your school receives comes only from the Turnitin report generated after you submit through their system."
+    },
+    {
+      "question": "What do the paid plans add over this free check?",
+      "answer": "Longer drafts and record-keeping, not a better check. Plus raises the per-scan limit to 30,000 characters with 12 months of saved history and exports; Pro goes to 100,000 characters with 24 months of history, exports and projects. The detection method is identical on every plan. Exact figures are on the [pricing page](/pricing/)."
+    }
+  ]
+}
